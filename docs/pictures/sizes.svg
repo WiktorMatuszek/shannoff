@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 542" font-family="system-ui, sans-serif" font-size="17"><title>Average size of a page in kB, and how many times shannoff is smaller</title>
+<style>text{fill:#16181a}rect,path{fill:#a9b1b0}.us{font-weight:700}rect.us{fill:#d23520}@media(prefers-color-scheme:dark){text{fill:#eceeed}rect,path{fill:#596164}rect.us{fill:#ff6a53}}</style>
+<text x="0" y="20">No compression</text><text x="800" y="20" text-anchor="end">875 kB · 136x</text>
+<path d="M0 29H610l-10 16H0zM622 29h12l-10 16h-12zM646 29H800v16H636z"/>
+<text x="0" y="78">ZIP</text><text x="800" y="78" text-anchor="end">101.4 kB · 16x</text>
+<rect y="87" width="800" height="16" rx="3"/>
+<text x="0" y="136">LZMA, as in 7-Zip</text><text x="800" y="136" text-anchor="end">72.4 kB · 11x</text>
+<rect y="145" width="571" height="16" rx="3"/>
+<text x="0" y="194">PDF from the Internet Archive, in colour</text><text x="800" y="194" text-anchor="end">58.8 kB · 9.1x</text>
+<rect y="203" width="464" height="16" rx="3"/>
+<text x="0" y="252">Fax (CCITT G4)</text><text x="800" y="252" text-anchor="end">53.3 kB · 8.3x</text>
+<rect y="261" width="421" height="16" rx="3"/>
+<text x="0" y="310">JBIG2, lossless</text><text x="800" y="310" text-anchor="end">39.9 kB · 6.2x</text>
+<rect y="319" width="315" height="16" rx="3"/>
+<text x="0" y="368">DjVu, lossless</text><text x="800" y="368" text-anchor="end">32.5 kB · 5.0x</text>
+<rect y="377" width="256" height="16" rx="3"/>
+<text x="0" y="426">DjVu, lossy</text><text x="800" y="426" text-anchor="end">16.0 kB · 2.5x</text>
+<rect y="435" width="126" height="16" rx="3"/>
+<text x="0" y="484" class="us">shannoff</text><text x="800" y="484" text-anchor="end" class="us">6.4 kB</text>
+<rect y="493" width="51" height="16" rx="3" class="us"/>
+</svg>

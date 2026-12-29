@@ -1,0 +1,29 @@
+{
+ "pages_per_book": 20,
+ "books": [
+  {"id": "adventuresofsher00doylrich", "class": "prose", "year": 1892, "ppi": 500, "imagecount": 364},
+  {"id": "dracula00stok", "class": "prose", "year": 1897, "ppi": 400, "imagecount": 444},
+  {"id": "sonslovelawr00lawr", "class": "prose", "year": 1913, "ppi": 400, "imagecount": 440},
+  {"id": "smokygodorvoyage00emer", "class": "prose", "year": 1908, "ppi": 400, "imagecount": 202},
+  {"id": "literaturareligi03bruoft", "class": "prose", "year": 1902, "ppi": 400, "imagecount": 206},
+  {"id": "elementsofcoordi00lone", "class": "math", "year": 1895, "ppi": 400, "imagecount": 456},
+  {"id": "higheralgebraseq00hall", "class": "math", "year": 1891, "ppi": 300, "imagecount": 596},
+  {"id": "coursepuremath00hardrich", "class": "math", "year": 1921, "ppi": 500, "imagecount": 476},
+  {"id": "integralcalculus00edwarich", "class": "math", "year": 1896, "ppi": 600, "imagecount": 340},
+  {"id": "worksofarchimede00arch", "class": "math", "year": 1897, "ppi": 400, "imagecount": 528},
+  {"id": "logarithmictable00joneuoft", "class": "tables", "year": 1905, "ppi": 400, "imagecount": 172},
+  {"id": "logarithmictrigo00hedriala", "class": "tables", "year": 1920, "ppi": 400, "imagecount": 172},
+  {"id": "smithsonianmathe00smituoft", "class": "tables", "year": 1909, "ppi": 500, "imagecount": 390},
+  {"id": "tablesforstatist00pearuoft", "class": "tables", "year": 1914, "ppi": 300, "imagecount": 242},
+  {"id": "censusofcana1800cana", "class": "tables", "year": 1873, "ppi": 400, "imagecount": 528},
+  {"id": "textbookofbotany00stra", "class": "illustrated", "year": 1908, "ppi": 400, "imagecount": 770},
+  {"id": "armaturewindingm00brayrich", "class": "illustrated", "year": 1920, "ppi": 500, "imagecount": 556},
+  {"id": "humananatomyfora00frip", "class": "illustrated", "year": 1920, "ppi": 500, "imagecount": 308},
+  {"id": "cu31924080109832", "class": "illustrated", "year": 1912, "ppi": 300, "imagecount": 304},
+  {"id": "plinysnaturalhis00plinrich", "class": "old", "year": 1847, "ppi": 500, "imagecount": 724},
+  {"id": "williamofmalmesb1847will", "class": "old", "year": 1847, "ppi": 500, "imagecount": 572},
+  {"id": "travelsofmarcopo00polo", "class": "old", "year": 1844, "ppi": 400, "imagecount": 384},
+  {"id": "memoirsoflatewar01muns", "class": "old", "year": 1831, "ppi": 500, "imagecount": 348},
+  {"id": "lifecorresponden01smituoft", "class": "old", "year": 1848, "ppi": 400, "imagecount": 494}
+ ]
+}

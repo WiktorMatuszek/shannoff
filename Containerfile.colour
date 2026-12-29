@@ -1,0 +1,13 @@
+# The bench image with what the perceptual metric needs. Build Containerfile first:
+#   podman build -t shannoff-bench . && podman build -f Containerfile.colour -t shannoff-colour .
+# Add --build-arg TORCH=cu126 for an NVIDIA card, and run it with --device nvidia.com/gpu=all.
+ARG BASE=localhost/shannoff-bench
+FROM $BASE
+ARG TORCH=cpu
+RUN apt-get update && apt-get install -y --no-install-recommends python3-pip \
+ && rm -r /var/lib/apt/lists/* \
+ && pip install --break-system-packages --no-cache-dir --ignore-installed torch --index-url https://download.pytorch.org/whl/$TORCH \
+ && pip install --break-system-packages --no-cache-dir --no-deps torchvision --index-url https://download.pytorch.org/whl/$TORCH \
+ && pip install --break-system-packages --no-cache-dir --no-deps lpips tqdm
+ENV TORCH_HOME=/opt/torch
+RUN python3 -c "import torchvision; torchvision.models.alexnet(weights='IMAGENET1K_V1')"

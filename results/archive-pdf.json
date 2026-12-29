@@ -1,0 +1,122 @@
+{
+ "adventuresofsher00doylrich": {
+  "class": "prose",
+  "bytes": 26124425,
+  "pages": 364
+ },
+ "dracula00stok": {
+  "class": "prose",
+  "bytes": 22904901,
+  "pages": 444
+ },
+ "sonslovelawr00lawr": {
+  "class": "prose",
+  "bytes": 22161635,
+  "pages": 440
+ },
+ "smokygodorvoyage00emer": {
+  "class": "prose",
+  "bytes": 6242387,
+  "pages": 202
+ },
+ "literaturareligi03bruoft": {
+  "class": "prose",
+  "bytes": 12183252,
+  "pages": 206
+ },
+ "elementsofcoordi00lone": {
+  "class": "math",
+  "bytes": 22292625,
+  "pages": 456
+ },
+ "higheralgebraseq00hall": {
+  "class": "math",
+  "bytes": 28810719,
+  "pages": 596
+ },
+ "coursepuremath00hardrich": {
+  "class": "math",
+  "bytes": 33047588,
+  "pages": 476
+ },
+ "integralcalculus00edwarich": {
+  "class": "math",
+  "bytes": 17324484,
+  "pages": 340
+ },
+ "worksofarchimede00arch": {
+  "class": "math",
+  "bytes": 25032933,
+  "pages": 528
+ },
+ "logarithmictable00joneuoft": {
+  "class": "tables",
+  "bytes": 17944757,
+  "pages": 172
+ },
+ "logarithmictrigo00hedriala": {
+  "class": "tables",
+  "bytes": 7974619,
+  "pages": 172
+ },
+ "smithsonianmathe00smituoft": {
+  "class": "tables",
+  "bytes": 36260327,
+  "pages": 390
+ },
+ "tablesforstatist00pearuoft": {
+  "class": "tables",
+  "bytes": 14831104,
+  "pages": 242
+ },
+ "censusofcana1800cana": {
+  "class": "tables",
+  "bytes": 38231381,
+  "pages": 528
+ },
+ "textbookofbotany00stra": {
+  "class": "illustrated",
+  "bytes": 51691987,
+  "pages": 770
+ },
+ "armaturewindingm00brayrich": {
+  "class": "illustrated",
+  "bytes": 39552906,
+  "pages": 556
+ },
+ "humananatomyfora00frip": {
+  "class": "illustrated",
+  "bytes": 17767347,
+  "pages": 308
+ },
+ "cu31924080109832": {
+  "class": "illustrated",
+  "bytes": 6126637,
+  "pages": 304
+ },
+ "plinysnaturalhis00plinrich": {
+  "class": "old",
+  "bytes": 65173407,
+  "pages": 724
+ },
+ "williamofmalmesb1847will": {
+  "class": "old",
+  "bytes": 43536542,
+  "pages": 572
+ },
+ "travelsofmarcopo00polo": {
+  "class": "old",
+  "bytes": 16408472,
+  "pages": 384
+ },
+ "memoirsoflatewar01muns": {
+  "class": "old",
+  "bytes": 12517020,
+  "pages": 348
+ },
+ "lifecorresponden01smituoft": {
+  "class": "old",
+  "bytes": 21807448,
+  "pages": 494
+ }
+}

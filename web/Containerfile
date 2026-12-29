@@ -1,0 +1,28 @@
+# The site as plain files: podman build -f web/Containerfile -o web/dist .   (in the root of the repo)
+FROM docker.io/library/debian:trixie-slim AS sources
+RUN sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/debian.sources \
+ && apt-get update -qq && apt-get install -y -qq --no-install-recommends dpkg-dev >/dev/null
+WORKDIR /src
+RUN apt-get source -qq minidjvu && rm -r minidjvu-*/.pc && mv minidjvu-*/ minidjvu
+
+FROM docker.io/emscripten/emsdk:7.0.5 AS build
+COPY --from=sources /src/minidjvu /src/minidjvu
+WORKDIR /src/npm
+RUN for name in pdfjs-dist@6.5.438 @fontsource-variable/literata@6.0.0 @fontsource-variable/hanken-grotesk@6.0.0; do \
+      file=$(npm pack --silent $name) && tar xzf $file && mv package $(echo $name | sed 's/@[0-9.]*$//; s/.*\///') || exit 1; done \
+ && mkdir -p /site/pdfjs /site/fonts \
+ && cp -r pdfjs-dist/legacy/build/pdf.min.mjs pdfjs-dist/legacy/build/pdf.worker.min.mjs pdfjs-dist/wasm pdfjs-dist/cmaps pdfjs-dist/standard_fonts pdfjs-dist/iccs pdfjs-dist/LICENSE /site/pdfjs/ \
+ && cp literata/files/literata-latin-opsz-normal.woff2 /site/fonts/literata.woff2 && cp literata/LICENSE /site/fonts/literata-licence.txt \
+ && cp hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2 /site/fonts/hanken.woff2 && cp hanken-grotesk/LICENSE /site/fonts/hanken-licence.txt \
+ && cp /usr/share/common-licenses/GPL-2 /site/gpl-2.0.txt \
+ && cd /emsdk/upstream/emscripten && cat LICENSE system/lib/mimalloc/LICENSE system/lib/libc/musl/COPYRIGHT system/lib/libcxx/LICENSE.TXT > /site/emscripten-licences.txt
+WORKDIR /repo
+COPY tools /repo/tools
+COPY web/codec /repo/web/codec
+RUN sh web/codec/build.sh /src/minidjvu /site/codec
+COPY web/site /site
+COPY LICENSE /site/licence.txt
+RUN cp web/codec/build.sh /src/minidjvu/build-for-the-web.sh && tar -C /src -czf /site/minidjvu-source.tar.gz minidjvu
+
+FROM scratch
+COPY --from=build /site /

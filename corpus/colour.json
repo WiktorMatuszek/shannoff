@@ -1,0 +1,10 @@
+{
+ "pages_per_book": 10,
+ "books": [
+  {"id": "birdsnaturemagaz07marbrich", "class": "halftone colour", "year": 1896, "ppi": 500, "imagecount": 488},
+  {"id": "nationalgeograp171906nati", "class": "halftone grey", "year": 1906, "ppi": 400, "imagecount": 840},
+  {"id": "atlasofhumananat34told", "class": "coloured drawings", "year": 1919, "ppi": 400, "imagecount": 336},
+  {"id": "birdsNorthAmeri00", "class": "chromolithographs", "year": 1895, "ppi": 450, "imagecount": 460},
+  {"id": "colorkeytonort00chap", "class": "colour in text", "year": 1912, "ppi": 400, "imagecount": 380}
+ ]
+}

@@ -1,0 +1,4562 @@
+[
+ {
+  "book": "adventuresofsher00doylrich",
+  "class": "prose",
+  "codec": "djvu-cjb2",
+  "kind": "bitonal",
+  "bytes": 586536,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "armaturewindingm00brayrich",
+  "class": "illustrated",
+  "codec": "djvu-cjb2",
+  "kind": "bitonal",
+  "bytes": 596039,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "censusofcana1800cana",
+  "class": "tables",
+  "codec": "djvu-cjb2",
+  "kind": "bitonal",
+  "bytes": 691173,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "coursepuremath00hardrich",
+  "class": "math",
+  "codec": "djvu-cjb2",
+  "kind": "bitonal",
+  "bytes": 717767,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "cu31924080109832",
+  "class": "illustrated",
+  "codec": "djvu-cjb2",
+  "kind": "bitonal",
+  "bytes": 320829,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "dracula00stok",
+  "class": "prose",
+  "codec": "djvu-cjb2",
+  "kind": "bitonal",
+  "bytes": 615402,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "elementsofcoordi00lone",
+  "class": "math",
+  "codec": "djvu-cjb2",
+  "kind": "bitonal",
+  "bytes": 488271,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "higheralgebraseq00hall",
+  "class": "math",
+  "codec": "djvu-cjb2",
+  "kind": "bitonal",
+  "bytes": 454404,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "humananatomyfora00frip",
+  "class": "illustrated",
+  "codec": "djvu-cjb2",
+  "kind": "bitonal",
+  "bytes": 607438,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "integralcalculus00edwarich",
+  "class": "math",
+  "codec": "djvu-cjb2",
+  "kind": "bitonal",
+  "bytes": 472152,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "lifecorresponden01smituoft",
+  "class": "old",
+  "codec": "djvu-cjb2",
+  "kind": "bitonal",
+  "bytes": 544408,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "literaturareligi03bruoft",
+  "class": "prose",
+  "codec": "djvu-cjb2",
+  "kind": "bitonal",
+  "bytes": 571999,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "logarithmictable00joneuoft",
+  "class": "tables",
+  "codec": "djvu-cjb2",
+  "kind": "bitonal",
+  "bytes": 881936,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "logarithmictrigo00hedriala",
+  "class": "tables",
+  "codec": "djvu-cjb2",
+  "kind": "bitonal",
+  "bytes": 922059,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "memoirsoflatewar01muns",
+  "class": "old",
+  "codec": "djvu-cjb2",
+  "kind": "bitonal",
+  "bytes": 380844,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "plinysnaturalhis00plinrich",
+  "class": "old",
+  "codec": "djvu-cjb2",
+  "kind": "bitonal",
+  "bytes": 966094,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "smithsonianmathe00smituoft",
+  "class": "tables",
+  "codec": "djvu-cjb2",
+  "kind": "bitonal",
+  "bytes": 955704,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "smokygodorvoyage00emer",
+  "class": "prose",
+  "codec": "djvu-cjb2",
+  "kind": "bitonal",
+  "bytes": 328523,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "sonslovelawr00lawr",
+  "class": "prose",
+  "codec": "djvu-cjb2",
+  "kind": "bitonal",
+  "bytes": 617835,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "tablesforstatist00pearuoft",
+  "class": "tables",
+  "codec": "djvu-cjb2",
+  "kind": "bitonal",
+  "bytes": 771345,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "textbookofbotany00stra",
+  "class": "illustrated",
+  "codec": "djvu-cjb2",
+  "kind": "bitonal",
+  "bytes": 952676,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "travelsofmarcopo00polo",
+  "class": "old",
+  "codec": "djvu-cjb2",
+  "kind": "bitonal",
+  "bytes": 545400,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "williamofmalmesb1847will",
+  "class": "old",
+  "codec": "djvu-cjb2",
+  "kind": "bitonal",
+  "bytes": 766268,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "worksofarchimede00arch",
+  "class": "math",
+  "codec": "djvu-cjb2",
+  "kind": "bitonal",
+  "bytes": 366800,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "adventuresofsher00doylrich",
+  "class": "prose",
+  "codec": "djvu-cjb2-lossy",
+  "kind": "bitonal",
+  "bytes": 153836,
+  "pages": 20,
+  "changed_pixels": 2650537,
+  "shape_changes": 6535
+ },
+ {
+  "book": "armaturewindingm00brayrich",
+  "class": "illustrated",
+  "codec": "djvu-cjb2-lossy",
+  "kind": "bitonal",
+  "bytes": 322532,
+  "pages": 20,
+  "changed_pixels": 1391343,
+  "shape_changes": 3524
+ },
+ {
+  "book": "censusofcana1800cana",
+  "class": "tables",
+  "codec": "djvu-cjb2-lossy",
+  "kind": "bitonal",
+  "bytes": 584390,
+  "pages": 20,
+  "changed_pixels": 507434,
+  "shape_changes": 2603
+ },
+ {
+  "book": "coursepuremath00hardrich",
+  "class": "math",
+  "codec": "djvu-cjb2-lossy",
+  "kind": "bitonal",
+  "bytes": 373605,
+  "pages": 20,
+  "changed_pixels": 1864292,
+  "shape_changes": 5182
+ },
+ {
+  "book": "cu31924080109832",
+  "class": "illustrated",
+  "codec": "djvu-cjb2-lossy",
+  "kind": "bitonal",
+  "bytes": 235153,
+  "pages": 20,
+  "changed_pixels": 413579,
+  "shape_changes": 4171
+ },
+ {
+  "book": "dracula00stok",
+  "class": "prose",
+  "codec": "djvu-cjb2-lossy",
+  "kind": "bitonal",
+  "bytes": 208791,
+  "pages": 20,
+  "changed_pixels": 2305190,
+  "shape_changes": 3269
+ },
+ {
+  "book": "elementsofcoordi00lone",
+  "class": "math",
+  "codec": "djvu-cjb2-lossy",
+  "kind": "bitonal",
+  "bytes": 307899,
+  "pages": 20,
+  "changed_pixels": 942213,
+  "shape_changes": 1278
+ },
+ {
+  "book": "higheralgebraseq00hall",
+  "class": "math",
+  "codec": "djvu-cjb2-lossy",
+  "kind": "bitonal",
+  "bytes": 348515,
+  "pages": 20,
+  "changed_pixels": 588494,
+  "shape_changes": 13029
+ },
+ {
+  "book": "humananatomyfora00frip",
+  "class": "illustrated",
+  "codec": "djvu-cjb2-lossy",
+  "kind": "bitonal",
+  "bytes": 251780,
+  "pages": 20,
+  "changed_pixels": 2119317,
+  "shape_changes": 8118
+ },
+ {
+  "book": "integralcalculus00edwarich",
+  "class": "math",
+  "codec": "djvu-cjb2-lossy",
+  "kind": "bitonal",
+  "bytes": 255186,
+  "pages": 20,
+  "changed_pixels": 1113091,
+  "shape_changes": 4626
+ },
+ {
+  "book": "lifecorresponden01smituoft",
+  "class": "old",
+  "codec": "djvu-cjb2-lossy",
+  "kind": "bitonal",
+  "bytes": 260363,
+  "pages": 20,
+  "changed_pixels": 1552267,
+  "shape_changes": 2088
+ },
+ {
+  "book": "literaturareligi03bruoft",
+  "class": "prose",
+  "codec": "djvu-cjb2-lossy",
+  "kind": "bitonal",
+  "bytes": 293719,
+  "pages": 20,
+  "changed_pixels": 1601721,
+  "shape_changes": 1866
+ },
+ {
+  "book": "logarithmictable00joneuoft",
+  "class": "tables",
+  "codec": "djvu-cjb2-lossy",
+  "kind": "bitonal",
+  "bytes": 470727,
+  "pages": 20,
+  "changed_pixels": 2147036,
+  "shape_changes": 2260
+ },
+ {
+  "book": "logarithmictrigo00hedriala",
+  "class": "tables",
+  "codec": "djvu-cjb2-lossy",
+  "kind": "bitonal",
+  "bytes": 411440,
+  "pages": 20,
+  "changed_pixels": 2739220,
+  "shape_changes": 3059
+ },
+ {
+  "book": "memoirsoflatewar01muns",
+  "class": "old",
+  "codec": "djvu-cjb2-lossy",
+  "kind": "bitonal",
+  "bytes": 190810,
+  "pages": 20,
+  "changed_pixels": 1072278,
+  "shape_changes": 2455
+ },
+ {
+  "book": "plinysnaturalhis00plinrich",
+  "class": "old",
+  "codec": "djvu-cjb2-lossy",
+  "kind": "bitonal",
+  "bytes": 435736,
+  "pages": 20,
+  "changed_pixels": 3438273,
+  "shape_changes": 20059
+ },
+ {
+  "book": "smithsonianmathe00smituoft",
+  "class": "tables",
+  "codec": "djvu-cjb2-lossy",
+  "kind": "bitonal",
+  "bytes": 525481,
+  "pages": 20,
+  "changed_pixels": 2569497,
+  "shape_changes": 7294
+ },
+ {
+  "book": "smokygodorvoyage00emer",
+  "class": "prose",
+  "codec": "djvu-cjb2-lossy",
+  "kind": "bitonal",
+  "bytes": 232681,
+  "pages": 20,
+  "changed_pixels": 445112,
+  "shape_changes": 4041
+ },
+ {
+  "book": "sonslovelawr00lawr",
+  "class": "prose",
+  "codec": "djvu-cjb2-lossy",
+  "kind": "bitonal",
+  "bytes": 164190,
+  "pages": 20,
+  "changed_pixels": 2766914,
+  "shape_changes": 4059
+ },
+ {
+  "book": "tablesforstatist00pearuoft",
+  "class": "tables",
+  "codec": "djvu-cjb2-lossy",
+  "kind": "bitonal",
+  "bytes": 679096,
+  "pages": 20,
+  "changed_pixels": 476601,
+  "shape_changes": 11128
+ },
+ {
+  "book": "textbookofbotany00stra",
+  "class": "illustrated",
+  "codec": "djvu-cjb2-lossy",
+  "kind": "bitonal",
+  "bytes": 707094,
+  "pages": 20,
+  "changed_pixels": 1093688,
+  "shape_changes": 13688
+ },
+ {
+  "book": "travelsofmarcopo00polo",
+  "class": "old",
+  "codec": "djvu-cjb2-lossy",
+  "kind": "bitonal",
+  "bytes": 373198,
+  "pages": 20,
+  "changed_pixels": 951717,
+  "shape_changes": 1248
+ },
+ {
+  "book": "williamofmalmesb1847will",
+  "class": "old",
+  "codec": "djvu-cjb2-lossy",
+  "kind": "bitonal",
+  "bytes": 316185,
+  "pages": 20,
+  "changed_pixels": 2647340,
+  "shape_changes": 4192
+ },
+ {
+  "book": "worksofarchimede00arch",
+  "class": "math",
+  "codec": "djvu-cjb2-lossy",
+  "kind": "bitonal",
+  "bytes": 215152,
+  "pages": 20,
+  "changed_pixels": 799935,
+  "shape_changes": 502
+ },
+ {
+  "book": "adventuresofsher00doylrich",
+  "class": "prose",
+  "codec": "djvu-layers",
+  "kind": "colour",
+  "bytes": 282249,
+  "pages": 5,
+  "psnr": 24.87,
+  "ssim": 0.8458
+ },
+ {
+  "book": "armaturewindingm00brayrich",
+  "class": "illustrated",
+  "codec": "djvu-layers",
+  "kind": "colour",
+  "bytes": 382856,
+  "pages": 5,
+  "psnr": 25.14,
+  "ssim": 0.8514
+ },
+ {
+  "book": "censusofcana1800cana",
+  "class": "tables",
+  "codec": "djvu-layers",
+  "kind": "colour",
+  "bytes": 199788,
+  "pages": 5,
+  "psnr": 31.42,
+  "ssim": 0.9471
+ },
+ {
+  "book": "coursepuremath00hardrich",
+  "class": "math",
+  "codec": "djvu-layers",
+  "kind": "colour",
+  "bytes": 251954,
+  "pages": 5,
+  "psnr": 25.24,
+  "ssim": 0.9175
+ },
+ {
+  "book": "cu31924080109832",
+  "class": "illustrated",
+  "codec": "djvu-layers",
+  "kind": "colour",
+  "bytes": 97409,
+  "pages": 5,
+  "psnr": 28.09,
+  "ssim": 0.9844
+ },
+ {
+  "book": "dracula00stok",
+  "class": "prose",
+  "codec": "djvu-layers",
+  "kind": "colour",
+  "bytes": 255545,
+  "pages": 5,
+  "psnr": 25.41,
+  "ssim": 0.8883
+ },
+ {
+  "book": "elementsofcoordi00lone",
+  "class": "math",
+  "codec": "djvu-layers",
+  "kind": "colour",
+  "bytes": 278934,
+  "pages": 5,
+  "psnr": 25.58,
+  "ssim": 0.9302
+ },
+ {
+  "book": "higheralgebraseq00hall",
+  "class": "math",
+  "codec": "djvu-layers",
+  "kind": "colour",
+  "bytes": 181413,
+  "pages": 5,
+  "psnr": 28.03,
+  "ssim": 0.9518
+ },
+ {
+  "book": "humananatomyfora00frip",
+  "class": "illustrated",
+  "codec": "djvu-layers",
+  "kind": "colour",
+  "bytes": 220777,
+  "pages": 5,
+  "psnr": 25.59,
+  "ssim": 0.9309
+ },
+ {
+  "book": "integralcalculus00edwarich",
+  "class": "math",
+  "codec": "djvu-layers",
+  "kind": "colour",
+  "bytes": 284372,
+  "pages": 5,
+  "psnr": 26.98,
+  "ssim": 0.8634
+ },
+ {
+  "book": "lifecorresponden01smituoft",
+  "class": "old",
+  "codec": "djvu-layers",
+  "kind": "colour",
+  "bytes": 257566,
+  "pages": 5,
+  "psnr": 25.55,
+  "ssim": 0.9254
+ },
+ {
+  "book": "literaturareligi03bruoft",
+  "class": "prose",
+  "codec": "djvu-layers",
+  "kind": "colour",
+  "bytes": 217536,
+  "pages": 5,
+  "psnr": 25.85,
+  "ssim": 0.9203
+ },
+ {
+  "book": "logarithmictable00joneuoft",
+  "class": "tables",
+  "codec": "djvu-layers",
+  "kind": "colour",
+  "bytes": 341383,
+  "pages": 5,
+  "psnr": 25.63,
+  "ssim": 0.9198
+ },
+ {
+  "book": "logarithmictrigo00hedriala",
+  "class": "tables",
+  "codec": "djvu-layers",
+  "kind": "colour",
+  "bytes": 417333,
+  "pages": 5,
+  "psnr": 22.51,
+  "ssim": 0.8228
+ },
+ {
+  "book": "memoirsoflatewar01muns",
+  "class": "old",
+  "codec": "djvu-layers",
+  "kind": "colour",
+  "bytes": 156814,
+  "pages": 5,
+  "psnr": 26.15,
+  "ssim": 0.9274
+ },
+ {
+  "book": "plinysnaturalhis00plinrich",
+  "class": "old",
+  "codec": "djvu-layers",
+  "kind": "colour",
+  "bytes": 461487,
+  "pages": 5,
+  "psnr": 24.76,
+  "ssim": 0.842
+ },
+ {
+  "book": "smithsonianmathe00smituoft",
+  "class": "tables",
+  "codec": "djvu-layers",
+  "kind": "colour",
+  "bytes": 461144,
+  "pages": 5,
+  "psnr": 27.54,
+  "ssim": 0.9002
+ },
+ {
+  "book": "smokygodorvoyage00emer",
+  "class": "prose",
+  "codec": "djvu-layers",
+  "kind": "colour",
+  "bytes": 137762,
+  "pages": 5,
+  "psnr": 30.24,
+  "ssim": 0.924
+ },
+ {
+  "book": "sonslovelawr00lawr",
+  "class": "prose",
+  "codec": "djvu-layers",
+  "kind": "colour",
+  "bytes": 297902,
+  "pages": 5,
+  "psnr": 24.56,
+  "ssim": 0.9191
+ },
+ {
+  "book": "tablesforstatist00pearuoft",
+  "class": "tables",
+  "codec": "djvu-layers",
+  "kind": "colour",
+  "bytes": 276118,
+  "pages": 5,
+  "psnr": 29.07,
+  "ssim": 0.9295
+ },
+ {
+  "book": "textbookofbotany00stra",
+  "class": "illustrated",
+  "codec": "djvu-layers",
+  "kind": "colour",
+  "bytes": 342544,
+  "pages": 5,
+  "psnr": 27.0,
+  "ssim": 0.8663
+ },
+ {
+  "book": "travelsofmarcopo00polo",
+  "class": "old",
+  "codec": "djvu-layers",
+  "kind": "colour",
+  "bytes": 194677,
+  "pages": 5,
+  "psnr": 24.56,
+  "ssim": 0.9138
+ },
+ {
+  "book": "williamofmalmesb1847will",
+  "class": "old",
+  "codec": "djvu-layers",
+  "kind": "colour",
+  "bytes": 278181,
+  "pages": 5,
+  "psnr": 24.68,
+  "ssim": 0.9148
+ },
+ {
+  "book": "worksofarchimede00arch",
+  "class": "math",
+  "codec": "djvu-layers",
+  "kind": "colour",
+  "bytes": 152027,
+  "pages": 5,
+  "psnr": 26.66,
+  "ssim": 0.9566
+ },
+ {
+  "book": "adventuresofsher00doylrich",
+  "class": "prose",
+  "codec": "djvu-minidjvu",
+  "kind": "bitonal",
+  "bytes": 587604,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "armaturewindingm00brayrich",
+  "class": "illustrated",
+  "codec": "djvu-minidjvu",
+  "kind": "bitonal",
+  "bytes": 625535,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "censusofcana1800cana",
+  "class": "tables",
+  "codec": "djvu-minidjvu",
+  "kind": "bitonal",
+  "bytes": 798609,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "coursepuremath00hardrich",
+  "class": "math",
+  "codec": "djvu-minidjvu",
+  "kind": "bitonal",
+  "bytes": 723298,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "cu31924080109832",
+  "class": "illustrated",
+  "codec": "djvu-minidjvu",
+  "kind": "bitonal",
+  "bytes": 324878,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "dracula00stok",
+  "class": "prose",
+  "codec": "djvu-minidjvu",
+  "kind": "bitonal",
+  "bytes": 615929,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "elementsofcoordi00lone",
+  "class": "math",
+  "codec": "djvu-minidjvu",
+  "kind": "bitonal",
+  "bytes": 490423,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "higheralgebraseq00hall",
+  "class": "math",
+  "codec": "djvu-minidjvu",
+  "kind": "bitonal",
+  "bytes": 471508,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "humananatomyfora00frip",
+  "class": "illustrated",
+  "codec": "djvu-minidjvu",
+  "kind": "bitonal",
+  "bytes": 624892,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "integralcalculus00edwarich",
+  "class": "math",
+  "codec": "djvu-minidjvu",
+  "kind": "bitonal",
+  "bytes": 480851,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "lifecorresponden01smituoft",
+  "class": "old",
+  "codec": "djvu-minidjvu",
+  "kind": "bitonal",
+  "bytes": 544342,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "literaturareligi03bruoft",
+  "class": "prose",
+  "codec": "djvu-minidjvu",
+  "kind": "bitonal",
+  "bytes": 573473,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "logarithmictable00joneuoft",
+  "class": "tables",
+  "codec": "djvu-minidjvu",
+  "kind": "bitonal",
+  "bytes": 934367,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "logarithmictrigo00hedriala",
+  "class": "tables",
+  "codec": "djvu-minidjvu",
+  "kind": "bitonal",
+  "bytes": 957013,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "memoirsoflatewar01muns",
+  "class": "old",
+  "codec": "djvu-minidjvu",
+  "kind": "bitonal",
+  "bytes": 382825,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "plinysnaturalhis00plinrich",
+  "class": "old",
+  "codec": "djvu-minidjvu",
+  "kind": "bitonal",
+  "bytes": 971288,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "smithsonianmathe00smituoft",
+  "class": "tables",
+  "codec": "djvu-minidjvu",
+  "kind": "bitonal",
+  "bytes": 994614,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "smokygodorvoyage00emer",
+  "class": "prose",
+  "codec": "djvu-minidjvu",
+  "kind": "bitonal",
+  "bytes": 343746,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "sonslovelawr00lawr",
+  "class": "prose",
+  "codec": "djvu-minidjvu",
+  "kind": "bitonal",
+  "bytes": 618020,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "tablesforstatist00pearuoft",
+  "class": "tables",
+  "codec": "djvu-minidjvu",
+  "kind": "bitonal",
+  "bytes": 805786,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "textbookofbotany00stra",
+  "class": "illustrated",
+  "codec": "djvu-minidjvu",
+  "kind": "bitonal",
+  "bytes": 1009585,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "travelsofmarcopo00polo",
+  "class": "old",
+  "codec": "djvu-minidjvu",
+  "kind": "bitonal",
+  "bytes": 558925,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "williamofmalmesb1847will",
+  "class": "old",
+  "codec": "djvu-minidjvu",
+  "kind": "bitonal",
+  "bytes": 766945,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "worksofarchimede00arch",
+  "class": "math",
+  "codec": "djvu-minidjvu",
+  "kind": "bitonal",
+  "bytes": 372171,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "adventuresofsher00doylrich",
+  "class": "prose",
+  "codec": "djvu-minidjvu-a100",
+  "kind": "bitonal",
+  "bytes": 130326,
+  "pages": 20,
+  "changed_pixels": 2776695,
+  "shape_changes": 4880
+ },
+ {
+  "book": "armaturewindingm00brayrich",
+  "class": "illustrated",
+  "codec": "djvu-minidjvu-a100",
+  "kind": "bitonal",
+  "bytes": 316892,
+  "pages": 20,
+  "changed_pixels": 1677877,
+  "shape_changes": 1019
+ },
+ {
+  "book": "censusofcana1800cana",
+  "class": "tables",
+  "codec": "djvu-minidjvu-a100",
+  "kind": "bitonal",
+  "bytes": 664099,
+  "pages": 20,
+  "changed_pixels": 632563,
+  "shape_changes": 536
+ },
+ {
+  "book": "coursepuremath00hardrich",
+  "class": "math",
+  "codec": "djvu-minidjvu-a100",
+  "kind": "bitonal",
+  "bytes": 308333,
+  "pages": 20,
+  "changed_pixels": 2192112,
+  "shape_changes": 3097
+ },
+ {
+  "book": "cu31924080109832",
+  "class": "illustrated",
+  "codec": "djvu-minidjvu-a100",
+  "kind": "bitonal",
+  "bytes": 186807,
+  "pages": 20,
+  "changed_pixels": 676734,
+  "shape_changes": 7509
+ },
+ {
+  "book": "dracula00stok",
+  "class": "prose",
+  "codec": "djvu-minidjvu-a100",
+  "kind": "bitonal",
+  "bytes": 168585,
+  "pages": 20,
+  "changed_pixels": 2688232,
+  "shape_changes": 3251
+ },
+ {
+  "book": "elementsofcoordi00lone",
+  "class": "math",
+  "codec": "djvu-minidjvu-a100",
+  "kind": "bitonal",
+  "bytes": 220608,
+  "pages": 20,
+  "changed_pixels": 1384781,
+  "shape_changes": 637
+ },
+ {
+  "book": "higheralgebraseq00hall",
+  "class": "math",
+  "codec": "djvu-minidjvu-a100",
+  "kind": "bitonal",
+  "bytes": 303287,
+  "pages": 20,
+  "changed_pixels": 885688,
+  "shape_changes": 20609
+ },
+ {
+  "book": "humananatomyfora00frip",
+  "class": "illustrated",
+  "codec": "djvu-minidjvu-a100",
+  "kind": "bitonal",
+  "bytes": 253173,
+  "pages": 20,
+  "changed_pixels": 2340957,
+  "shape_changes": 2197
+ },
+ {
+  "book": "integralcalculus00edwarich",
+  "class": "math",
+  "codec": "djvu-minidjvu-a100",
+  "kind": "bitonal",
+  "bytes": 248885,
+  "pages": 20,
+  "changed_pixels": 1189392,
+  "shape_changes": 190
+ },
+ {
+  "book": "lifecorresponden01smituoft",
+  "class": "old",
+  "codec": "djvu-minidjvu-a100",
+  "kind": "bitonal",
+  "bytes": 209448,
+  "pages": 20,
+  "changed_pixels": 1923454,
+  "shape_changes": 2501
+ },
+ {
+  "book": "literaturareligi03bruoft",
+  "class": "prose",
+  "codec": "djvu-minidjvu-a100",
+  "kind": "bitonal",
+  "bytes": 192839,
+  "pages": 20,
+  "changed_pixels": 2181646,
+  "shape_changes": 3292
+ },
+ {
+  "book": "logarithmictable00joneuoft",
+  "class": "tables",
+  "codec": "djvu-minidjvu-a100",
+  "kind": "bitonal",
+  "bytes": 447647,
+  "pages": 20,
+  "changed_pixels": 2522700,
+  "shape_changes": 814
+ },
+ {
+  "book": "logarithmictrigo00hedriala",
+  "class": "tables",
+  "codec": "djvu-minidjvu-a100",
+  "kind": "bitonal",
+  "bytes": 473843,
+  "pages": 20,
+  "changed_pixels": 2644865,
+  "shape_changes": 1214
+ },
+ {
+  "book": "memoirsoflatewar01muns",
+  "class": "old",
+  "codec": "djvu-minidjvu-a100",
+  "kind": "bitonal",
+  "bytes": 155156,
+  "pages": 20,
+  "changed_pixels": 1310733,
+  "shape_changes": 2430
+ },
+ {
+  "book": "plinysnaturalhis00plinrich",
+  "class": "old",
+  "codec": "djvu-minidjvu-a100",
+  "kind": "bitonal",
+  "bytes": 422966,
+  "pages": 20,
+  "changed_pixels": 3453774,
+  "shape_changes": 14691
+ },
+ {
+  "book": "smithsonianmathe00smituoft",
+  "class": "tables",
+  "codec": "djvu-minidjvu-a100",
+  "kind": "bitonal",
+  "bytes": 555247,
+  "pages": 20,
+  "changed_pixels": 2514374,
+  "shape_changes": 4263
+ },
+ {
+  "book": "smokygodorvoyage00emer",
+  "class": "prose",
+  "codec": "djvu-minidjvu-a100",
+  "kind": "bitonal",
+  "bytes": 217055,
+  "pages": 20,
+  "changed_pixels": 623900,
+  "shape_changes": 546
+ },
+ {
+  "book": "sonslovelawr00lawr",
+  "class": "prose",
+  "codec": "djvu-minidjvu-a100",
+  "kind": "bitonal",
+  "bytes": 127513,
+  "pages": 20,
+  "changed_pixels": 2991195,
+  "shape_changes": 2591
+ },
+ {
+  "book": "tablesforstatist00pearuoft",
+  "class": "tables",
+  "codec": "djvu-minidjvu-a100",
+  "kind": "bitonal",
+  "bytes": 661210,
+  "pages": 20,
+  "changed_pixels": 697747,
+  "shape_changes": 13643
+ },
+ {
+  "book": "textbookofbotany00stra",
+  "class": "illustrated",
+  "codec": "djvu-minidjvu-a100",
+  "kind": "bitonal",
+  "bytes": 742128,
+  "pages": 20,
+  "changed_pixels": 1345041,
+  "shape_changes": 1080
+ },
+ {
+  "book": "travelsofmarcopo00polo",
+  "class": "old",
+  "codec": "djvu-minidjvu-a100",
+  "kind": "bitonal",
+  "bytes": 292693,
+  "pages": 20,
+  "changed_pixels": 1410582,
+  "shape_changes": 1027
+ },
+ {
+  "book": "williamofmalmesb1847will",
+  "class": "old",
+  "codec": "djvu-minidjvu-a100",
+  "kind": "bitonal",
+  "bytes": 240835,
+  "pages": 20,
+  "changed_pixels": 3253025,
+  "shape_changes": 6705
+ },
+ {
+  "book": "worksofarchimede00arch",
+  "class": "math",
+  "codec": "djvu-minidjvu-a100",
+  "kind": "bitonal",
+  "bytes": 152100,
+  "pages": 20,
+  "changed_pixels": 1139425,
+  "shape_changes": 489
+ },
+ {
+  "book": "adventuresofsher00doylrich",
+  "class": "prose",
+  "codec": "djvu-minidjvu-a100-lossy",
+  "kind": "bitonal",
+  "bytes": 121190,
+  "pages": 20,
+  "changed_pixels": 2169217,
+  "shape_changes": 1375
+ },
+ {
+  "book": "armaturewindingm00brayrich",
+  "class": "illustrated",
+  "codec": "djvu-minidjvu-a100-lossy",
+  "kind": "bitonal",
+  "bytes": 291166,
+  "pages": 20,
+  "changed_pixels": 1491825,
+  "shape_changes": 2431
+ },
+ {
+  "book": "censusofcana1800cana",
+  "class": "tables",
+  "codec": "djvu-minidjvu-a100-lossy",
+  "kind": "bitonal",
+  "bytes": 614387,
+  "pages": 20,
+  "changed_pixels": 773913,
+  "shape_changes": 2951
+ },
+ {
+  "book": "coursepuremath00hardrich",
+  "class": "math",
+  "codec": "djvu-minidjvu-a100-lossy",
+  "kind": "bitonal",
+  "bytes": 304666,
+  "pages": 20,
+  "changed_pixels": 1908490,
+  "shape_changes": 2745
+ },
+ {
+  "book": "cu31924080109832",
+  "class": "illustrated",
+  "codec": "djvu-minidjvu-a100-lossy",
+  "kind": "bitonal",
+  "bytes": 167496,
+  "pages": 20,
+  "changed_pixels": 696011,
+  "shape_changes": 3352
+ },
+ {
+  "book": "dracula00stok",
+  "class": "prose",
+  "codec": "djvu-minidjvu-a100-lossy",
+  "kind": "bitonal",
+  "bytes": 162989,
+  "pages": 20,
+  "changed_pixels": 2128136,
+  "shape_changes": 1177
+ },
+ {
+  "book": "elementsofcoordi00lone",
+  "class": "math",
+  "codec": "djvu-minidjvu-a100-lossy",
+  "kind": "bitonal",
+  "bytes": 212720,
+  "pages": 20,
+  "changed_pixels": 1281223,
+  "shape_changes": 561
+ },
+ {
+  "book": "higheralgebraseq00hall",
+  "class": "math",
+  "codec": "djvu-minidjvu-a100-lossy",
+  "kind": "bitonal",
+  "bytes": 301281,
+  "pages": 20,
+  "changed_pixels": 884259,
+  "shape_changes": 10728
+ },
+ {
+  "book": "humananatomyfora00frip",
+  "class": "illustrated",
+  "codec": "djvu-minidjvu-a100-lossy",
+  "kind": "bitonal",
+  "bytes": 205100,
+  "pages": 20,
+  "changed_pixels": 2000014,
+  "shape_changes": 6214
+ },
+ {
+  "book": "integralcalculus00edwarich",
+  "class": "math",
+  "codec": "djvu-minidjvu-a100-lossy",
+  "kind": "bitonal",
+  "bytes": 231660,
+  "pages": 20,
+  "changed_pixels": 1067670,
+  "shape_changes": 4206
+ },
+ {
+  "book": "lifecorresponden01smituoft",
+  "class": "old",
+  "codec": "djvu-minidjvu-a100-lossy",
+  "kind": "bitonal",
+  "bytes": 217371,
+  "pages": 20,
+  "changed_pixels": 1594604,
+  "shape_changes": 853
+ },
+ {
+  "book": "literaturareligi03bruoft",
+  "class": "prose",
+  "codec": "djvu-minidjvu-a100-lossy",
+  "kind": "bitonal",
+  "bytes": 177802,
+  "pages": 20,
+  "changed_pixels": 1948137,
+  "shape_changes": 799
+ },
+ {
+  "book": "logarithmictable00joneuoft",
+  "class": "tables",
+  "codec": "djvu-minidjvu-a100-lossy",
+  "kind": "bitonal",
+  "bytes": 416997,
+  "pages": 20,
+  "changed_pixels": 2282194,
+  "shape_changes": 1262
+ },
+ {
+  "book": "logarithmictrigo00hedriala",
+  "class": "tables",
+  "codec": "djvu-minidjvu-a100-lossy",
+  "kind": "bitonal",
+  "bytes": 442635,
+  "pages": 20,
+  "changed_pixels": 2465804,
+  "shape_changes": 585
+ },
+ {
+  "book": "memoirsoflatewar01muns",
+  "class": "old",
+  "codec": "djvu-minidjvu-a100-lossy",
+  "kind": "bitonal",
+  "bytes": 162916,
+  "pages": 20,
+  "changed_pixels": 1048034,
+  "shape_changes": 865
+ },
+ {
+  "book": "plinysnaturalhis00plinrich",
+  "class": "old",
+  "codec": "djvu-minidjvu-a100-lossy",
+  "kind": "bitonal",
+  "bytes": 383697,
+  "pages": 20,
+  "changed_pixels": 2837641,
+  "shape_changes": 4827
+ },
+ {
+  "book": "smithsonianmathe00smituoft",
+  "class": "tables",
+  "codec": "djvu-minidjvu-a100-lossy",
+  "kind": "bitonal",
+  "bytes": 513713,
+  "pages": 20,
+  "changed_pixels": 2307194,
+  "shape_changes": 2007
+ },
+ {
+  "book": "smokygodorvoyage00emer",
+  "class": "prose",
+  "codec": "djvu-minidjvu-a100-lossy",
+  "kind": "bitonal",
+  "bytes": 179619,
+  "pages": 20,
+  "changed_pixels": 662588,
+  "shape_changes": 4488
+ },
+ {
+  "book": "sonslovelawr00lawr",
+  "class": "prose",
+  "codec": "djvu-minidjvu-a100-lossy",
+  "kind": "bitonal",
+  "bytes": 127823,
+  "pages": 20,
+  "changed_pixels": 2377135,
+  "shape_changes": 435
+ },
+ {
+  "book": "tablesforstatist00pearuoft",
+  "class": "tables",
+  "codec": "djvu-minidjvu-a100-lossy",
+  "kind": "bitonal",
+  "bytes": 593534,
+  "pages": 20,
+  "changed_pixels": 1038191,
+  "shape_changes": 8780
+ },
+ {
+  "book": "textbookofbotany00stra",
+  "class": "illustrated",
+  "codec": "djvu-minidjvu-a100-lossy",
+  "kind": "bitonal",
+  "bytes": 626911,
+  "pages": 20,
+  "changed_pixels": 1511420,
+  "shape_changes": 13237
+ },
+ {
+  "book": "travelsofmarcopo00polo",
+  "class": "old",
+  "codec": "djvu-minidjvu-a100-lossy",
+  "kind": "bitonal",
+  "bytes": 269442,
+  "pages": 20,
+  "changed_pixels": 1324698,
+  "shape_changes": 636
+ },
+ {
+  "book": "williamofmalmesb1847will",
+  "class": "old",
+  "codec": "djvu-minidjvu-a100-lossy",
+  "kind": "bitonal",
+  "bytes": 228685,
+  "pages": 20,
+  "changed_pixels": 2614350,
+  "shape_changes": 1292
+ },
+ {
+  "book": "worksofarchimede00arch",
+  "class": "math",
+  "codec": "djvu-minidjvu-a100-lossy",
+  "kind": "bitonal",
+  "bytes": 149606,
+  "pages": 20,
+  "changed_pixels": 1041657,
+  "shape_changes": 270
+ },
+ {
+  "book": "adventuresofsher00doylrich",
+  "class": "prose",
+  "codec": "djvu-minidjvu-a20",
+  "kind": "bitonal",
+  "bytes": 531962,
+  "pages": 20,
+  "changed_pixels": 246092,
+  "shape_changes": 39
+ },
+ {
+  "book": "armaturewindingm00brayrich",
+  "class": "illustrated",
+  "codec": "djvu-minidjvu-a20",
+  "kind": "bitonal",
+  "bytes": 599844,
+  "pages": 20,
+  "changed_pixels": 87901,
+  "shape_changes": 4
+ },
+ {
+  "book": "censusofcana1800cana",
+  "class": "tables",
+  "codec": "djvu-minidjvu-a20",
+  "kind": "bitonal",
+  "bytes": 771104,
+  "pages": 20,
+  "changed_pixels": 115252,
+  "shape_changes": 2
+ },
+ {
+  "book": "coursepuremath00hardrich",
+  "class": "math",
+  "codec": "djvu-minidjvu-a20",
+  "kind": "bitonal",
+  "bytes": 689381,
+  "pages": 20,
+  "changed_pixels": 129110,
+  "shape_changes": 15
+ },
+ {
+  "book": "cu31924080109832",
+  "class": "illustrated",
+  "codec": "djvu-minidjvu-a20",
+  "kind": "bitonal",
+  "bytes": 310499,
+  "pages": 20,
+  "changed_pixels": 45729,
+  "shape_changes": 297
+ },
+ {
+  "book": "dracula00stok",
+  "class": "prose",
+  "codec": "djvu-minidjvu-a20",
+  "kind": "bitonal",
+  "bytes": 591029,
+  "pages": 20,
+  "changed_pixels": 113923,
+  "shape_changes": 1
+ },
+ {
+  "book": "elementsofcoordi00lone",
+  "class": "math",
+  "codec": "djvu-minidjvu-a20",
+  "kind": "bitonal",
+  "bytes": 477762,
+  "pages": 20,
+  "changed_pixels": 48832,
+  "shape_changes": 3
+ },
+ {
+  "book": "higheralgebraseq00hall",
+  "class": "math",
+  "codec": "djvu-minidjvu-a20",
+  "kind": "bitonal",
+  "bytes": 461477,
+  "pages": 20,
+  "changed_pixels": 42048,
+  "shape_changes": 699
+ },
+ {
+  "book": "humananatomyfora00frip",
+  "class": "illustrated",
+  "codec": "djvu-minidjvu-a20",
+  "kind": "bitonal",
+  "bytes": 579183,
+  "pages": 20,
+  "changed_pixels": 155298,
+  "shape_changes": 12
+ },
+ {
+  "book": "integralcalculus00edwarich",
+  "class": "math",
+  "codec": "djvu-minidjvu-a20",
+  "kind": "bitonal",
+  "bytes": 461031,
+  "pages": 20,
+  "changed_pixels": 67243,
+  "shape_changes": 0
+ },
+ {
+  "book": "lifecorresponden01smituoft",
+  "class": "old",
+  "codec": "djvu-minidjvu-a20",
+  "kind": "bitonal",
+  "bytes": 529242,
+  "pages": 20,
+  "changed_pixels": 59625,
+  "shape_changes": 9
+ },
+ {
+  "book": "literaturareligi03bruoft",
+  "class": "prose",
+  "codec": "djvu-minidjvu-a20",
+  "kind": "bitonal",
+  "bytes": 549893,
+  "pages": 20,
+  "changed_pixels": 90226,
+  "shape_changes": 8
+ },
+ {
+  "book": "logarithmictable00joneuoft",
+  "class": "tables",
+  "codec": "djvu-minidjvu-a20",
+  "kind": "bitonal",
+  "bytes": 903924,
+  "pages": 20,
+  "changed_pixels": 138287,
+  "shape_changes": 22
+ },
+ {
+  "book": "logarithmictrigo00hedriala",
+  "class": "tables",
+  "codec": "djvu-minidjvu-a20",
+  "kind": "bitonal",
+  "bytes": 919885,
+  "pages": 20,
+  "changed_pixels": 158533,
+  "shape_changes": 3
+ },
+ {
+  "book": "memoirsoflatewar01muns",
+  "class": "old",
+  "codec": "djvu-minidjvu-a20",
+  "kind": "bitonal",
+  "bytes": 369302,
+  "pages": 20,
+  "changed_pixels": 62416,
+  "shape_changes": 9
+ },
+ {
+  "book": "plinysnaturalhis00plinrich",
+  "class": "old",
+  "codec": "djvu-minidjvu-a20",
+  "kind": "bitonal",
+  "bytes": 942132,
+  "pages": 20,
+  "changed_pixels": 137727,
+  "shape_changes": 67
+ },
+ {
+  "book": "smithsonianmathe00smituoft",
+  "class": "tables",
+  "codec": "djvu-minidjvu-a20",
+  "kind": "bitonal",
+  "bytes": 949923,
+  "pages": 20,
+  "changed_pixels": 217311,
+  "shape_changes": 28
+ },
+ {
+  "book": "smokygodorvoyage00emer",
+  "class": "prose",
+  "codec": "djvu-minidjvu-a20",
+  "kind": "bitonal",
+  "bytes": 337639,
+  "pages": 20,
+  "changed_pixels": 14031,
+  "shape_changes": 1
+ },
+ {
+  "book": "sonslovelawr00lawr",
+  "class": "prose",
+  "codec": "djvu-minidjvu-a20",
+  "kind": "bitonal",
+  "bytes": 560794,
+  "pages": 20,
+  "changed_pixels": 273410,
+  "shape_changes": 35
+ },
+ {
+  "book": "tablesforstatist00pearuoft",
+  "class": "tables",
+  "codec": "djvu-minidjvu-a20",
+  "kind": "bitonal",
+  "bytes": 794936,
+  "pages": 20,
+  "changed_pixels": 49714,
+  "shape_changes": 554
+ },
+ {
+  "book": "textbookofbotany00stra",
+  "class": "illustrated",
+  "codec": "djvu-minidjvu-a20",
+  "kind": "bitonal",
+  "bytes": 980687,
+  "pages": 20,
+  "changed_pixels": 108780,
+  "shape_changes": 27
+ },
+ {
+  "book": "travelsofmarcopo00polo",
+  "class": "old",
+  "codec": "djvu-minidjvu-a20",
+  "kind": "bitonal",
+  "bytes": 540212,
+  "pages": 20,
+  "changed_pixels": 81597,
+  "shape_changes": 6
+ },
+ {
+  "book": "williamofmalmesb1847will",
+  "class": "old",
+  "codec": "djvu-minidjvu-a20",
+  "kind": "bitonal",
+  "bytes": 729361,
+  "pages": 20,
+  "changed_pixels": 160905,
+  "shape_changes": 14
+ },
+ {
+  "book": "worksofarchimede00arch",
+  "class": "math",
+  "codec": "djvu-minidjvu-a20",
+  "kind": "bitonal",
+  "bytes": 351710,
+  "pages": 20,
+  "changed_pixels": 79537,
+  "shape_changes": 1
+ },
+ {
+  "book": "adventuresofsher00doylrich",
+  "class": "prose",
+  "codec": "djvu-minidjvu-a50",
+  "kind": "bitonal",
+  "bytes": 220624,
+  "pages": 20,
+  "changed_pixels": 2092693,
+  "shape_changes": 1357
+ },
+ {
+  "book": "armaturewindingm00brayrich",
+  "class": "illustrated",
+  "codec": "djvu-minidjvu-a50",
+  "kind": "bitonal",
+  "bytes": 415360,
+  "pages": 20,
+  "changed_pixels": 1062937,
+  "shape_changes": 193
+ },
+ {
+  "book": "censusofcana1800cana",
+  "class": "tables",
+  "codec": "djvu-minidjvu-a50",
+  "kind": "bitonal",
+  "bytes": 737275,
+  "pages": 20,
+  "changed_pixels": 278723,
+  "shape_changes": 68
+ },
+ {
+  "book": "coursepuremath00hardrich",
+  "class": "math",
+  "codec": "djvu-minidjvu-a50",
+  "kind": "bitonal",
+  "bytes": 494486,
+  "pages": 20,
+  "changed_pixels": 1120683,
+  "shape_changes": 647
+ },
+ {
+  "book": "cu31924080109832",
+  "class": "illustrated",
+  "codec": "djvu-minidjvu-a50",
+  "kind": "bitonal",
+  "bytes": 261107,
+  "pages": 20,
+  "changed_pixels": 295386,
+  "shape_changes": 2746
+ },
+ {
+  "book": "dracula00stok",
+  "class": "prose",
+  "codec": "djvu-minidjvu-a50",
+  "kind": "bitonal",
+  "bytes": 359427,
+  "pages": 20,
+  "changed_pixels": 1428945,
+  "shape_changes": 516
+ },
+ {
+  "book": "elementsofcoordi00lone",
+  "class": "math",
+  "codec": "djvu-minidjvu-a50",
+  "kind": "bitonal",
+  "bytes": 402291,
+  "pages": 20,
+  "changed_pixels": 404425,
+  "shape_changes": 62
+ },
+ {
+  "book": "higheralgebraseq00hall",
+  "class": "math",
+  "codec": "djvu-minidjvu-a50",
+  "kind": "bitonal",
+  "bytes": 422818,
+  "pages": 20,
+  "changed_pixels": 222174,
+  "shape_changes": 4034
+ },
+ {
+  "book": "humananatomyfora00frip",
+  "class": "illustrated",
+  "codec": "djvu-minidjvu-a50",
+  "kind": "bitonal",
+  "bytes": 341918,
+  "pages": 20,
+  "changed_pixels": 1649583,
+  "shape_changes": 727
+ },
+ {
+  "book": "integralcalculus00edwarich",
+  "class": "math",
+  "codec": "djvu-minidjvu-a50",
+  "kind": "bitonal",
+  "bytes": 341036,
+  "pages": 20,
+  "changed_pixels": 663660,
+  "shape_changes": 16
+ },
+ {
+  "book": "lifecorresponden01smituoft",
+  "class": "old",
+  "codec": "djvu-minidjvu-a50",
+  "kind": "bitonal",
+  "bytes": 384939,
+  "pages": 20,
+  "changed_pixels": 831101,
+  "shape_changes": 243
+ },
+ {
+  "book": "literaturareligi03bruoft",
+  "class": "prose",
+  "codec": "djvu-minidjvu-a50",
+  "kind": "bitonal",
+  "bytes": 415823,
+  "pages": 20,
+  "changed_pixels": 770231,
+  "shape_changes": 341
+ },
+ {
+  "book": "logarithmictable00joneuoft",
+  "class": "tables",
+  "codec": "djvu-minidjvu-a50",
+  "kind": "bitonal",
+  "bytes": 672517,
+  "pages": 20,
+  "changed_pixels": 1348921,
+  "shape_changes": 347
+ },
+ {
+  "book": "logarithmictrigo00hedriala",
+  "class": "tables",
+  "codec": "djvu-minidjvu-a50",
+  "kind": "bitonal",
+  "bytes": 657559,
+  "pages": 20,
+  "changed_pixels": 1606265,
+  "shape_changes": 208
+ },
+ {
+  "book": "memoirsoflatewar01muns",
+  "class": "old",
+  "codec": "djvu-minidjvu-a50",
+  "kind": "bitonal",
+  "bytes": 276536,
+  "pages": 20,
+  "changed_pixels": 611269,
+  "shape_changes": 638
+ },
+ {
+  "book": "plinysnaturalhis00plinrich",
+  "class": "old",
+  "codec": "djvu-minidjvu-a50",
+  "kind": "bitonal",
+  "bytes": 699989,
+  "pages": 20,
+  "changed_pixels": 1474963,
+  "shape_changes": 2826
+ },
+ {
+  "book": "smithsonianmathe00smituoft",
+  "class": "tables",
+  "codec": "djvu-minidjvu-a50",
+  "kind": "bitonal",
+  "bytes": 703616,
+  "pages": 20,
+  "changed_pixels": 1576252,
+  "shape_changes": 814
+ },
+ {
+  "book": "smokygodorvoyage00emer",
+  "class": "prose",
+  "codec": "djvu-minidjvu-a50",
+  "kind": "bitonal",
+  "bytes": 295405,
+  "pages": 20,
+  "changed_pixels": 199269,
+  "shape_changes": 85
+ },
+ {
+  "book": "sonslovelawr00lawr",
+  "class": "prose",
+  "codec": "djvu-minidjvu-a50",
+  "kind": "bitonal",
+  "bytes": 242339,
+  "pages": 20,
+  "changed_pixels": 2204597,
+  "shape_changes": 604
+ },
+ {
+  "book": "tablesforstatist00pearuoft",
+  "class": "tables",
+  "codec": "djvu-minidjvu-a50",
+  "kind": "bitonal",
+  "bytes": 760029,
+  "pages": 20,
+  "changed_pixels": 211452,
+  "shape_changes": 3484
+ },
+ {
+  "book": "textbookofbotany00stra",
+  "class": "illustrated",
+  "codec": "djvu-minidjvu-a50",
+  "kind": "bitonal",
+  "bytes": 880999,
+  "pages": 20,
+  "changed_pixels": 614944,
+  "shape_changes": 238
+ },
+ {
+  "book": "travelsofmarcopo00polo",
+  "class": "old",
+  "codec": "djvu-minidjvu-a50",
+  "kind": "bitonal",
+  "bytes": 460658,
+  "pages": 20,
+  "changed_pixels": 488248,
+  "shape_changes": 157
+ },
+ {
+  "book": "williamofmalmesb1847will",
+  "class": "old",
+  "codec": "djvu-minidjvu-a50",
+  "kind": "bitonal",
+  "bytes": 480255,
+  "pages": 20,
+  "changed_pixels": 1593737,
+  "shape_changes": 1037
+ },
+ {
+  "book": "worksofarchimede00arch",
+  "class": "math",
+  "codec": "djvu-minidjvu-a50",
+  "kind": "bitonal",
+  "bytes": 258318,
+  "pages": 20,
+  "changed_pixels": 544666,
+  "shape_changes": 22
+ },
+ {
+  "book": "adventuresofsher00doylrich",
+  "class": "prose",
+  "codec": "g4",
+  "kind": "bitonal",
+  "bytes": 1061116,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "armaturewindingm00brayrich",
+  "class": "illustrated",
+  "codec": "g4",
+  "kind": "bitonal",
+  "bytes": 1037380,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "censusofcana1800cana",
+  "class": "tables",
+  "codec": "g4",
+  "kind": "bitonal",
+  "bytes": 1000526,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "coursepuremath00hardrich",
+  "class": "math",
+  "codec": "g4",
+  "kind": "bitonal",
+  "bytes": 1173712,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "cu31924080109832",
+  "class": "illustrated",
+  "codec": "g4",
+  "kind": "bitonal",
+  "bytes": 546910,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "dracula00stok",
+  "class": "prose",
+  "codec": "g4",
+  "kind": "bitonal",
+  "bytes": 1105644,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "elementsofcoordi00lone",
+  "class": "math",
+  "codec": "g4",
+  "kind": "bitonal",
+  "bytes": 794902,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "higheralgebraseq00hall",
+  "class": "math",
+  "codec": "g4",
+  "kind": "bitonal",
+  "bytes": 718384,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "humananatomyfora00frip",
+  "class": "illustrated",
+  "codec": "g4",
+  "kind": "bitonal",
+  "bytes": 1091340,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "integralcalculus00edwarich",
+  "class": "math",
+  "codec": "g4",
+  "kind": "bitonal",
+  "bytes": 712938,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "lifecorresponden01smituoft",
+  "class": "old",
+  "codec": "g4",
+  "kind": "bitonal",
+  "bytes": 924586,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "literaturareligi03bruoft",
+  "class": "prose",
+  "codec": "g4",
+  "kind": "bitonal",
+  "bytes": 1040110,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "logarithmictable00joneuoft",
+  "class": "tables",
+  "codec": "g4",
+  "kind": "bitonal",
+  "bytes": 1602986,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "logarithmictrigo00hedriala",
+  "class": "tables",
+  "codec": "g4",
+  "kind": "bitonal",
+  "bytes": 1759526,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "memoirsoflatewar01muns",
+  "class": "old",
+  "codec": "g4",
+  "kind": "bitonal",
+  "bytes": 640618,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "plinysnaturalhis00plinrich",
+  "class": "old",
+  "codec": "g4",
+  "kind": "bitonal",
+  "bytes": 1494224,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "smithsonianmathe00smituoft",
+  "class": "tables",
+  "codec": "g4",
+  "kind": "bitonal",
+  "bytes": 1687812,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "smokygodorvoyage00emer",
+  "class": "prose",
+  "codec": "g4",
+  "kind": "bitonal",
+  "bytes": 503432,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "sonslovelawr00lawr",
+  "class": "prose",
+  "codec": "g4",
+  "kind": "bitonal",
+  "bytes": 1187072,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "tablesforstatist00pearuoft",
+  "class": "tables",
+  "codec": "g4",
+  "kind": "bitonal",
+  "bytes": 1221276,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "textbookofbotany00stra",
+  "class": "illustrated",
+  "codec": "g4",
+  "kind": "bitonal",
+  "bytes": 1349236,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "travelsofmarcopo00polo",
+  "class": "old",
+  "codec": "g4",
+  "kind": "bitonal",
+  "bytes": 900328,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "williamofmalmesb1847will",
+  "class": "old",
+  "codec": "g4",
+  "kind": "bitonal",
+  "bytes": 1365164,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "worksofarchimede00arch",
+  "class": "math",
+  "codec": "g4",
+  "kind": "bitonal",
+  "bytes": 646936,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "adventuresofsher00doylrich",
+  "class": "prose",
+  "codec": "jbig2-generic",
+  "kind": "bitonal",
+  "bytes": 776460,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "armaturewindingm00brayrich",
+  "class": "illustrated",
+  "codec": "jbig2-generic",
+  "kind": "bitonal",
+  "bytes": 727179,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "censusofcana1800cana",
+  "class": "tables",
+  "codec": "jbig2-generic",
+  "kind": "bitonal",
+  "bytes": 774459,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "coursepuremath00hardrich",
+  "class": "math",
+  "codec": "jbig2-generic",
+  "kind": "bitonal",
+  "bytes": 888302,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "cu31924080109832",
+  "class": "illustrated",
+  "codec": "jbig2-generic",
+  "kind": "bitonal",
+  "bytes": 420928,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "dracula00stok",
+  "class": "prose",
+  "codec": "jbig2-generic",
+  "kind": "bitonal",
+  "bytes": 801626,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "elementsofcoordi00lone",
+  "class": "math",
+  "codec": "jbig2-generic",
+  "kind": "bitonal",
+  "bytes": 614776,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "higheralgebraseq00hall",
+  "class": "math",
+  "codec": "jbig2-generic",
+  "kind": "bitonal",
+  "bytes": 553777,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "humananatomyfora00frip",
+  "class": "illustrated",
+  "codec": "jbig2-generic",
+  "kind": "bitonal",
+  "bytes": 806656,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "integralcalculus00edwarich",
+  "class": "math",
+  "codec": "jbig2-generic",
+  "kind": "bitonal",
+  "bytes": 538759,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "lifecorresponden01smituoft",
+  "class": "old",
+  "codec": "jbig2-generic",
+  "kind": "bitonal",
+  "bytes": 683685,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "literaturareligi03bruoft",
+  "class": "prose",
+  "codec": "jbig2-generic",
+  "kind": "bitonal",
+  "bytes": 785605,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "logarithmictable00joneuoft",
+  "class": "tables",
+  "codec": "jbig2-generic",
+  "kind": "bitonal",
+  "bytes": 1218236,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "logarithmictrigo00hedriala",
+  "class": "tables",
+  "codec": "jbig2-generic",
+  "kind": "bitonal",
+  "bytes": 1344619,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "memoirsoflatewar01muns",
+  "class": "old",
+  "codec": "jbig2-generic",
+  "kind": "bitonal",
+  "bytes": 493438,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "plinysnaturalhis00plinrich",
+  "class": "old",
+  "codec": "jbig2-generic",
+  "kind": "bitonal",
+  "bytes": 1118834,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "smithsonianmathe00smituoft",
+  "class": "tables",
+  "codec": "jbig2-generic",
+  "kind": "bitonal",
+  "bytes": 1223595,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "smokygodorvoyage00emer",
+  "class": "prose",
+  "codec": "jbig2-generic",
+  "kind": "bitonal",
+  "bytes": 385118,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "sonslovelawr00lawr",
+  "class": "prose",
+  "codec": "jbig2-generic",
+  "kind": "bitonal",
+  "bytes": 863189,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "tablesforstatist00pearuoft",
+  "class": "tables",
+  "codec": "jbig2-generic",
+  "kind": "bitonal",
+  "bytes": 879498,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "textbookofbotany00stra",
+  "class": "illustrated",
+  "codec": "jbig2-generic",
+  "kind": "bitonal",
+  "bytes": 1059206,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "travelsofmarcopo00polo",
+  "class": "old",
+  "codec": "jbig2-generic",
+  "kind": "bitonal",
+  "bytes": 686869,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "williamofmalmesb1847will",
+  "class": "old",
+  "codec": "jbig2-generic",
+  "kind": "bitonal",
+  "bytes": 1020673,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "worksofarchimede00arch",
+  "class": "math",
+  "codec": "jbig2-generic",
+  "kind": "bitonal",
+  "bytes": 492301,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "adventuresofsher00doylrich",
+  "class": "prose",
+  "codec": "jbig2-symbols-0.92",
+  "kind": "bitonal",
+  "bytes": 728997,
+  "pages": 20,
+  "changed_pixels": 152093,
+  "shape_changes": 3
+ },
+ {
+  "book": "armaturewindingm00brayrich",
+  "class": "illustrated",
+  "codec": "jbig2-symbols-0.92",
+  "kind": "bitonal",
+  "bytes": 679508,
+  "pages": 20,
+  "changed_pixels": 101281,
+  "shape_changes": 2
+ },
+ {
+  "book": "censusofcana1800cana",
+  "class": "tables",
+  "codec": "jbig2-symbols-0.92",
+  "kind": "bitonal",
+  "bytes": 777105,
+  "pages": 20,
+  "changed_pixels": 26799,
+  "shape_changes": 0
+ },
+ {
+  "book": "coursepuremath00hardrich",
+  "class": "math",
+  "codec": "jbig2-symbols-0.92",
+  "kind": "bitonal",
+  "bytes": 863414,
+  "pages": 20,
+  "changed_pixels": 73040,
+  "shape_changes": 2
+ },
+ {
+  "book": "cu31924080109832",
+  "class": "illustrated",
+  "codec": "jbig2-symbols-0.92",
+  "kind": "bitonal",
+  "bytes": 392631,
+  "pages": 20,
+  "changed_pixels": 33361,
+  "shape_changes": 3
+ },
+ {
+  "book": "dracula00stok",
+  "class": "prose",
+  "codec": "jbig2-symbols-0.92",
+  "kind": "bitonal",
+  "bytes": 810966,
+  "pages": 20,
+  "changed_pixels": 79443,
+  "shape_changes": 0
+ },
+ {
+  "book": "elementsofcoordi00lone",
+  "class": "math",
+  "codec": "jbig2-symbols-0.92",
+  "kind": "bitonal",
+  "bytes": 636819,
+  "pages": 20,
+  "changed_pixels": 15327,
+  "shape_changes": 0
+ },
+ {
+  "book": "higheralgebraseq00hall",
+  "class": "math",
+  "codec": "jbig2-symbols-0.92",
+  "kind": "bitonal",
+  "bytes": 574055,
+  "pages": 20,
+  "changed_pixels": 21960,
+  "shape_changes": 44
+ },
+ {
+  "book": "humananatomyfora00frip",
+  "class": "illustrated",
+  "codec": "jbig2-symbols-0.92",
+  "kind": "bitonal",
+  "bytes": 664224,
+  "pages": 20,
+  "changed_pixels": 252211,
+  "shape_changes": 11
+ },
+ {
+  "book": "integralcalculus00edwarich",
+  "class": "math",
+  "codec": "jbig2-symbols-0.92",
+  "kind": "bitonal",
+  "bytes": 555777,
+  "pages": 20,
+  "changed_pixels": 24183,
+  "shape_changes": 0
+ },
+ {
+  "book": "lifecorresponden01smituoft",
+  "class": "old",
+  "codec": "jbig2-symbols-0.92",
+  "kind": "bitonal",
+  "bytes": 694936,
+  "pages": 20,
+  "changed_pixels": 63873,
+  "shape_changes": 0
+ },
+ {
+  "book": "literaturareligi03bruoft",
+  "class": "prose",
+  "codec": "jbig2-symbols-0.92",
+  "kind": "bitonal",
+  "bytes": 763415,
+  "pages": 20,
+  "changed_pixels": 65987,
+  "shape_changes": 3
+ },
+ {
+  "book": "logarithmictable00joneuoft",
+  "class": "tables",
+  "codec": "jbig2-symbols-0.92",
+  "kind": "bitonal",
+  "bytes": 1124167,
+  "pages": 20,
+  "changed_pixels": 87179,
+  "shape_changes": 0
+ },
+ {
+  "book": "logarithmictrigo00hedriala",
+  "class": "tables",
+  "codec": "jbig2-symbols-0.92",
+  "kind": "bitonal",
+  "bytes": 1177172,
+  "pages": 20,
+  "changed_pixels": 155668,
+  "shape_changes": 1
+ },
+ {
+  "book": "memoirsoflatewar01muns",
+  "class": "old",
+  "codec": "jbig2-symbols-0.92",
+  "kind": "bitonal",
+  "bytes": 496307,
+  "pages": 20,
+  "changed_pixels": 32730,
+  "shape_changes": 2
+ },
+ {
+  "book": "plinysnaturalhis00plinrich",
+  "class": "old",
+  "codec": "jbig2-symbols-0.92",
+  "kind": "bitonal",
+  "bytes": 1198030,
+  "pages": 20,
+  "changed_pixels": 29345,
+  "shape_changes": 0
+ },
+ {
+  "book": "smithsonianmathe00smituoft",
+  "class": "tables",
+  "codec": "jbig2-symbols-0.92",
+  "kind": "bitonal",
+  "bytes": 1125784,
+  "pages": 20,
+  "changed_pixels": 93979,
+  "shape_changes": 1
+ },
+ {
+  "book": "smokygodorvoyage00emer",
+  "class": "prose",
+  "codec": "jbig2-symbols-0.92",
+  "kind": "bitonal",
+  "bytes": 398086,
+  "pages": 20,
+  "changed_pixels": 17336,
+  "shape_changes": 4
+ },
+ {
+  "book": "sonslovelawr00lawr",
+  "class": "prose",
+  "codec": "jbig2-symbols-0.92",
+  "kind": "bitonal",
+  "bytes": 697750,
+  "pages": 20,
+  "changed_pixels": 293793,
+  "shape_changes": 7
+ },
+ {
+  "book": "tablesforstatist00pearuoft",
+  "class": "tables",
+  "codec": "jbig2-symbols-0.92",
+  "kind": "bitonal",
+  "bytes": 881950,
+  "pages": 20,
+  "changed_pixels": 17504,
+  "shape_changes": 16
+ },
+ {
+  "book": "textbookofbotany00stra",
+  "class": "illustrated",
+  "codec": "jbig2-symbols-0.92",
+  "kind": "bitonal",
+  "bytes": 1072101,
+  "pages": 20,
+  "changed_pixels": 58883,
+  "shape_changes": 3
+ },
+ {
+  "book": "travelsofmarcopo00polo",
+  "class": "old",
+  "codec": "jbig2-symbols-0.92",
+  "kind": "bitonal",
+  "bytes": 717356,
+  "pages": 20,
+  "changed_pixels": 23994,
+  "shape_changes": 0
+ },
+ {
+  "book": "williamofmalmesb1847will",
+  "class": "old",
+  "codec": "jbig2-symbols-0.92",
+  "kind": "bitonal",
+  "bytes": 1016714,
+  "pages": 20,
+  "changed_pixels": 95570,
+  "shape_changes": 4
+ },
+ {
+  "book": "worksofarchimede00arch",
+  "class": "math",
+  "codec": "jbig2-symbols-0.92",
+  "kind": "bitonal",
+  "bytes": 441576,
+  "pages": 20,
+  "changed_pixels": 71848,
+  "shape_changes": 1
+ },
+ {
+  "book": "adventuresofsher00doylrich",
+  "class": "prose",
+  "codec": "jbig2-symbols-0.97",
+  "kind": "bitonal",
+  "bytes": 848737,
+  "pages": 20,
+  "changed_pixels": 510,
+  "shape_changes": 0
+ },
+ {
+  "book": "armaturewindingm00brayrich",
+  "class": "illustrated",
+  "codec": "jbig2-symbols-0.97",
+  "kind": "bitonal",
+  "bytes": 763179,
+  "pages": 20,
+  "changed_pixels": 699,
+  "shape_changes": 0
+ },
+ {
+  "book": "censusofcana1800cana",
+  "class": "tables",
+  "codec": "jbig2-symbols-0.97",
+  "kind": "bitonal",
+  "bytes": 802603,
+  "pages": 20,
+  "changed_pixels": 4033,
+  "shape_changes": 0
+ },
+ {
+  "book": "coursepuremath00hardrich",
+  "class": "math",
+  "codec": "jbig2-symbols-0.97",
+  "kind": "bitonal",
+  "bytes": 924724,
+  "pages": 20,
+  "changed_pixels": 7661,
+  "shape_changes": 0
+ },
+ {
+  "book": "cu31924080109832",
+  "class": "illustrated",
+  "codec": "jbig2-symbols-0.97",
+  "kind": "bitonal",
+  "bytes": 434312,
+  "pages": 20,
+  "changed_pixels": 505,
+  "shape_changes": 0
+ },
+ {
+  "book": "dracula00stok",
+  "class": "prose",
+  "codec": "jbig2-symbols-0.97",
+  "kind": "bitonal",
+  "bytes": 872780,
+  "pages": 20,
+  "changed_pixels": 477,
+  "shape_changes": 0
+ },
+ {
+  "book": "elementsofcoordi00lone",
+  "class": "math",
+  "codec": "jbig2-symbols-0.97",
+  "kind": "bitonal",
+  "bytes": 650066,
+  "pages": 20,
+  "changed_pixels": 324,
+  "shape_changes": 0
+ },
+ {
+  "book": "higheralgebraseq00hall",
+  "class": "math",
+  "codec": "jbig2-symbols-0.97",
+  "kind": "bitonal",
+  "bytes": 591982,
+  "pages": 20,
+  "changed_pixels": 1374,
+  "shape_changes": 2
+ },
+ {
+  "book": "humananatomyfora00frip",
+  "class": "illustrated",
+  "codec": "jbig2-symbols-0.97",
+  "kind": "bitonal",
+  "bytes": 864234,
+  "pages": 20,
+  "changed_pixels": 7160,
+  "shape_changes": 1
+ },
+ {
+  "book": "integralcalculus00edwarich",
+  "class": "math",
+  "codec": "jbig2-symbols-0.97",
+  "kind": "bitonal",
+  "bytes": 572284,
+  "pages": 20,
+  "changed_pixels": 189,
+  "shape_changes": 0
+ },
+ {
+  "book": "lifecorresponden01smituoft",
+  "class": "old",
+  "codec": "jbig2-symbols-0.97",
+  "kind": "bitonal",
+  "bytes": 744748,
+  "pages": 20,
+  "changed_pixels": 3715,
+  "shape_changes": 0
+ },
+ {
+  "book": "literaturareligi03bruoft",
+  "class": "prose",
+  "codec": "jbig2-symbols-0.97",
+  "kind": "bitonal",
+  "bytes": 829044,
+  "pages": 20,
+  "changed_pixels": 481,
+  "shape_changes": 0
+ },
+ {
+  "book": "logarithmictable00joneuoft",
+  "class": "tables",
+  "codec": "jbig2-symbols-0.97",
+  "kind": "bitonal",
+  "bytes": 1218108,
+  "pages": 20,
+  "changed_pixels": 537,
+  "shape_changes": 0
+ },
+ {
+  "book": "logarithmictrigo00hedriala",
+  "class": "tables",
+  "codec": "jbig2-symbols-0.97",
+  "kind": "bitonal",
+  "bytes": 1332361,
+  "pages": 20,
+  "changed_pixels": 1322,
+  "shape_changes": 0
+ },
+ {
+  "book": "memoirsoflatewar01muns",
+  "class": "old",
+  "codec": "jbig2-symbols-0.97",
+  "kind": "bitonal",
+  "bytes": 525457,
+  "pages": 20,
+  "changed_pixels": 387,
+  "shape_changes": 0
+ },
+ {
+  "book": "plinysnaturalhis00plinrich",
+  "class": "old",
+  "codec": "jbig2-symbols-0.97",
+  "kind": "bitonal",
+  "bytes": 1218665,
+  "pages": 20,
+  "changed_pixels": 438,
+  "shape_changes": 0
+ },
+ {
+  "book": "smithsonianmathe00smituoft",
+  "class": "tables",
+  "codec": "jbig2-symbols-0.97",
+  "kind": "bitonal",
+  "bytes": 1199650,
+  "pages": 20,
+  "changed_pixels": 5691,
+  "shape_changes": 0
+ },
+ {
+  "book": "smokygodorvoyage00emer",
+  "class": "prose",
+  "codec": "jbig2-symbols-0.97",
+  "kind": "bitonal",
+  "bytes": 413185,
+  "pages": 20,
+  "changed_pixels": 148,
+  "shape_changes": 0
+ },
+ {
+  "book": "sonslovelawr00lawr",
+  "class": "prose",
+  "codec": "jbig2-symbols-0.97",
+  "kind": "bitonal",
+  "bytes": 929552,
+  "pages": 20,
+  "changed_pixels": 1689,
+  "shape_changes": 0
+ },
+ {
+  "book": "tablesforstatist00pearuoft",
+  "class": "tables",
+  "codec": "jbig2-symbols-0.97",
+  "kind": "bitonal",
+  "bytes": 900728,
+  "pages": 20,
+  "changed_pixels": 317,
+  "shape_changes": 1
+ },
+ {
+  "book": "textbookofbotany00stra",
+  "class": "illustrated",
+  "codec": "jbig2-symbols-0.97",
+  "kind": "bitonal",
+  "bytes": 1134416,
+  "pages": 20,
+  "changed_pixels": 546,
+  "shape_changes": 0
+ },
+ {
+  "book": "travelsofmarcopo00polo",
+  "class": "old",
+  "codec": "jbig2-symbols-0.97",
+  "kind": "bitonal",
+  "bytes": 742434,
+  "pages": 20,
+  "changed_pixels": 221,
+  "shape_changes": 0
+ },
+ {
+  "book": "williamofmalmesb1847will",
+  "class": "old",
+  "codec": "jbig2-symbols-0.97",
+  "kind": "bitonal",
+  "bytes": 1099277,
+  "pages": 20,
+  "changed_pixels": 1621,
+  "shape_changes": 0
+ },
+ {
+  "book": "worksofarchimede00arch",
+  "class": "math",
+  "codec": "jbig2-symbols-0.97",
+  "kind": "bitonal",
+  "bytes": 514464,
+  "pages": 20,
+  "changed_pixels": 1020,
+  "shape_changes": 0
+ },
+ {
+  "book": "adventuresofsher00doylrich",
+  "class": "prose",
+  "codec": "jxl-d1",
+  "kind": "colour",
+  "bytes": 5348842,
+  "pages": 5,
+  "psnr": 41.89,
+  "ssim": 0.9905
+ },
+ {
+  "book": "armaturewindingm00brayrich",
+  "class": "illustrated",
+  "codec": "jxl-d1",
+  "kind": "colour",
+  "bytes": 7653805,
+  "pages": 5,
+  "psnr": 41.5,
+  "ssim": 0.9889
+ },
+ {
+  "book": "censusofcana1800cana",
+  "class": "tables",
+  "codec": "jxl-d1",
+  "kind": "colour",
+  "bytes": 3069999,
+  "pages": 5,
+  "psnr": 47.94,
+  "ssim": 0.9939
+ },
+ {
+  "book": "coursepuremath00hardrich",
+  "class": "math",
+  "codec": "jxl-d1",
+  "kind": "colour",
+  "bytes": 4886918,
+  "pages": 5,
+  "psnr": 42.39,
+  "ssim": 0.9887
+ },
+ {
+  "book": "cu31924080109832",
+  "class": "illustrated",
+  "codec": "jxl-d1",
+  "kind": "colour",
+  "bytes": 2001056,
+  "pages": 5,
+  "psnr": 45.36,
+  "ssim": 0.9954
+ },
+ {
+  "book": "dracula00stok",
+  "class": "prose",
+  "codec": "jxl-d1",
+  "kind": "colour",
+  "bytes": 4025170,
+  "pages": 5,
+  "psnr": 45.49,
+  "ssim": 0.9932
+ },
+ {
+  "book": "elementsofcoordi00lone",
+  "class": "math",
+  "codec": "jxl-d1",
+  "kind": "colour",
+  "bytes": 3938649,
+  "pages": 5,
+  "psnr": 43.41,
+  "ssim": 0.9928
+ },
+ {
+  "book": "higheralgebraseq00hall",
+  "class": "math",
+  "codec": "jxl-d1",
+  "kind": "colour",
+  "bytes": 2445197,
+  "pages": 5,
+  "psnr": 46.04,
+  "ssim": 0.9946
+ },
+ {
+  "book": "humananatomyfora00frip",
+  "class": "illustrated",
+  "codec": "jxl-d1",
+  "kind": "colour",
+  "bytes": 3538081,
+  "pages": 5,
+  "psnr": 46.94,
+  "ssim": 0.9942
+ },
+ {
+  "book": "integralcalculus00edwarich",
+  "class": "math",
+  "codec": "jxl-d1",
+  "kind": "colour",
+  "bytes": 5892785,
+  "pages": 5,
+  "psnr": 42.44,
+  "ssim": 0.9894
+ },
+ {
+  "book": "lifecorresponden01smituoft",
+  "class": "old",
+  "codec": "jxl-d1",
+  "kind": "colour",
+  "bytes": 2935125,
+  "pages": 5,
+  "psnr": 44.29,
+  "ssim": 0.9954
+ },
+ {
+  "book": "literaturareligi03bruoft",
+  "class": "prose",
+  "codec": "jxl-d1",
+  "kind": "colour",
+  "bytes": 3537786,
+  "pages": 5,
+  "psnr": 44.74,
+  "ssim": 0.9936
+ },
+ {
+  "book": "logarithmictable00joneuoft",
+  "class": "tables",
+  "codec": "jxl-d1",
+  "kind": "colour",
+  "bytes": 5295460,
+  "pages": 5,
+  "psnr": 42.56,
+  "ssim": 0.9947
+ },
+ {
+  "book": "logarithmictrigo00hedriala",
+  "class": "tables",
+  "codec": "jxl-d1",
+  "kind": "colour",
+  "bytes": 5413588,
+  "pages": 5,
+  "psnr": 40.37,
+  "ssim": 0.9931
+ },
+ {
+  "book": "memoirsoflatewar01muns",
+  "class": "old",
+  "codec": "jxl-d1",
+  "kind": "colour",
+  "bytes": 2105026,
+  "pages": 5,
+  "psnr": 46.66,
+  "ssim": 0.9943
+ },
+ {
+  "book": "plinysnaturalhis00plinrich",
+  "class": "old",
+  "codec": "jxl-d1",
+  "kind": "colour",
+  "bytes": 8011751,
+  "pages": 5,
+  "psnr": 41.21,
+  "ssim": 0.9888
+ },
+ {
+  "book": "smithsonianmathe00smituoft",
+  "class": "tables",
+  "codec": "jxl-d1",
+  "kind": "colour",
+  "bytes": 5829162,
+  "pages": 5,
+  "psnr": 45.03,
+  "ssim": 0.9945
+ },
+ {
+  "book": "smokygodorvoyage00emer",
+  "class": "prose",
+  "codec": "jxl-d1",
+  "kind": "colour",
+  "bytes": 1655387,
+  "pages": 5,
+  "psnr": 47.45,
+  "ssim": 0.9939
+ },
+ {
+  "book": "sonslovelawr00lawr",
+  "class": "prose",
+  "codec": "jxl-d1",
+  "kind": "colour",
+  "bytes": 4936128,
+  "pages": 5,
+  "psnr": 45.47,
+  "ssim": 0.9934
+ },
+ {
+  "book": "tablesforstatist00pearuoft",
+  "class": "tables",
+  "codec": "jxl-d1",
+  "kind": "colour",
+  "bytes": 3478683,
+  "pages": 5,
+  "psnr": 43.94,
+  "ssim": 0.994
+ },
+ {
+  "book": "textbookofbotany00stra",
+  "class": "illustrated",
+  "codec": "jxl-d1",
+  "kind": "colour",
+  "bytes": 4303173,
+  "pages": 5,
+  "psnr": 42.8,
+  "ssim": 0.9915
+ },
+ {
+  "book": "travelsofmarcopo00polo",
+  "class": "old",
+  "codec": "jxl-d1",
+  "kind": "colour",
+  "bytes": 2311938,
+  "pages": 5,
+  "psnr": 44.28,
+  "ssim": 0.9938
+ },
+ {
+  "book": "williamofmalmesb1847will",
+  "class": "old",
+  "codec": "jxl-d1",
+  "kind": "colour",
+  "bytes": 4434025,
+  "pages": 5,
+  "psnr": 43.78,
+  "ssim": 0.9939
+ },
+ {
+  "book": "worksofarchimede00arch",
+  "class": "math",
+  "codec": "jxl-d1",
+  "kind": "colour",
+  "bytes": 2488662,
+  "pages": 5,
+  "psnr": 45.54,
+  "ssim": 0.9947
+ },
+ {
+  "book": "adventuresofsher00doylrich",
+  "class": "prose",
+  "codec": "jxl-d3",
+  "kind": "colour",
+  "bytes": 2224352,
+  "pages": 5,
+  "psnr": 37.63,
+  "ssim": 0.9702
+ },
+ {
+  "book": "armaturewindingm00brayrich",
+  "class": "illustrated",
+  "codec": "jxl-d3",
+  "kind": "colour",
+  "bytes": 3025129,
+  "pages": 5,
+  "psnr": 37.24,
+  "ssim": 0.9625
+ },
+ {
+  "book": "censusofcana1800cana",
+  "class": "tables",
+  "codec": "jxl-d3",
+  "kind": "colour",
+  "bytes": 1385755,
+  "pages": 5,
+  "psnr": 42.94,
+  "ssim": 0.9864
+ },
+ {
+  "book": "coursepuremath00hardrich",
+  "class": "math",
+  "codec": "jxl-d3",
+  "kind": "colour",
+  "bytes": 2056823,
+  "pages": 5,
+  "psnr": 38.66,
+  "ssim": 0.975
+ },
+ {
+  "book": "cu31924080109832",
+  "class": "illustrated",
+  "codec": "jxl-d3",
+  "kind": "colour",
+  "bytes": 1205224,
+  "pages": 5,
+  "psnr": 37.71,
+  "ssim": 0.9891
+ },
+ {
+  "book": "dracula00stok",
+  "class": "prose",
+  "codec": "jxl-d3",
+  "kind": "colour",
+  "bytes": 1903081,
+  "pages": 5,
+  "psnr": 39.93,
+  "ssim": 0.9808
+ },
+ {
+  "book": "elementsofcoordi00lone",
+  "class": "math",
+  "codec": "jxl-d3",
+  "kind": "colour",
+  "bytes": 1801173,
+  "pages": 5,
+  "psnr": 38.05,
+  "ssim": 0.9806
+ },
+ {
+  "book": "higheralgebraseq00hall",
+  "class": "math",
+  "codec": "jxl-d3",
+  "kind": "colour",
+  "bytes": 1192421,
+  "pages": 5,
+  "psnr": 41.57,
+  "ssim": 0.9892
+ },
+ {
+  "book": "humananatomyfora00frip",
+  "class": "illustrated",
+  "codec": "jxl-d3",
+  "kind": "colour",
+  "bytes": 1670133,
+  "pages": 5,
+  "psnr": 40.85,
+  "ssim": 0.9864
+ },
+ {
+  "book": "integralcalculus00edwarich",
+  "class": "math",
+  "codec": "jxl-d3",
+  "kind": "colour",
+  "bytes": 2286288,
+  "pages": 5,
+  "psnr": 38.31,
+  "ssim": 0.9674
+ },
+ {
+  "book": "lifecorresponden01smituoft",
+  "class": "old",
+  "codec": "jxl-d3",
+  "kind": "colour",
+  "bytes": 1386450,
+  "pages": 5,
+  "psnr": 39.87,
+  "ssim": 0.9898
+ },
+ {
+  "book": "literaturareligi03bruoft",
+  "class": "prose",
+  "codec": "jxl-d3",
+  "kind": "colour",
+  "bytes": 1685860,
+  "pages": 5,
+  "psnr": 39.02,
+  "ssim": 0.9835
+ },
+ {
+  "book": "logarithmictable00joneuoft",
+  "class": "tables",
+  "codec": "jxl-d3",
+  "kind": "colour",
+  "bytes": 2431720,
+  "pages": 5,
+  "psnr": 38.19,
+  "ssim": 0.987
+ },
+ {
+  "book": "logarithmictrigo00hedriala",
+  "class": "tables",
+  "codec": "jxl-d3",
+  "kind": "colour",
+  "bytes": 2344372,
+  "pages": 5,
+  "psnr": 35.56,
+  "ssim": 0.9759
+ },
+ {
+  "book": "memoirsoflatewar01muns",
+  "class": "old",
+  "codec": "jxl-d3",
+  "kind": "colour",
+  "bytes": 1013821,
+  "pages": 5,
+  "psnr": 41.13,
+  "ssim": 0.9863
+ },
+ {
+  "book": "plinysnaturalhis00plinrich",
+  "class": "old",
+  "codec": "jxl-d3",
+  "kind": "colour",
+  "bytes": 3099242,
+  "pages": 5,
+  "psnr": 37.01,
+  "ssim": 0.9622
+ },
+ {
+  "book": "smithsonianmathe00smituoft",
+  "class": "tables",
+  "codec": "jxl-d3",
+  "kind": "colour",
+  "bytes": 2711201,
+  "pages": 5,
+  "psnr": 41.06,
+  "ssim": 0.987
+ },
+ {
+  "book": "smokygodorvoyage00emer",
+  "class": "prose",
+  "codec": "jxl-d3",
+  "kind": "colour",
+  "bytes": 770263,
+  "pages": 5,
+  "psnr": 42.33,
+  "ssim": 0.9845
+ },
+ {
+  "book": "sonslovelawr00lawr",
+  "class": "prose",
+  "codec": "jxl-d3",
+  "kind": "colour",
+  "bytes": 2305999,
+  "pages": 5,
+  "psnr": 39.05,
+  "ssim": 0.9819
+ },
+ {
+  "book": "tablesforstatist00pearuoft",
+  "class": "tables",
+  "codec": "jxl-d3",
+  "kind": "colour",
+  "bytes": 1499978,
+  "pages": 5,
+  "psnr": 39.78,
+  "ssim": 0.9858
+ },
+ {
+  "book": "textbookofbotany00stra",
+  "class": "illustrated",
+  "codec": "jxl-d3",
+  "kind": "colour",
+  "bytes": 1849822,
+  "pages": 5,
+  "psnr": 38.48,
+  "ssim": 0.9732
+ },
+ {
+  "book": "travelsofmarcopo00polo",
+  "class": "old",
+  "codec": "jxl-d3",
+  "kind": "colour",
+  "bytes": 1100518,
+  "pages": 5,
+  "psnr": 37.95,
+  "ssim": 0.9829
+ },
+ {
+  "book": "williamofmalmesb1847will",
+  "class": "old",
+  "codec": "jxl-d3",
+  "kind": "colour",
+  "bytes": 2101233,
+  "pages": 5,
+  "psnr": 38.45,
+  "ssim": 0.9839
+ },
+ {
+  "book": "worksofarchimede00arch",
+  "class": "math",
+  "codec": "jxl-d3",
+  "kind": "colour",
+  "bytes": 1191877,
+  "pages": 5,
+  "psnr": 40.19,
+  "ssim": 0.9888
+ },
+ {
+  "book": "adventuresofsher00doylrich",
+  "class": "prose",
+  "codec": "jxl-d8",
+  "kind": "colour",
+  "bytes": 1066175,
+  "pages": 5,
+  "psnr": 34.41,
+  "ssim": 0.9214
+ },
+ {
+  "book": "armaturewindingm00brayrich",
+  "class": "illustrated",
+  "codec": "jxl-d8",
+  "kind": "colour",
+  "bytes": 1403373,
+  "pages": 5,
+  "psnr": 34.04,
+  "ssim": 0.913
+ },
+ {
+  "book": "censusofcana1800cana",
+  "class": "tables",
+  "codec": "jxl-d8",
+  "kind": "colour",
+  "bytes": 693274,
+  "pages": 5,
+  "psnr": 38.64,
+  "ssim": 0.9735
+ },
+ {
+  "book": "coursepuremath00hardrich",
+  "class": "math",
+  "codec": "jxl-d8",
+  "kind": "colour",
+  "bytes": 1039163,
+  "pages": 5,
+  "psnr": 35.38,
+  "ssim": 0.9545
+ },
+ {
+  "book": "cu31924080109832",
+  "class": "illustrated",
+  "codec": "jxl-d8",
+  "kind": "colour",
+  "bytes": 717500,
+  "pages": 5,
+  "psnr": 31.23,
+  "ssim": 0.9815
+ },
+ {
+  "book": "dracula00stok",
+  "class": "prose",
+  "codec": "jxl-d8",
+  "kind": "colour",
+  "bytes": 981961,
+  "pages": 5,
+  "psnr": 35.42,
+  "ssim": 0.9514
+ },
+ {
+  "book": "elementsofcoordi00lone",
+  "class": "math",
+  "codec": "jxl-d8",
+  "kind": "colour",
+  "bytes": 898113,
+  "pages": 5,
+  "psnr": 33.46,
+  "ssim": 0.9609
+ },
+ {
+  "book": "higheralgebraseq00hall",
+  "class": "math",
+  "codec": "jxl-d8",
+  "kind": "colour",
+  "bytes": 648729,
+  "pages": 5,
+  "psnr": 37.4,
+  "ssim": 0.9788
+ },
+ {
+  "book": "humananatomyfora00frip",
+  "class": "illustrated",
+  "codec": "jxl-d8",
+  "kind": "colour",
+  "bytes": 884059,
+  "pages": 5,
+  "psnr": 36.04,
+  "ssim": 0.9728
+ },
+ {
+  "book": "integralcalculus00edwarich",
+  "class": "math",
+  "codec": "jxl-d8",
+  "kind": "colour",
+  "bytes": 1034399,
+  "pages": 5,
+  "psnr": 35.26,
+  "ssim": 0.9209
+ },
+ {
+  "book": "lifecorresponden01smituoft",
+  "class": "old",
+  "codec": "jxl-d8",
+  "kind": "colour",
+  "bytes": 772082,
+  "pages": 5,
+  "psnr": 36.08,
+  "ssim": 0.9773
+ },
+ {
+  "book": "literaturareligi03bruoft",
+  "class": "prose",
+  "codec": "jxl-d8",
+  "kind": "colour",
+  "bytes": 882847,
+  "pages": 5,
+  "psnr": 34.46,
+  "ssim": 0.9617
+ },
+ {
+  "book": "logarithmictable00joneuoft",
+  "class": "tables",
+  "codec": "jxl-d8",
+  "kind": "colour",
+  "bytes": 1313128,
+  "pages": 5,
+  "psnr": 34.57,
+  "ssim": 0.9694
+ },
+ {
+  "book": "logarithmictrigo00hedriala",
+  "class": "tables",
+  "codec": "jxl-d8",
+  "kind": "colour",
+  "bytes": 1215452,
+  "pages": 5,
+  "psnr": 32.01,
+  "ssim": 0.9411
+ },
+ {
+  "book": "memoirsoflatewar01muns",
+  "class": "old",
+  "codec": "jxl-d8",
+  "kind": "colour",
+  "bytes": 527514,
+  "pages": 5,
+  "psnr": 36.37,
+  "ssim": 0.9687
+ },
+ {
+  "book": "plinysnaturalhis00plinrich",
+  "class": "old",
+  "codec": "jxl-d8",
+  "kind": "colour",
+  "bytes": 1466107,
+  "pages": 5,
+  "psnr": 33.93,
+  "ssim": 0.9147
+ },
+ {
+  "book": "smithsonianmathe00smituoft",
+  "class": "tables",
+  "codec": "jxl-d8",
+  "kind": "colour",
+  "bytes": 1384572,
+  "pages": 5,
+  "psnr": 37.2,
+  "ssim": 0.9669
+ },
+ {
+  "book": "smokygodorvoyage00emer",
+  "class": "prose",
+  "codec": "jxl-d8",
+  "kind": "colour",
+  "bytes": 373353,
+  "pages": 5,
+  "psnr": 37.82,
+  "ssim": 0.9606
+ },
+ {
+  "book": "sonslovelawr00lawr",
+  "class": "prose",
+  "codec": "jxl-d8",
+  "kind": "colour",
+  "bytes": 1180155,
+  "pages": 5,
+  "psnr": 34.19,
+  "ssim": 0.9621
+ },
+ {
+  "book": "tablesforstatist00pearuoft",
+  "class": "tables",
+  "codec": "jxl-d8",
+  "kind": "colour",
+  "bytes": 752016,
+  "pages": 5,
+  "psnr": 36.52,
+  "ssim": 0.9685
+ },
+ {
+  "book": "textbookofbotany00stra",
+  "class": "illustrated",
+  "codec": "jxl-d8",
+  "kind": "colour",
+  "bytes": 894913,
+  "pages": 5,
+  "psnr": 34.65,
+  "ssim": 0.9285
+ },
+ {
+  "book": "travelsofmarcopo00polo",
+  "class": "old",
+  "codec": "jxl-d8",
+  "kind": "colour",
+  "bytes": 577969,
+  "pages": 5,
+  "psnr": 33.1,
+  "ssim": 0.9619
+ },
+ {
+  "book": "williamofmalmesb1847will",
+  "class": "old",
+  "codec": "jxl-d8",
+  "kind": "colour",
+  "bytes": 1075110,
+  "pages": 5,
+  "psnr": 33.92,
+  "ssim": 0.9644
+ },
+ {
+  "book": "worksofarchimede00arch",
+  "class": "math",
+  "codec": "jxl-d8",
+  "kind": "colour",
+  "bytes": 640028,
+  "pages": 5,
+  "psnr": 35.46,
+  "ssim": 0.979
+ },
+ {
+  "book": "adventuresofsher00doylrich",
+  "class": "prose",
+  "codec": "jxl-lossless",
+  "kind": "bitonal",
+  "bytes": 1172493,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "armaturewindingm00brayrich",
+  "class": "illustrated",
+  "codec": "jxl-lossless",
+  "kind": "bitonal",
+  "bytes": 1111225,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "censusofcana1800cana",
+  "class": "tables",
+  "codec": "jxl-lossless",
+  "kind": "bitonal",
+  "bytes": 1053283,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "coursepuremath00hardrich",
+  "class": "math",
+  "codec": "jxl-lossless",
+  "kind": "bitonal",
+  "bytes": 1294256,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "cu31924080109832",
+  "class": "illustrated",
+  "codec": "jxl-lossless",
+  "kind": "bitonal",
+  "bytes": 471737,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "dracula00stok",
+  "class": "prose",
+  "codec": "jxl-lossless",
+  "kind": "bitonal",
+  "bytes": 1182763,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "elementsofcoordi00lone",
+  "class": "math",
+  "codec": "jxl-lossless",
+  "kind": "bitonal",
+  "bytes": 874634,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "higheralgebraseq00hall",
+  "class": "math",
+  "codec": "jxl-lossless",
+  "kind": "bitonal",
+  "bytes": 819306,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "humananatomyfora00frip",
+  "class": "illustrated",
+  "codec": "jxl-lossless",
+  "kind": "bitonal",
+  "bytes": 1154974,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "integralcalculus00edwarich",
+  "class": "math",
+  "codec": "jxl-lossless",
+  "kind": "bitonal",
+  "bytes": 833584,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "lifecorresponden01smituoft",
+  "class": "old",
+  "codec": "jxl-lossless",
+  "kind": "bitonal",
+  "bytes": 980466,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "literaturareligi03bruoft",
+  "class": "prose",
+  "codec": "jxl-lossless",
+  "kind": "bitonal",
+  "bytes": 1103806,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "logarithmictable00joneuoft",
+  "class": "tables",
+  "codec": "jxl-lossless",
+  "kind": "bitonal",
+  "bytes": 1670064,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "logarithmictrigo00hedriala",
+  "class": "tables",
+  "codec": "jxl-lossless",
+  "kind": "bitonal",
+  "bytes": 1683118,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "memoirsoflatewar01muns",
+  "class": "old",
+  "codec": "jxl-lossless",
+  "kind": "bitonal",
+  "bytes": 684367,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "plinysnaturalhis00plinrich",
+  "class": "old",
+  "codec": "jxl-lossless",
+  "kind": "bitonal",
+  "bytes": 1598362,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "smithsonianmathe00smituoft",
+  "class": "tables",
+  "codec": "jxl-lossless",
+  "kind": "bitonal",
+  "bytes": 1777819,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "smokygodorvoyage00emer",
+  "class": "prose",
+  "codec": "jxl-lossless",
+  "kind": "bitonal",
+  "bytes": 529802,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "sonslovelawr00lawr",
+  "class": "prose",
+  "codec": "jxl-lossless",
+  "kind": "bitonal",
+  "bytes": 1292746,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "tablesforstatist00pearuoft",
+  "class": "tables",
+  "codec": "jxl-lossless",
+  "kind": "bitonal",
+  "bytes": 1147528,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "textbookofbotany00stra",
+  "class": "illustrated",
+  "codec": "jxl-lossless",
+  "kind": "bitonal",
+  "bytes": 1338862,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "travelsofmarcopo00polo",
+  "class": "old",
+  "codec": "jxl-lossless",
+  "kind": "bitonal",
+  "bytes": 903588,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "williamofmalmesb1847will",
+  "class": "old",
+  "codec": "jxl-lossless",
+  "kind": "bitonal",
+  "bytes": 1405198,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "worksofarchimede00arch",
+  "class": "math",
+  "codec": "jxl-lossless",
+  "kind": "bitonal",
+  "bytes": 720058,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "adventuresofsher00doylrich",
+  "class": "prose",
+  "codec": "raw",
+  "kind": "bitonal",
+  "bytes": 18081240,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "armaturewindingm00brayrich",
+  "class": "illustrated",
+  "codec": "raw",
+  "kind": "bitonal",
+  "bytes": 25132000,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "censusofcana1800cana",
+  "class": "tables",
+  "codec": "raw",
+  "kind": "bitonal",
+  "bytes": 20157500,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "coursepuremath00hardrich",
+  "class": "math",
+  "codec": "raw",
+  "kind": "bitonal",
+  "bytes": 21479640,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "cu31924080109832",
+  "class": "illustrated",
+  "codec": "raw",
+  "kind": "bitonal",
+  "bytes": 6235980,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "dracula00stok",
+  "class": "prose",
+  "codec": "raw",
+  "kind": "bitonal",
+  "bytes": 16254000,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "elementsofcoordi00lone",
+  "class": "math",
+  "codec": "raw",
+  "kind": "bitonal",
+  "bytes": 16406700,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "higheralgebraseq00hall",
+  "class": "math",
+  "codec": "raw",
+  "kind": "bitonal",
+  "bytes": 16405360,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "humananatomyfora00frip",
+  "class": "illustrated",
+  "codec": "raw",
+  "kind": "bitonal",
+  "bytes": 18825540,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "integralcalculus00edwarich",
+  "class": "math",
+  "codec": "raw",
+  "kind": "bitonal",
+  "bytes": 21297600,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "lifecorresponden01smituoft",
+  "class": "old",
+  "codec": "raw",
+  "kind": "bitonal",
+  "bytes": 15863172,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "literaturareligi03bruoft",
+  "class": "prose",
+  "codec": "raw",
+  "kind": "bitonal",
+  "bytes": 14702800,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "logarithmictable00joneuoft",
+  "class": "tables",
+  "codec": "raw",
+  "kind": "bitonal",
+  "bytes": 22695680,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "logarithmictrigo00hedriala",
+  "class": "tables",
+  "codec": "raw",
+  "kind": "bitonal",
+  "bytes": 13582800,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "memoirsoflatewar01muns",
+  "class": "old",
+  "codec": "raw",
+  "kind": "bitonal",
+  "bytes": 11387280,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "plinysnaturalhis00plinrich",
+  "class": "old",
+  "codec": "raw",
+  "kind": "bitonal",
+  "bytes": 26291480,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "smithsonianmathe00smituoft",
+  "class": "tables",
+  "codec": "raw",
+  "kind": "bitonal",
+  "bytes": 28870960,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "smokygodorvoyage00emer",
+  "class": "prose",
+  "codec": "raw",
+  "kind": "bitonal",
+  "bytes": 10277760,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "sonslovelawr00lawr",
+  "class": "prose",
+  "codec": "raw",
+  "kind": "bitonal",
+  "bytes": 20896720,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "tablesforstatist00pearuoft",
+  "class": "tables",
+  "codec": "raw",
+  "kind": "bitonal",
+  "bytes": 18357724,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "textbookofbotany00stra",
+  "class": "illustrated",
+  "codec": "raw",
+  "kind": "bitonal",
+  "bytes": 15890240,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "travelsofmarcopo00polo",
+  "class": "old",
+  "codec": "raw",
+  "kind": "bitonal",
+  "bytes": 8682840,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "williamofmalmesb1847will",
+  "class": "old",
+  "codec": "raw",
+  "kind": "bitonal",
+  "bytes": 17310260,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "worksofarchimede00arch",
+  "class": "math",
+  "codec": "raw",
+  "kind": "bitonal",
+  "bytes": 14960680,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "adventuresofsher00doylrich",
+  "class": "prose",
+  "codec": "zip",
+  "kind": "bitonal",
+  "bytes": 2112688,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "armaturewindingm00brayrich",
+  "class": "illustrated",
+  "codec": "zip",
+  "kind": "bitonal",
+  "bytes": 1998520,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "censusofcana1800cana",
+  "class": "tables",
+  "codec": "zip",
+  "kind": "bitonal",
+  "bytes": 1785231,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "coursepuremath00hardrich",
+  "class": "math",
+  "codec": "zip",
+  "kind": "bitonal",
+  "bytes": 2402542,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "cu31924080109832",
+  "class": "illustrated",
+  "codec": "zip",
+  "kind": "bitonal",
+  "bytes": 893586,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "dracula00stok",
+  "class": "prose",
+  "codec": "zip",
+  "kind": "bitonal",
+  "bytes": 2155729,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "elementsofcoordi00lone",
+  "class": "math",
+  "codec": "zip",
+  "kind": "bitonal",
+  "bytes": 1527671,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "higheralgebraseq00hall",
+  "class": "math",
+  "codec": "zip",
+  "kind": "bitonal",
+  "bytes": 1420889,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "humananatomyfora00frip",
+  "class": "illustrated",
+  "codec": "zip",
+  "kind": "bitonal",
+  "bytes": 2082279,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "integralcalculus00edwarich",
+  "class": "math",
+  "codec": "zip",
+  "kind": "bitonal",
+  "bytes": 1550272,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "lifecorresponden01smituoft",
+  "class": "old",
+  "codec": "zip",
+  "kind": "bitonal",
+  "bytes": 1775280,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "literaturareligi03bruoft",
+  "class": "prose",
+  "codec": "zip",
+  "kind": "bitonal",
+  "bytes": 1967504,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "logarithmictable00joneuoft",
+  "class": "tables",
+  "codec": "zip",
+  "kind": "bitonal",
+  "bytes": 3066668,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "logarithmictrigo00hedriala",
+  "class": "tables",
+  "codec": "zip",
+  "kind": "bitonal",
+  "bytes": 3116935,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "memoirsoflatewar01muns",
+  "class": "old",
+  "codec": "zip",
+  "kind": "bitonal",
+  "bytes": 1200736,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "plinysnaturalhis00plinrich",
+  "class": "old",
+  "codec": "zip",
+  "kind": "bitonal",
+  "bytes": 3105584,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "smithsonianmathe00smituoft",
+  "class": "tables",
+  "codec": "zip",
+  "kind": "bitonal",
+  "bytes": 3478611,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "smokygodorvoyage00emer",
+  "class": "prose",
+  "codec": "zip",
+  "kind": "bitonal",
+  "bytes": 985564,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "sonslovelawr00lawr",
+  "class": "prose",
+  "codec": "zip",
+  "kind": "bitonal",
+  "bytes": 2383031,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "tablesforstatist00pearuoft",
+  "class": "tables",
+  "codec": "zip",
+  "kind": "bitonal",
+  "bytes": 1985174,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "textbookofbotany00stra",
+  "class": "illustrated",
+  "codec": "zip",
+  "kind": "bitonal",
+  "bytes": 2381208,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "travelsofmarcopo00polo",
+  "class": "old",
+  "codec": "zip",
+  "kind": "bitonal",
+  "bytes": 1542773,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "williamofmalmesb1847will",
+  "class": "old",
+  "codec": "zip",
+  "kind": "bitonal",
+  "bytes": 2508606,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "worksofarchimede00arch",
+  "class": "math",
+  "codec": "zip",
+  "kind": "bitonal",
+  "bytes": 1261061,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "adventuresofsher00doylrich",
+  "class": "prose",
+  "codec": "zip-lzma",
+  "kind": "bitonal",
+  "bytes": 1485337,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "armaturewindingm00brayrich",
+  "class": "illustrated",
+  "codec": "zip-lzma",
+  "kind": "bitonal",
+  "bytes": 1456645,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "censusofcana1800cana",
+  "class": "tables",
+  "codec": "zip-lzma",
+  "kind": "bitonal",
+  "bytes": 1265892,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "coursepuremath00hardrich",
+  "class": "math",
+  "codec": "zip-lzma",
+  "kind": "bitonal",
+  "bytes": 1690355,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "cu31924080109832",
+  "class": "illustrated",
+  "codec": "zip-lzma",
+  "kind": "bitonal",
+  "bytes": 691654,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "dracula00stok",
+  "class": "prose",
+  "codec": "zip-lzma",
+  "kind": "bitonal",
+  "bytes": 1526888,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "elementsofcoordi00lone",
+  "class": "math",
+  "codec": "zip-lzma",
+  "kind": "bitonal",
+  "bytes": 1117946,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "higheralgebraseq00hall",
+  "class": "math",
+  "codec": "zip-lzma",
+  "kind": "bitonal",
+  "bytes": 1047067,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "humananatomyfora00frip",
+  "class": "illustrated",
+  "codec": "zip-lzma",
+  "kind": "bitonal",
+  "bytes": 1490382,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "integralcalculus00edwarich",
+  "class": "math",
+  "codec": "zip-lzma",
+  "kind": "bitonal",
+  "bytes": 1097799,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "lifecorresponden01smituoft",
+  "class": "old",
+  "codec": "zip-lzma",
+  "kind": "bitonal",
+  "bytes": 1287378,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "literaturareligi03bruoft",
+  "class": "prose",
+  "codec": "zip-lzma",
+  "kind": "bitonal",
+  "bytes": 1432509,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "logarithmictable00joneuoft",
+  "class": "tables",
+  "codec": "zip-lzma",
+  "kind": "bitonal",
+  "bytes": 2134846,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "logarithmictrigo00hedriala",
+  "class": "tables",
+  "codec": "zip-lzma",
+  "kind": "bitonal",
+  "bytes": 2169846,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "memoirsoflatewar01muns",
+  "class": "old",
+  "codec": "zip-lzma",
+  "kind": "bitonal",
+  "bytes": 871507,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "plinysnaturalhis00plinrich",
+  "class": "old",
+  "codec": "zip-lzma",
+  "kind": "bitonal",
+  "bytes": 2117209,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "smithsonianmathe00smituoft",
+  "class": "tables",
+  "codec": "zip-lzma",
+  "kind": "bitonal",
+  "bytes": 2283966,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "smokygodorvoyage00emer",
+  "class": "prose",
+  "codec": "zip-lzma",
+  "kind": "bitonal",
+  "bytes": 718967,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "sonslovelawr00lawr",
+  "class": "prose",
+  "codec": "zip-lzma",
+  "kind": "bitonal",
+  "bytes": 1657309,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "tablesforstatist00pearuoft",
+  "class": "tables",
+  "codec": "zip-lzma",
+  "kind": "bitonal",
+  "bytes": 1496022,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "textbookofbotany00stra",
+  "class": "illustrated",
+  "codec": "zip-lzma",
+  "kind": "bitonal",
+  "bytes": 1809201,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "travelsofmarcopo00polo",
+  "class": "old",
+  "codec": "zip-lzma",
+  "kind": "bitonal",
+  "bytes": 1155942,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "williamofmalmesb1847will",
+  "class": "old",
+  "codec": "zip-lzma",
+  "kind": "bitonal",
+  "bytes": 1813722,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ },
+ {
+  "book": "worksofarchimede00arch",
+  "class": "math",
+  "codec": "zip-lzma",
+  "kind": "bitonal",
+  "bytes": 922375,
+  "pages": 20,
+  "changed_pixels": 0,
+  "shape_changes": 0
+ }
+]

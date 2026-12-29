@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>shannoff: scanned books in a few kilobytes a page</title>
+<meta name="description" content="Drop a scanned book and see how small it gets. Everything runs in your browser, nothing is uploaded.">
+<meta name="theme-color" content="#e8ebea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141617" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main id="desk">
+  <section id="stage" aria-label="Preview">
+    <canvas id="view" tabindex="0" role="slider" aria-label="Divider between the scan and the packed page" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></canvas>
+    <span class="tag" id="tag-left">Scan</span>
+    <span class="tag" id="tag-right">Packed</span>
+    <nav id="turn" aria-label="Pages">
+      <button id="back" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <label id="where"><input id="page" inputmode="numeric" aria-label="Page" value="1"> / <output id="pages">10</output></label>
+      <button id="next" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <i></i>
+      <button id="zoom" aria-label="Zoom in" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></button>
+    </nav>
+  </section>
+
+  <section id="panel">
+    <header>
+      <p id="name">shannoff <a href="https://github.com/WiktorMatuszek/shannoff" target="_blank" rel="noopener">GitHub</a></p>
+      <h1>Drop a scanned book</h1>
+      <p>PDF, pictures, ZIP or .shnf. Nothing is uploaded.</p>
+      <p class="row"><button id="choose" class="main">Choose a file</button> <button id="again" hidden>Try the sample</button></p>
+      <input id="file" type="file" accept=".pdf,.shnf,.shn,.zip,.cbz,.jp2,.j2k,.tif,.tiff,image/*,application/octet-stream" multiple hidden>
+    </header>
+
+    <div id="work" hidden aria-live="polite">
+      <p id="doing">Reading</p>
+      <div id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><b></b></div>
+      <button id="stop">Stop</button>
+    </div>
+    <p id="error" role="alert" hidden></p>
+
+    <div id="result" hidden>
+      <p id="what" class="soft"></p>
+      <p id="big"></p>
+      <p class="row"><button id="save-shn">Save .shnf</button> <button id="save-pdf">Save PDF</button></p>
+      <p class="row" id="more" hidden></p>
+      <p class="soft" id="same" hidden>The same pages, in black and white but for the file as it came. <span id="cut">The first bar is cut, it would be <span id="times"></span> times as long.</span></p>
+      <ul id="bars"></ul>
+      <p class="soft" id="care">Only the ink is kept, and in tiny print a 3 can turn into an 8. Keep the original.</p>
+      <p id="fine" class="soft"></p>
+    </div>
+  </section>
+
+  <section id="letters" aria-label="The alphabet of these pages">
+    <p id="count"></p>
+    <p id="hint" class="soft">Pick a letter to see it on the page</p>
+    <div id="case"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Sample: <cite>Adventures of Sherlock Holmes</cite>, scanned by the Internet Archive</p>
+  <a href="licences.txt">Licences</a>
+</footer>
+<div id="drop" aria-hidden="true"><p>Let go</p></div>
+</body>
+</html>

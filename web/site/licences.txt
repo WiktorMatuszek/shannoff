@@ -1,0 +1,25 @@
+shannoff in the browser is made of these parts.
+
+The packer (codec/jb2merge, codec/shn, codec/digitguard, codec/page)
+  shannoff, copyright Wiktor Matuszek. MITNC-1.1, see licence.txt.
+
+The DjVu encoder in the comparison (codec/minidjvu)
+  minidjvu, copyright Ilya Mezhirov.
+  GNU General Public License, version 2 or later, see gpl-2.0.txt.
+  Source: minidjvu-source.tar.gz, with the script that built it. A program of its own, the packer uses none of it.
+
+What the compiler adds to all of codec
+  Emscripten, copyright the Emscripten Authors, and mimalloc, copyright Microsoft Corporation and Daan Leijen,
+  both under the MIT licence. musl, copyright Rich Felker and others, MIT. libc++, Apache License 2.0 with LLVM
+  exceptions. See emscripten-licences.txt.
+
+The PDF reader (pdfjs)
+  PDF.js, copyright Mozilla Foundation. Apache License 2.0, see pdfjs/LICENSE.
+  Its picture decoders have their licences in pdfjs/wasm, and so have its fonts and tables beside them.
+
+Type
+  Literata and Hanken Grotesk, SIL Open Font License 1.1, see fonts.
+
+The sample
+  Images 40 to 49 of the scan of "Adventures of Sherlock Holmes" by A. Conan Doyle, in the public domain,
+  scanned by the Internet Archive (adventuresofsher00doylrich).
