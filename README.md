@@ -94,6 +94,8 @@ The PDF is the odd one out: it is the file that the Internet Archive offers, the
 
 Dense pages shrink too: Principia Mathematica takes 4.7 kB a page, journals 5 to 88, a Bible of 1606 with notes in both margins 39. All [24 dense books](docs/usage.md#formulas-and-small-print) came out smaller than with lossy DjVu.
 
+See for yourself: [20 pages of each of the 24 books](samples/README.md), as DjVu and as `.shnf`. Packing takes [about as long](docs/findings.md#time-next-to-djvu) as lossy DjVu.
+
 Up close:
 
 ![A line of Pliny about Alexandria and a formula of Hardy: the scan, lossy DjVu and shannoff](docs/pictures/close.jpg)

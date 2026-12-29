@@ -164,6 +164,20 @@ Most of it goes into drawing the pages of the PDF and into `jb2merge`, which com
 - A book of 720 pages needs 13 GB of memory.
 - The bytes depend on how the compiler rounds, so use the flags of the `Containerfile`.
 
+### Time next to DjVu
+
+Packing takes about as long as lossy DjVu with `minidjvu -a 100`. Both got the same black and white pages, measured once, on a server busy with other work. So drawing the PDF and finding the ink are not in it.
+
+| Processor time | Lossy DjVu | shannoff | Size, DjVu | Size, shannoff |
+| --- | ---: | ---: | ---: | ---: |
+| 24 books, 20 pages each | 291 s | 274 s | 7.69 MB | 3.18 MB |
+| Sherlock Holmes, 360 pages, 20 to a dictionary in DjVu | 232 s | 192 s | 3.87 MB | 1.77 MB |
+
+- By book it goes both ways. 13 of the 24 were quicker than with DjVu, Sons and Lovers in half the time. 11 were slower, Pearson's tables 2.6 times. [Each book](../samples/README.md) is in the list of samples.
+- One dictionary for all 360 pages makes DjVu slower: `minidjvu` was stopped after 7 minutes. shannoff always has one for the whole book.
+- From black and white pages the 24 books take 6.62 kB a page. From the grey scans it is 6.44, as in the rest of this text.
+- With 8 cores shannoff needs 56 s for the 360 pages, and `minidjvu` runs on one. Straight from the PDF of the archive it is 2.4 minutes, most of it for drawing the pages.
+
 ## What worked, and what it gained
 
 Each row was measured when the step was made, against the program just before it. So the rows do not add up to the numbers of today. All sizes are kB per page over the 24 books, unless it says otherwise.

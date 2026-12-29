@@ -22,6 +22,7 @@ What `shannoff encode` does with a book:
 | `web/site/`, `web/codec/` | the web page, and what connects it to the tools |
 | `tests/` | the tests |
 | `bench/`, `corpus/`, `results/` | measurements, the list of test books, and the numbers |
+| `samples/` | 20 pages of each test book, as lossy DjVu and as `.shnf` |
 | `tools/djvu/` | only for `bench/` and the tests |
 
 ## Use it

@@ -239,6 +239,7 @@ colour python3 -m bench.colour /data --jobs 8 --corpus corpus/books.json --pages
 - `tools/shannoff/`: the command and its file format
 - `bench/`: corpus download, codecs, metrics and reports
 - `corpus/`: book list and page checksums
+- `samples/`: 20 pages of each test book, as lossy DjVu and as `.shnf`
 - `tests/`: the tests
 - `web/`: the page for the browser
 - `tools/jb2merge/`: merges shapes and sets marks from an alphabet
