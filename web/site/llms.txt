@@ -1,0 +1,26 @@
+# shannoff
+
+> Makes scanned books so small that you can keep a whole library at home. It runs in the browser on this page, or on the command line. Nothing is uploaded.
+
+All 360 pages of Sherlock Holmes take 1.89 MB, ink only. The colour PDF of the Internet Archive is 26.1 MB. Over 24 test books a page takes 6.44 kB on average, 2.49 times less than lossy DjVu.
+
+A printed page is the same few shapes over and over. shannoff keeps each shape once, writes down where it goes, and adds a patch where the result would differ from the scan by more than a speck. Packing uses no text recognition and no neural network.
+
+- It reads PDF, DjVu (command line only), pictures, and archives of pictures. It writes `.shnf`, and turns that back into a PDF, pictures or Markdown.
+- It is lossy. Colour, paper and photographs are gone unless `--colour` is used. In tiny print a letter or a digit can change, so keep the originals.
+- The licence is MITNC-1.1: MIT with exclusions for certain AI companies. Source-available, not open source.
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/WiktorMatuszek/shannoff/main/README.md): what it is, how to use it, and what it cannot do
+- [Options and limits](https://raw.githubusercontent.com/WiktorMatuszek/shannoff/main/docs/usage.md)
+- [Findings](https://raw.githubusercontent.com/WiktorMatuszek/shannoff/main/docs/findings.md): how it gets its size, what worked and what did not
+- [Measurements](https://raw.githubusercontent.com/WiktorMatuszek/shannoff/main/results/README.md)
+- [Samples](https://raw.githubusercontent.com/WiktorMatuszek/shannoff/main/samples/README.md): the same pages as DjVu and as `.shnf`
+- [Licence](https://books.wktorm.com/licence.txt)
+
+## Links
+
+- [The page in the browser](https://books.wktorm.com/)
+- [Source code](https://github.com/WiktorMatuszek/shannoff)
+- [Author](https://wktorm.com/)
