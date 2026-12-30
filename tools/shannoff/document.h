@@ -36,7 +36,7 @@ public:
   int count = 0, ppi = 0;
   double largest = 0; // px of a page
 
-  // <direct>: pages of the Internet Archive are taken apart instead of rendered, see archive.h.
+  // <direct>: pages of the Internet Archive give their ink from their own masks, see archive.h.
   Document(const fs::path &path, int wanted, bool direct = false) : path_(path.string().starts_with('-') ? "./" + path.string() : path.string()), direct_(direct) {
     if (std::ifstream in(path_, std::ios::binary); !in)
       throw Failure("cannot read " + path_);
@@ -116,6 +116,16 @@ public:
     complaint.clear();
     if (pictures_)
       return picture(index, complaint);
+    if (pdf_) {
+      const Borrowed archive(*this);
+      DrawnPage drawn;
+      if (archive->count() == count && archive->draw(index, ppi, drawn)) { // else pdftoppm draws it, with the same pixels but later
+        check(index, drawn.width, drawn.height);
+        cv::Mat image;
+        cv::cvtColor(cv::Mat(drawn.height, drawn.width, CV_8UC3, drawn.at.data()), image, cv::COLOR_RGB2BGR);
+        return image;
+      }
+    }
     const std::string out = target.string() + ".ppm", number = std::to_string(index + 1);
     const Done done = pdf_ ? start({"pdftoppm", "-cropbox", "-r", std::to_string(ppi), "-f", number, "-l", number, "-singlefile", path_, target.string()}, faster_)
                            : start({"ddjvu", "-format=ppm", "-page=" + number, "-scale=" + std::to_string(ppi), path_, out});
@@ -202,7 +212,7 @@ private:
         if (!of_.readers_.empty())
           one_ = std::move(of_.readers_.back()), of_.readers_.pop_back();
       }
-      if (!one_ && !of_.layered_.empty())
+      if (!one_ && of_.pdf_)
         one_ = std::make_unique<Archive>(of_.path_);
     }
     ~Borrowed() {
@@ -266,7 +276,7 @@ private:
 
   // Resolution of the largest image on some pages. Layered pages have a coarse and a fine one.
   //
-  // pdfimages takes up to a second for a page, so it does not see all pages of a long book,
+  // pdfimages takes up to a second for a page of another kind, so it does not see all pages of a long book,
   // and none after more than half of them agree: that is the median, whatever the rest say.
   std::vector<int> scans() const {
     std::set<int> sample;
@@ -274,9 +284,14 @@ private:
       sample.insert(1 + i * (count - 1) / (SAMPLED - 1));
     std::vector<int> best;
     std::map<int, size_t> votes;
+    const Borrowed archive(*this);
     for (const int page : sample) {
       if (std::any_of(votes.begin(), votes.end(), [&](const auto &v) { return 2 * v.second > sample.size(); }))
         break;
+      if (const int known = archive->count() == count ? archive->listed_ppi(page - 1) : 0) {
+        best.push_back(known), ++votes[known];
+        continue;
+      }
       const std::string number = std::to_string(page);
       const std::vector<std::string> rows = lines_of(run({"pdfimages", "-list", "-f", number, "-l", number, path_}));
       std::pair<int64_t, int> most{-1, 0};

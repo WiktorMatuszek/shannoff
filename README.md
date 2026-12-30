@@ -4,12 +4,13 @@
 
 ![Alexandria in flames: the harbour, the ships and the city, a woodcut from 1876](docs/pictures/alexandria-fire.jpg)
 
-shannoff makes scanned books so small that anyone can keep a library at home. The copy is not perfect. It is one you can read, and one more that exists.
+shannoff makes scanned books so small that anyone can keep a library at home. Pack a book once, then read it, or turn it into Markdown in seconds. The copy is not perfect. It is one you can read, and one more that exists.
 
 | All 360 pages of Sherlock Holmes | |
 | --- | ---: |
 | PDF from the Internet Archive, in colour | 26.1 MB |
 | **Packed with shannoff, ink only** | **1.89 MB** |
+| From the packed file to text, on a server without a graphics card | 12 seconds |
 
 **[Try it in your browser: books.wktorm.com](https://books.wktorm.com)**
 
@@ -42,25 +43,36 @@ This is only the tool. There are no books here and no links to any. What you may
 
 ![The page in the browser, with a divider between the scan and the packed page](docs/pictures/site.jpg)
 
-To run the page on your own computer:
+**On the command line,** for whole books. Download `shannoff-linux-x64.tar.gz` from the [releases](https://github.com/WiktorMatuszek/shannoff/releases) for any Linux since 2023, on a processor with AVX2:
 
 ```sh
-podman build -f web/Containerfile -o web/dist .
-node web/serve.mjs web/dist 8099      # open http://127.0.0.1:8099
+tar xzf shannoff-linux-x64.tar.gz
+export PATH="$PWD/shannoff:$PATH"
 ```
 
-**On the command line,** for whole books. It takes PDF, DjVu, pictures, a folder of pictures, or an archive of them:
+Pack a book once. It takes PDF, DjVu, pictures, a folder of pictures, or an archive of them:
 
 ```sh
-podman build -t shannoff-bench .
-shannoff() { podman run --rm -v "$PWD":/work -w /work shannoff-bench shannoff "$@"; }
-
-shannoff encode book.pdf book.shnf             # pack, ink only
-shannoff encode book.pdf book.shnf --colour    # pack, with paper and pictures
-shannoff encode book_jp2.zip book.shnf         # pack the original scans of the Internet Archive, the best source
-shannoff decode book.shnf book.pdf             # back to a PDF
-shannoff decode book.shnf book --markdown      # or to text and pictures
+shannoff encode book.pdf book.shnf             # ink only
+shannoff encode book.pdf book.shnf --colour    # with paper and pictures
+shannoff encode book_jp2.zip book.shnf         # the original scans of the Internet Archive, the best source
 ```
+
+Then take out of it what you need, as often as you like:
+
+```sh
+shannoff decode book.shnf book.pdf             # a PDF to read
+shannoff decode book.shnf book.md              # the text
+shannoff decode book.shnf book --markdown      # text, pictures and pages
+```
+
+For some things it calls other programs, if you have them: Poppler to pack a PDF, DjVuLibre to pack a DjVu, and `cjxl` and `djxl` for colour. On Debian and Ubuntu:
+
+```sh
+sudo apt install poppler-utils djvulibre-bin libjxl-tools
+```
+
+To build it, or to run the web page on your own computer, see [usage](docs/usage.md).
 
 ## How it works
 
@@ -74,15 +86,50 @@ A printed page is the same few shapes over and over. Ten pages of Sherlock Holme
 
 Packing uses no text recognition and no neural network, so nothing makes up words.
 
-## Text and pictures out of a book
+## From a packed book to text
 
-`--markdown` turns a packed book into a directory, for reading, searching or machine learning:
+Packing and reading are two steps. Packing takes about a minute for a book and is done once. Reading the text out of the packed file is quick:
+
+| All 360 pages of Sherlock Holmes, from `.shnf` to `.md` | |
+| --- | ---: |
+| On a server with many cores | 11.6 s |
+| The same with a single thread | 21.4 s |
+
+It is quick because a `.shnf` holds each shape of a letter once. A small network of our own, 147 kB, reads the shapes and learns the type of the book on the way. A word made of letters that it knows is looked up and not read again, and no page is drawn.
+
+`--markdown` makes a directory, for reading, searching or machine learning:
 
 - `book.md`: the text, with headings, page numbers and pictures in their places
 - `pages.jsonl`: each word with its place on the page and how sure the reader was
 - `pictures/` and `pages/`: the drawings cut out, and every page as an image
 
-This part does use text recognition (Tesseract), so it makes mistakes, and its digits are not to be trusted. Most tables and formulas stay pictures. It reads English. Other languages, Chinese among them, need [one more step](docs/usage.md#text-and-pictures).
+### How well it reads
+
+Good enough to read, search and feed to a program. Not good enough to quote numbers from. Signs wrong, missing or too many, against the texts of Project Gutenberg:
+
+| 20 to 40 pages of each | shannoff | Tesseract, its best model |
+| --- | ---: | ---: |
+| Sons and Lovers | **0.15%** | 0.24% |
+| Dracula | **0.45%** | 0.95% |
+| The Smoky God | **0.49%** | 0.67% |
+| Kidnapped | 0.74% | **0.71%** |
+| Sherlock Holmes | **0.84%** | 1.02% |
+| Treasure Island | **1.44%** | 1.73% |
+
+So a page of 2,000 signs has 3 to 29 mistakes. All six are English novels, and the reader was tuned on some of them, so expect more on other books. [How this was measured](docs/findings.md#reading-the-text).
+
+| What is on the page | How it comes out |
+| --- | --- |
+| Prose | Well, with headings and nearly all paragraphs in place |
+| Numbers | Mostly right, but not to be trusted: 5 of 453 page numbers were missed, and 6 of the 70 digits in three of the novels were wrong. In text a wrong digit does not show, so check it on the page |
+| Tables of numbers | Rows are kept, with the numbers at their places. Tables side by side can come out one below the other, and a lone number in the first or last row can be taken for a page number and left out |
+| Formulas | Often nonsense. Look at the page |
+| Latin and Cyrillic letters | Read. Other languages than English were only measured on small made-up books |
+| Greek, Chinese and others | Need Tesseract and [one more step](docs/usage.md#text-and-pictures) |
+
+Small faults that you will see: a speck of dirt read as a lone letter, a lost hyphen, or a page number in the middle of a sentence.
+
+You can also plug in [a model of your own](docs/usage.md#a-reader-of-your-own), on your computer or behind an API. By default it only gets the lines in doubt, about a third, and it changes no digit there.
 
 ## Compared with other formats
 
@@ -148,4 +195,4 @@ The fire of Alexandria is a woodcut from Hermann Göll, 1876. The library is an 
 
 ## Licence
 
-[MITNC-1.1](LICENSE): MIT with exclusions for certain AI companies. Source-available, not open source. DjVuLibre, minidjvu, PDF.js, the fonts and the scans keep [their own licences](web/site/licences.txt). The command is linked with Poppler (GPL) and jbig2dec (AGPL), so do not hand out its binary under this licence.
+[MITNC-1.1](LICENSE): MIT with exclusions for certain AI companies. Source-available, not open source. DjVuLibre, minidjvu, PDF.js, the fonts and the scans keep [their own licences](web/site/licences.txt). The programs that `Containerfile.release` makes hold no GPL code but the runtime of the compiler, whose exception allows that. They call Poppler, DjVuLibre and Tesseract as programs of their own if those are installed. Hand out these programs and not the container images, which bring Poppler along.

@@ -358,6 +358,8 @@ private:
     const int exact = base_ + int(int64_t(slope_) * (m.left - line_left_) * SLOPE_STEP / 1024) + metrics.lift * LIFT_STEP + UNIT / 2;
     const int usual = floor_div(exact, UNIT), part = (exact - usual * UNIT) / (UNIT / 8), b = m.shape;
     const int off = mixer_.number(LIFT, snap(m.bottom - usual, limit_y_), {hash({1}), hash({part, 1}), hash({lift_error_, part, 2}), hash({s.letter, 3}), hash({b, part, 4}), hash({lift_error_, lift_error2_, part, 5}), hash({b, lift_error_, 6}), hash({shapes_[prev_].letter, s.letter, lift_error_, part, 11}), hash({prev_, b, part, 12}), hash({gap, gap == KERNED ? kern_error_ : space_error_, part, lift_error_, 9}), hash({(exact - usual * UNIT) / (UNIT / 32), lift_error_, 10})});
+    if (std::abs(off) > 1 << 20 || std::abs(base_) > 1 << 29) // far from any page
+      throw std::runtime_error("damaged file");
     m.bottom = usual + off;
     if (m.group >= 0 && !follows)
       moved_[m.group] = {m.left - left, m.bottom - bottom};
@@ -1151,6 +1153,7 @@ void decode(const std::string &source, const std::string &directory, const std::
 
 } // namespace
 
+#ifndef SHN_AS_PART // tools/read reads the marks without drawing them
 int main(int argc, char **argv) {
   const std::string command = argc > 1 ? argv[1] : "";
   if (!((command == "encode" || command == "draw") && (argc == 4 || argc == 6 || argc == 7)) && !(command == "decode" && (argc == 4 || argc == 5))) {
@@ -1166,3 +1169,4 @@ int main(int argc, char **argv) {
   }
   return 1;
 }
+#endif

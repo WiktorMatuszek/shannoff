@@ -16,8 +16,10 @@
 
 namespace {
 
+constexpr const char *VERSION = "0.1.0"; // the tag of the release, with a v before it
+
 constexpr const char *HELP = R"(usage: shannoff encode [--colour | --direct] [--ppi PPI] [--jobs JOBS] [--force] source target
-       shannoff decode [--png | --markdown [--lang LANG]] [--no-grain] [--jobs JOBS] [--force] source target
+       shannoff decode [--png | --markdown [--lang LANG]] [--reader PROGRAM [--alone]] [--no-grain] [--jobs JOBS] [--force] source target
 
 Pack scanned books into .shnf and back. The source is a PDF or DjVu file, a picture (JPEG 2000, TIFF,
 PNG, JPEG, WebP, BMP, PNM), a directory of pictures, or an archive of them (ZIP, CBZ, CBR, 7Z, TAR).
@@ -27,12 +29,13 @@ PNG, JPEG, WebP, BMP, PNM), a directory of pictures, or an archive of them (ZIP,
     shannoff encode book_jp2.zip book.shnf        the scans of the Internet Archive, better than its PDF
     shannoff decode book.shnf book.pdf
     shannoff decode book.shnf pages --png         a new directory with one picture per page
+    shannoff decode book.shnf book.md             only the text, the quickest
     shannoff decode book.shnf book --markdown     a new directory with text, pictures and pages
 
 The 1-bit mode does not guarantee digits in very small print. A 3 whose gap the scan
 hardly shows can come out as an 8. Keep the original scan where every digit counts.
-Text layers, links and bookmarks are not kept. --markdown reads the pages again with Tesseract, which
-makes mistakes: do not trust its digits.
+Text layers, links and bookmarks are not kept. The text of book.md and --markdown is read anew from the shapes
+of the letters, which makes mistakes: do not trust its digits. It knows Latin and Cyrillic letters. For others name a language.
 Pages wait in the directory for temporary files, up to 60 MB each in colour at 600 ppi. TMPDIR names another one.
 
   --colour     keep paper, ink colour and photographs
@@ -41,9 +44,13 @@ Pages wait in the directory for temporary files, up to 60 MB each in colour at 6
   --jobs JOBS  pages prepared at once, 1 to 1.5 GB of memory each, or pages read at once
   --png        write a directory of PNG files instead of a PDF
   --markdown   write book.md, pages.jsonl with the place of each word, pictures/ and pages/
-  --lang LANG  language that Tesseract reads, eng if not given. pol+eng for two
+  --lang LANG  let Tesseract read, in this language. pol+eng for two
+  --reader PROGRAM  let another program read the lines that have a word in doubt, such as shannoff-api,
+               which asks a model on a server
+  --alone      with --reader: let it read every line and do not weigh it against our own reading
   --no-grain   leave out the made-up paper grain of colour pages in PNG files. A PDF has none
   --force      replace a target file that exists
+  --version    say which version this is
 )";
 
 constexpr const char *WARNING = "note: 1-bit mode does not guarantee digits in very small print. Keep the original scan where every digit counts.";
@@ -237,11 +244,17 @@ void encode(const fs::path &source, const fs::path &target, bool colour, bool di
 
 // ---- decode ----
 
-void write_text(const fs::path &target, const fs::path &work, const std::vector<std::vector<Box>> &known, int ppi, const std::string &language, int jobs, const std::string &title) {
-  std::vector<ReadPage> pages(known.size());
+void write_text(const fs::path &target, const fs::path &work, const std::vector<std::vector<Box>> &known, int ppi, const std::string &language, const Other &other, int jobs, const std::string &title) {
+  std::vector<ReadPage> pages = language.empty() ? read_shapes(work / "mask.shn", jobs, other) : std::vector<ReadPage>(known.size());
+  if (pages.size() != known.size())
+    throw Failure("shnread found another number of pages");
   const auto named = [](size_t i) { return format("p%05d.png", int(i + 1)); };
   each(jobs, int(pages.size()), [&](int i) {
-    pages[i] = read_page(read_mask(fs::exists(work / named(i)) ? work / named(i) : target / "pages" / named(i)), known[i], ppi, language, work, i);
+    const cv::Mat mask = read_mask(fs::exists(work / named(i)) ? work / named(i) : target / "pages" / named(i));
+    if (language.empty())
+      find_pictures(pages[i], mask, known[i], ppi);
+    else
+      pages[i] = read_page(mask, known[i], ppi, language, work, i);
     if (pages[i].pictures.empty())
       return;
     const cv::Mat drawn = cv::imread(target / "pages" / named(i), cv::IMREAD_UNCHANGED);
@@ -258,11 +271,28 @@ void write_text(const fs::path &target, const fs::path &work, const std::vector<
   spill(target / "book.md", markdown(pages, title));
 }
 
+// Only the text, for which no page has to be drawn.
+void write_only_text(const fs::path &target, const fs::path &shapes, const Other &other, int jobs, const std::string &title) {
+  std::vector<ReadPage> pages = read_shapes(shapes, jobs, other);
+  for (ReadPage &page : pages) {
+    give_labels(page), split_talk(page);
+    std::erase_if(page.lines, [](const Line &line) { return !line.well(); }); // most often hatching
+  }
+  find_running(pages);
+  Whole file(target);
+  file.out << markdown(pages, title, false);
+  file.finish();
+  std::cout << pages.size() << " pages, only the text" << std::endl;
+}
+
 struct Wanted {
   bool grain = true, png = false, text = false;
-  std::string language = "eng";
+  std::string language; // for Tesseract, or none
+  Other other;
   int jobs = 1;
 };
+
+bool only_text(const fs::path &target) { return target.extension() == ".md"; }
 
 void decode(const fs::path &source, const fs::path &target, const Wanted &wanted) {
   const bool png = wanted.png || wanted.text;
@@ -275,9 +305,14 @@ void decode(const fs::path &source, const fs::path &target, const Wanted &wanted
   const int mode = uint8_t(data[4]);
   if (mode > 1 || !ppi || checksum(data, START, checksum(data.substr(0, HEAD), 0, 0)) != sum)
     throw Failure("damaged .shnf file");
-  if (wanted.text)
+  if (!wanted.language.empty())
     check_language(wanted.language);
   const Workplace work;
+  if (only_text(target) && !wanted.png && !wanted.text) {
+    spill(work.path / "mask.shn", mode ? shapes_of(data.substr(START)) : data.substr(START));
+    write_only_text(target, work.path / "mask.shn", wanted.other, wanted.jobs, source.stem().string());
+    return;
+  }
   std::optional<Whole> file;
   std::optional<Pdf> pdf;
   if (!png)
@@ -317,7 +352,7 @@ void decode(const fs::path &source, const fs::path &target, const Wanted &wanted
   if (!png)
     pdf->finish(), file->finish();
   if (wanted.text)
-    write_text(target, work.path, known, ppi, wanted.language, wanted.jobs, source.stem().string());
+    write_text(target, work.path, known, ppi, wanted.language, wanted.other, wanted.jobs, source.stem().string());
   std::cout << count << " pages, " << (mode ? "colour" : "1-bit") << ", " << ppi << " ppi" << std::endl;
 }
 
@@ -358,10 +393,10 @@ void command(std::vector<std::string> words) {
     const bool given = equal != std::string::npos;
     if (given)
       value = word.substr(equal + 1), word.resize(equal);
-    const bool valued = word == "--jobs" || word == (packing ? "--ppi" : "--lang");
+    const bool valued = word == "--jobs" || word == (packing ? "--ppi" : "--lang") || (!packing && word == "--reader");
     if (valued && !given) {
       if (++i == words.size())
-        throw Usage(word + (word == "--lang" ? " needs a language" : " needs a whole number"));
+        throw Usage(word + (word == "--lang" ? " needs a language" : word == "--reader" ? " needs a program" : " needs a whole number"));
       value = words[i];
     } else if (given && !valued) {
       throw Usage(word + " takes no value here");
@@ -384,6 +419,10 @@ void command(std::vector<std::string> words) {
       wanted.text = true;
     else if (!packing && word == "--lang")
       wanted.language = value;
+    else if (!packing && word == "--reader")
+      wanted.other.program = value;
+    else if (!packing && word == "--alone")
+      wanted.other.alone = true;
     else if (!packing && word == "--no-grain")
       wanted.grain = false;
     else
@@ -395,11 +434,17 @@ void command(std::vector<std::string> words) {
     throw Usage("--direct keeps the ink only, so it does not go with --colour");
   if (wanted.png && wanted.text)
     throw Usage("--markdown writes the pages as PNG files too, so it does not go with --png");
-  if (!wanted.text && wanted.language != "eng")
+  if (!wanted.text && !wanted.language.empty())
     throw Usage("--lang goes with --markdown");
   if (paths.size() != 2)
     throw Usage("name one source and one target");
   const fs::path &source = paths[0], &target = paths[1];
+  if (wanted.other.alone && wanted.other.program.empty())
+    throw Usage("--alone goes with --reader");
+  if (!wanted.other.program.empty() && !wanted.language.empty())
+    throw Usage("--lang is for Tesseract, so it does not go with --reader");
+  if (!wanted.other.program.empty() && !wanted.text && (wanted.png || !only_text(target)))
+    throw Usage("--reader is for text: name a target that ends in .md, or say --markdown");
   if (fs::weakly_canonical(source) == fs::weakly_canonical(target))
     throw Failure("source and target are the same file");
   if (fs::exists(target) && !(force && fs::is_regular_file(target) && !wanted.png && !wanted.text))
@@ -416,10 +461,21 @@ extern "C" void xerbla_(const char *name, const int *, size_t length) {
   std::_Exit(1);
 }
 
+// The only thing that LAPACK needs from the runtime of Fortran, most of which would be linked in with it: <a> and <b> into
+// <out>, cut off or filled up with spaces.
+extern "C" void _gfortran_concat_string(size_t size, char *out, size_t long_a, const char *a, size_t long_b, const char *b) {
+  for (size_t i = 0; i < size; ++i)
+    out[i] = i < long_a ? a[i] : i - long_a < long_b ? b[i - long_a] : ' ';
+}
+
 int main(int argc, char **argv) {
   const std::vector<std::string> words(argv + 1, argv + argc);
   if (std::any_of(words.begin(), words.end(), [](const std::string &w) { return w == "--help" || w == "-h"; })) {
     std::cout << HELP;
+    return 0;
+  }
+  if (words.size() == 1 && words[0] == "--version") {
+    std::cout << "shannoff " << VERSION << "\n";
     return 0;
   }
   listen_for_stop();

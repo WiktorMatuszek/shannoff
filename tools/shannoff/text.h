@@ -1,7 +1,8 @@
-// Pages as Markdown: the text as Tesseract reads it, and what is drawn as pictures.
+// Pages as Markdown: the text, and what is drawn as pictures.
 //
-// Tesseract is a program of its own. It gets each page in gray at 300 ppi and gives words, lines and
-// paragraphs with their places (hOCR). What is done here with them:
+// The text comes from shnread (tools/read), which reads the shapes in the file and needs no page, or, for a
+// language that is named, from Tesseract. That one gets each page in gray at 300 ppi. Both are programs of their own and
+// give words, lines and paragraphs with their places. What is done here with them:
 //
 // * Ink that is large and not made of lines that were read well is a picture. So are most tables and
 //   formulas: better a picture of the numbers than wrong numbers.
@@ -14,10 +15,12 @@
 
 #include "image.h"
 #include "process.h"
+#include "reader.h"
 
 #include <cwctype>
 #include <locale.h>
 #include <map>
+#include <numeric>
 #include <optional>
 #include <regex>
 #include <set>
@@ -92,7 +95,7 @@ struct Line {
   bool running = false; // a page number or the title at the top of each page
   int picture = -1;     // the picture that it is a part of
   std::vector<Word> words;
-  bool fits = false; // right below a line of the same size that was read well
+  bool fits = false; // is print for another reason: right below a line of the same size that was read well, or it was so before another reader
 
   int sure() const { // the middle one
     std::vector<int> all;
@@ -125,6 +128,270 @@ inline std::string join(const std::vector<Word> &words) {
   for (const Word &word : words)
     out += space(out, word) + word.text;
   return out;
+}
+
+// ---- what shnread says ----
+
+// Without what two readers write in two ways: spaces, and the kind of quotes and dashes.
+inline std::u32string bones(const std::string &text) {
+  std::u32string out;
+  for (const char32_t c : signs_of(text))
+    if (c == 0x2018 || c == 0x2019 || c == 0x201a || c == '`')
+      out += U'\'';
+    else if (c == 0x201c || c == 0x201d || c == 0x201e || c == 0xab || c == 0xbb)
+      out += U'"';
+    else if (c >= 0x2010 && c <= 0x2015) {
+      if (out.empty() || out.back() != '-')
+        out += U'-';
+    } else if (c != ' ' && !(c == '-' && !out.empty() && out.back() == '-'))
+      out += c;
+  return out;
+}
+
+inline size_t edits(const std::u32string &a, const std::u32string &b) {
+  std::vector<size_t> row(b.size() + 1);
+  std::iota(row.begin(), row.end(), size_t(0));
+  for (size_t i = 0; i < a.size(); ++i) {
+    size_t corner = std::exchange(row[0], i + 1);
+    for (size_t k = 0; k < b.size(); ++k)
+      corner = std::exchange(row[k + 1], std::min({row[k] + 1, row[k + 1] + 1, corner + (a[i] != b[k])}));
+  }
+  return row.back();
+}
+
+// Words that another reader found somewhere in <box>. Where each one is follows from their lengths.
+inline std::vector<Word> spread(const std::vector<std::string> &texts, const Box &box, int sure) {
+  std::vector<Word> out;
+  double all = -1, at = 0;
+  for (const std::string &text : texts)
+    all += double(signs_of(text).size()) + 1;
+  for (const std::string &text : texts) {
+    const double size = double(signs_of(text).size());
+    const int left = box.x + int(box.width * at / all), right = box.x + int(box.width * (at + size) / all);
+    out.push_back({Box(left, box.y, std::max(1, right - left), box.height), text, sure, 1}), at += size + 1;
+  }
+  return out;
+}
+
+// I, V, X and so on, with a comma or the like. A single I is none, as it is a word, nor is what may be a word in small letters but for ii, iv, xii...
+inline bool roman(const std::u32string &text) {
+  size_t large = 0, small = 0;
+  bool only_i = true;
+  for (const char32_t c : text)
+    if (std::u32string_view(U"IVXLCDM").find(c) != std::u32string_view::npos)
+      ++large, only_i &= c == U'I';
+    else if (std::u32string_view(U"ivxlc").find(c) != std::u32string_view::npos)
+      ++small;
+    else if (letter(c))
+      return false;
+  return (large > !!only_i && !small) || (small > 1 && !large);
+}
+
+// Whether <fresh> is another reading of all of <old>: each word has one much like it, or two were joined or one was split.
+// These must have the same letters, but for one in long words, or "not her" would become "other".
+// Words that we did not see may come in between.
+inline bool all_there(const std::vector<std::u32string> &old, const std::vector<std::u32string> &fresh) {
+  const auto speck = [](char32_t c) { return std::u32string_view(U".,:;'\"`´‘’‚“”„«»·•*-–—_~^|").find(c) != std::u32string_view::npos; };
+  const auto plain = [&](std::u32string a) { return std::erase_if(a, speck), a; };
+  const auto like = [&](const std::u32string &one, const std::u32string &two) { // quotes and commas make no word like another
+    const std::u32string a = plain(one), b = plain(two);
+    const size_t longer = std::max(a.size(), b.size()), apart = edits(a, b);
+    return apart * 2 <= longer && apart < longer;
+  };
+  const auto joined = [&](const std::u32string &one, const std::u32string &two, const std::u32string &whole) {
+    const std::u32string a = plain(one + two), b = plain(whole);
+    return b.size() > std::max(plain(one).size(), plain(two).size()) && edits(a, b) <= (std::min(a.size(), b.size()) >= 8);
+  };
+  std::vector<std::vector<uint8_t>> can(old.size() + 1, std::vector<uint8_t>(fresh.size() + 1)); // the first i and k can be laid side by side
+  can[0][0] = 1;
+  for (size_t i = 0; i <= old.size(); ++i)
+    for (size_t k = 0; k <= fresh.size(); ++k) {
+      if (!can[i][k])
+        continue;
+      if (k < fresh.size())
+        can[i][k + 1] = 1;
+      if (i < old.size() && plain(old[i]).empty()) // a stray comma or dash
+        can[i + 1][k] = 1;
+      if (i < old.size() && k < fresh.size() && like(old[i], fresh[k]))
+        can[i + 1][k + 1] = 1;
+      if (i + 1 < old.size() && k < fresh.size() && joined(old[i], old[i + 1], fresh[k]))
+        can[i + 2][k + 1] = 1;
+      if (i < old.size() && k + 1 < fresh.size() && joined(fresh[k], fresh[k + 1], old[i]))
+        can[i + 1][k + 2] = 1;
+    }
+  return can[old.size()][fresh.size()];
+}
+
+// Lays the line of the other reader beside ours. Between words that are the same its version counts, as it is better at
+// commas and spaces, too. But numbers stay as they are, with the signs around them, and no word may go. What was changed
+// stays as unsure as it was.
+inline void weigh(Line &line, const std::vector<std::string> &theirs) {
+  std::vector<std::u32string> a, b;
+  std::u32string one, other;
+  for (const Word &word : line.words)
+    a.push_back(bones(word.text)), one += a.back();
+  for (const std::string &text : theirs)
+    b.push_back(bones(text)), other += b.back();
+  if (one.size() * other.size() > 1 << 24) // no line of a book
+    return;
+  if (edits(one, other) * 4 > std::max({one.size(), other.size(), size_t(8)})) // made up, most likely
+    return;
+  std::vector<std::vector<int>> same(a.size() + 1, std::vector<int>(b.size() + 1)); // the most words in common from here on
+  for (size_t i = a.size(); i-- > 0;)
+    for (size_t k = b.size(); k-- > 0;)
+      same[i][k] = a[i] == b[k] ? same[i + 1][k + 1] + 1 : std::max(same[i + 1][k], same[i][k + 1]);
+  const auto digits = [](const std::u32string &text) { return std::any_of(text.begin(), text.end(), digit); };
+  const auto number = [&](const std::u32string &text) { return digits(text) || roman(text); };
+  const auto sign = [](const std::u32string &text) { return std::none_of(text.begin(), text.end(), letter); };
+  std::vector<Word> out;
+  for (size_t i = 0, k = 0; i < a.size() || k < b.size();) {
+    if (i < a.size() && k < b.size() && a[i] == b[k]) {
+      out.push_back(line.words[i++]), out.back().sure = 99, ++k;
+      continue;
+    }
+    const size_t from = i, start = k;
+    while ((i < a.size() || k < b.size()) && !(i < a.size() && k < b.size() && a[i] == b[k]))
+      k == b.size() || (i < a.size() && same[i + 1][k] >= same[i][k + 1]) ? ++i : ++k;
+    const std::vector<std::u32string> old(a.begin() + long(from), a.begin() + long(i)), fresh(b.begin() + long(start), b.begin() + long(k));
+    const bool beside = (from && number(a[from - 1])) || (i < a.size() && number(a[i])); // a minus or a pound may stand alone
+    const auto any = [&](const auto &kind) { return std::any_of(old.begin(), old.end(), kind) || std::any_of(fresh.begin(), fresh.end(), kind); };
+    if (any(number) || (beside && any(sign)) || !all_there(old, fresh)) {
+      out.insert(out.end(), line.words.begin() + long(from), line.words.begin() + long(i));
+      continue;
+    }
+    int sure = 50;
+    const int left = from ? line.words[from - 1].box.br().x : line.box.x, right = i < a.size() ? line.words[i].box.x : line.box.br().x;
+    Box box(left, line.box.y, std::max(1, right - left), line.box.height);
+    if (i > from) {
+      box = line.words[from].box, sure = 100;
+      for (size_t j = from; j < i; ++j)
+        box |= line.words[j].box, sure = std::min(sure, line.words[j].sure);
+    }
+    for (Word &word : spread({theirs.begin() + long(start), theirs.begin() + long(k)}, box, sure))
+      out.push_back(std::move(word));
+  }
+  line.fits |= line.well(); // split words must not make a line look like hatching, which is left out
+  line.words = std::move(out);
+}
+
+inline void hear(Line &line, const std::string &answer, bool alone) {
+  const std::u32string signs = signs_of(answer);
+  std::vector<std::string> texts;
+  std::istringstream in(answer);
+  if (std::any_of(signs.begin(), signs.end(), [](char32_t c) { return letter(c) || digit(c); })) // or it is what models make of dirt
+    for (std::string text; in >> text;)
+      texts.push_back(text);
+  if (alone && texts.size() == line.words.size())
+    for (size_t i = 0; i < texts.size(); ++i)
+      line.words[i].text = texts[i], line.words[i].sure = 90, line.words[i].gap = 1;
+  else if (alone)
+    line.words = spread(texts, line.box, 90);
+  else if (!texts.empty())
+    weigh(line, texts);
+}
+
+// In talk each line may be a paragraph. shnread sees that all of them are indented, but not what they say.
+// It comes after give_labels, which keeps lines beside a drawing by the length of their paragraph.
+inline void split_talk(ReadPage &page) {
+  std::vector<Line> &lines = page.lines;
+  const auto left = [&](size_t i) { return lines[i].box.x; };
+  const auto right = [&](size_t i) { return lines[i].box.br().x; };
+  std::vector<uint8_t> fresh(lines.size());
+  for (size_t i = 1; i < lines.size(); ++i) {
+    const Line &line = lines[i], &above = lines[i - 1];
+    const double size = line.size;
+    if (line.paragraph != above.paragraph || line.box.y < above.box.y + above.box.height / 2 || std::abs(left(i) - left(i - 1)) > size / 2)
+      continue;
+    int margin = left(i), end = right(i);
+    for (size_t k = i < 8 ? 0 : i - 8; k < std::min(lines.size(), i + 9); ++k)
+      if (lines[k].box.x < line.box.br().x && line.box.x < lines[k].box.br().x && lines[k].size < 1.3 * size && size < 1.3 * lines[k].size)
+        margin = std::min(margin, left(k)), end = std::max(end, right(k));
+    const double indent = left(i) - margin;
+    if (above.words.back().text.empty() || line.words[0].text.empty())
+      continue;
+    if (indent < 0.7 * size || indent > 6 * size)
+      continue;
+    const std::u32string last = signs_of(above.words.back().text), first = signs_of(line.words[0].text);
+    const auto any = [](std::u32string_view of, char32_t c) { return of.find(c) != std::u32string_view::npos; };
+    const bool ended = any(U".!?”\"’—:", last.back()), talk = any(U"“\"‘", first[0]);
+    const bool room = right(i - 1) + size / 2 + line.words[0].box.width < end - size; // the word would have fitted into the line above
+    const bool said = last.size() > 1 && any(U"”\"", last.back()) && any(U".!?", last[last.size() - 2]) && capital(first[0]);
+    fresh[i] = (ended && (room || talk)) || said;
+  }
+  int more = 0;
+  for (size_t i = 0; i < lines.size(); ++i)
+    lines[i].paragraph += more += fresh[i];
+}
+
+// All pages of a book. Tables of numbers become pictures of the page.
+inline std::vector<ReadPage> read_shapes(const fs::path &shapes, int jobs, const Other &other) {
+  std::vector<std::string> command{"shnread", shapes};
+  const fs::path cuttings = shapes.parent_path() / "cuttings.pbm";
+  if (!other.program.empty())
+    command.insert(command.end(), {"auto", cuttings, std::to_string(other.alone ? 101 : DOUBT)});
+  const Done done = start(command, {"JB2_THREADS=" + std::to_string(jobs)});
+  if (done.code)
+    throw Failure("shnread exited " + std::to_string(done.code) + ": " + done.err.substr(0, 500));
+  std::vector<ReadPage> pages;
+  std::vector<std::vector<Box>> tables;
+  struct Place {
+    size_t page, line;
+  };
+  std::vector<Place> asked;
+  std::istringstream in(done.out);
+  const auto box = [](std::istringstream &from, const ReadPage &page) {
+    int a = 0, b = 0, c = 0, d = 0;
+    if (!(from >> a >> b >> c >> d))
+      throw Failure("cannot understand what shnread wrote");
+    return Box(cv::Point(a, b), cv::Point(c, d)) & Box(0, 0, page.width, page.height);
+  };
+  for (std::string row; std::getline(in, row);) {
+    std::istringstream from(row);
+    std::string kind;
+    from >> kind;
+    if (kind == "page") {
+      pages.emplace_back(), tables.emplace_back();
+      from >> pages.back().width >> pages.back().height;
+    } else if (pages.empty()) {
+      throw Failure("cannot understand what shnread wrote");
+    } else if (kind == "table") {
+      tables.back().push_back(box(from, pages.back()));
+    } else if (kind == "line") {
+      Line line;
+      line.box = box(from, pages.back());
+      from >> line.size >> line.paragraph;
+      pages.back().lines.push_back(std::move(line));
+    } else if (kind == "word" && !pages.back().lines.empty()) {
+      Word word;
+      word.box = box(from, pages.back());
+      from >> word.sure >> word.text;
+      for (std::string more; from >> more;)
+        word.text += " " + more;
+      pages.back().lines.back().words.push_back(std::move(word));
+    } else if (kind == "cut" && !pages.back().lines.empty()) {
+      asked.push_back({pages.size() - 1, pages.back().lines.size() - 1});
+    }
+  }
+  if (!asked.empty()) {
+    const std::vector<std::string> answers = ask(other.program, cuttings, shapes.parent_path());
+    if (answers.size() != asked.size())
+      throw Failure("cannot understand what shnread cut out");
+    for (size_t i = 0; i < asked.size(); ++i)
+      hear(pages[asked[i].page].lines[asked[i].line], answers[i], other.alone);
+  }
+  for (size_t i = 0; i < pages.size(); ++i) {
+    std::erase_if(pages[i].lines, [](const Line &line) { return line.words.empty(); });
+    for (const Box &table : tables[i]) {
+      size_t words = 0, numbers = 0;
+      for (const Line &line : pages[i].lines)
+        if ((line.box & table).area() * 2 > line.box.area())
+          for (const Word &word : line.words)
+            ++words, numbers += std::any_of(word.text.begin(), word.text.end(), [](char c) { return c >= '0' && c <= '9'; });
+      if (numbers * 3 > words)
+        pages[i].pictures.push_back(table);
+    }
+  }
+  return pages;
 }
 
 // ---- what Tesseract says ----
@@ -339,6 +606,19 @@ inline void drop_garbled(std::vector<Line> &lines, const std::vector<Line> &othe
   });
 }
 
+// Labels belong to their picture. No sentence may get lost: lines of a paragraph of more than four
+// words stay text if they were read well, such as a narrow column beside a drawing.
+inline void give_labels(ReadPage &page) {
+  std::map<int, size_t> read; // words of each paragraph
+  for (const Line &line : page.lines)
+    if (line.well())
+      read[line.paragraph] += line.words.size();
+  for (Line &line : page.lines)
+    for (size_t i = 0; i < page.pictures.size(); ++i)
+      if ((line.box & page.pictures[i]).area() * 2 > line.box.area() && !(line.well() && read[line.paragraph] > 4))
+        line.picture = int(i);
+}
+
 // Reads a page. A drawing can make Tesseract lose the lines around it, so a page with
 // pictures is read once more without them. <known> are pictures that the file itself tells of.
 inline ReadPage read_page(const cv::Mat &mask, const std::vector<Box> &known, int ppi, const std::string &language, const fs::path &work, int index) {
@@ -355,17 +635,15 @@ inline ReadPage read_page(const cv::Mat &mask, const std::vector<Box> &known, in
     keep_lost(page.lines, before);
     page.pictures = drawings(mask, page.lines, known, ppi);
   }
-  // Labels belong to their picture. No sentence may get lost: lines of a paragraph of more than four
-  // words stay text if they were read well, such as a narrow column beside a drawing.
-  std::map<int, size_t> read; // words of each paragraph
-  for (const Line &line : page.lines)
-    if (line.well())
-      read[line.paragraph] += line.words.size();
-  for (Line &line : page.lines)
-    for (size_t i = 0; i < page.pictures.size(); ++i)
-      if ((line.box & page.pictures[i]).area() * 2 > line.box.area() && !(line.well() && read[line.paragraph] > 4))
-        line.picture = int(i);
+  give_labels(page);
   return page;
+}
+
+// The same for a page that shnread has read. It loses no lines beside a drawing.
+inline void find_pictures(ReadPage &page, const cv::Mat &mask, std::vector<Box> known, int ppi) {
+  known.insert(known.end(), page.pictures.begin(), page.pictures.end());
+  page.pictures = drawings(mask, page.lines, known, ppi);
+  give_labels(page), split_talk(page);
 }
 
 // ---- the book ----
@@ -388,17 +666,13 @@ inline bool alike(const std::string &one, const std::string &other) { // but for
   const std::u32string a = signs_of(one), b = signs_of(other);
   if (std::min(a.size(), b.size()) < (a.empty() || !unspaced(a[0]) ? 4 : 2) || std::max(a.size(), b.size()) > 200) // a Chinese title can be two characters
     return false;
-  std::vector<size_t> row(b.size() + 1);
-  for (size_t j = 0; j < row.size(); ++j)
-    row[j] = j;
-  for (size_t i = 1; i <= a.size(); ++i)
-    for (size_t j = 1, corner = std::exchange(row[0], i); j <= b.size(); ++j)
-      corner = std::exchange(row[j], std::min({row[j] + 1, row[j - 1] + 1, corner + (a[i - 1] != b[j - 1])}));
-  return row.back() * 5 <= std::max(a.size(), b.size());
+  return edits(a, b) * 5 <= std::max(a.size(), b.size());
 }
 
 inline void find_running(std::vector<ReadPage> &pages) {
   const auto number = [](const Line &line) { // 12, [12], - 12 -, xii. Not 1914. or ill., which end a sentence
+    if (std::count_if(line.words.begin(), line.words.end(), [](const Word &word) { return std::any_of(word.text.begin(), word.text.end(), [](char c) { return c >= '0' && c <= '9'; }); }) > 1)
+      return false; // 1 11 is a row of a table
     std::string text;
     for (const char c : join(line.words))
       if (!std::strchr("[]()- ", c))
@@ -415,12 +689,23 @@ inline void find_running(std::vector<ReadPage> &pages) {
       return {};
     return letters_of(found[1]) + " " + found[2].str();
   };
+  const auto beside = [](const Line &line, const Line &other) { return std::abs(line.box.y + line.box.height / 2 - other.box.y - other.box.height / 2) < other.box.height; };
   for (const bool top : {true, false}) {
     std::vector<Line *> ends(pages.size());
     for (size_t i = 0; i < pages.size(); ++i)
       for (Line &line : pages[i].lines)
         if (line.picture < 0 && !line.running && (!ends[i] || (top ? line.box.y < ends[i]->box.y : line.box.br().y > ends[i]->box.br().y)))
           ends[i] = &line;
+    for (size_t i = 0; i < pages.size(); ++i) { // two numbers side by side and no title are a row of a table
+      size_t counts = 0, titles = 0;
+      for (const Line &line : pages[i].lines)
+        if (ends[i] && line.picture < 0 && !line.running && beside(line, *ends[i])) {
+          const std::u32string signs = signs_of(join(line.words));
+          counts += std::all_of(signs.begin(), signs.end(), digit), titles += std::count_if(signs.begin(), signs.end(), letter) > 1;
+        }
+      if (counts > 1 && !titles)
+        ends[i] = nullptr;
+    }
     std::vector<std::string> said(pages.size());
     for (size_t i = 0; i < pages.size(); ++i)
       said[i] = ends[i] && ends[i]->words.size() <= 10 ? letters_of(join(ends[i]->words)) : ""; // a title is short
@@ -430,7 +715,7 @@ inline void find_running(std::vector<ReadPage> &pages) {
       const std::vector<Word> &words = ends[i]->words;
       const std::string text = join(words);
       const std::u32string signs = signs_of(text);
-      bool again = number(*ends[i]) || (top && words.size() > 2 && (all_digits(words[0].text) || all_digits(words.back().text)) && !chapter(text) && std::all_of(signs.begin(), signs.end(), [](char32_t c) { return capital(c) || digit(c) || !letter(c); }));
+      bool again = number(*ends[i]) || (top && words.size() > 2 && (all_digits(words[0].text) || all_digits(words.back().text)) && !chapter(text) && std::any_of(signs.begin(), signs.end(), letter) && std::all_of(signs.begin(), signs.end(), [](char32_t c) { return capital(c) || digit(c) || !letter(c); }));
       for (size_t j = i < 4 ? 0 : i - 4; j < std::min(pages.size(), i + 5) && !again; ++j)
         again = j != i && alike(said[i], said[j]) && (!chapter(text) || (j < i && chapter(text) == chapter(join(ends[j]->words))));
       ends[i]->running = again;
@@ -439,7 +724,7 @@ inline void find_running(std::vector<ReadPage> &pages) {
     for (size_t i = 0; i < pages.size(); ++i)
       if (ends[i] && ends[i]->running)
         for (Line &line : pages[i].lines)
-          if (number(line) && std::abs(line.box.y + line.box.height / 2 - ends[i]->box.y - ends[i]->box.height / 2) < ends[i]->box.height)
+          if (number(line) && beside(line, *ends[i]))
             line.running = true;
   }
 }
@@ -498,7 +783,54 @@ private:
 
 inline std::string picture_name(size_t page, size_t i) { return format("pictures/p%05d-%d.png", int(page + 1), int(i + 1)); }
 
-inline std::string markdown(const std::vector<ReadPage> &pages, const std::string &title) {
+// Whether these lines are rows of numbers, with hardly any words.
+inline bool numbers(const std::vector<const Line *> &lines) {
+  size_t words = 0, counts = 0, letters = 0;
+  for (const Line *line : lines)
+    for (const Word &word : line->words) {
+      const std::u32string signs = signs_of(word.text);
+      const bool has = std::any_of(signs.begin(), signs.end(), digit);
+      ++words, counts += has, letters += !has && std::count_if(signs.begin(), signs.end(), letter) > 1;
+    }
+  return words >= 4 && counts * 2 > words && letters * 4 < words;
+}
+
+// A line that ends above the middle of the one before begins the next column, and one behind a dash does not. It stands below the first one, as rows of a slanted page may not match.
+inline bool higher(const Line &before, const Line &line) { return line.box.y < before.box.y && line.box.br().y <= before.box.y + before.box.height / 2; }
+inline bool new_row(const Line &before, const Line &line) { return line.box.y >= before.box.y + before.box.height / 2 || line.box.x < before.box.x || higher(before, line); }
+
+// Rows of numbers as they stand on the page, each word at its place.
+inline std::string set_out(const std::vector<const Line *> &lines) {
+  int left = lines[0]->box.x;
+  std::vector<double> widths;
+  for (const Line *line : lines) {
+    left = std::min(left, line->box.x);
+    for (const Word &word : line->words)
+      widths.push_back(double(word.box.width) / double(std::max<size_t>(1, signs_of(word.text).size())));
+  }
+  std::nth_element(widths.begin(), widths.begin() + long(widths.size() / 2), widths.end());
+  const double wide = std::max(1.0, widths[widths.size() / 2]);
+  std::string out, row;
+  size_t at = 0; // signs in the row
+  const Line *before = nullptr;
+  for (const Line *line : lines) {
+    if (before && new_row(*before, *line))
+      out += row + (higher(*before, *line) ? "\n\n" : "\n"), row.clear(), at = 0;
+    for (const Word &word : line->words) {
+      const size_t place = size_t(std::clamp((word.box.x - left) / wide, 0.0, 400.0)), gap = at ? std::max<size_t>(1, place > at ? place - at : 0) : place;
+      row.append(gap, ' ') += word.text, at += gap + signs_of(word.text).size();
+    }
+    before = line;
+  }
+  out += row + "\n";
+  std::string fence = "```";
+  while (out.find(fence) != std::string::npos)
+    fence += '`';
+  return fence + "\n" + out + fence;
+}
+
+// Without <drawn> there are no files of pictures, so it only says where one is.
+inline std::string markdown(const std::vector<ReadPage> &pages, const std::string &title, bool drawn = true) {
   std::map<int, size_t> sizes; // of type, by the words set in it
   for (const ReadPage &page : pages)
     for (const Line &line : page.lines)
@@ -535,6 +867,25 @@ inline std::string markdown(const std::vector<ReadPage> &pages, const std::strin
           paragraphs.emplace_back();
         paragraphs.back().push_back(&line);
       }
+    std::vector<uint8_t> tables; // which of them are rows of numbers. Such as follow each other are one, and two rows are none
+    size_t kept = 0;
+    for (size_t p = 0, next; p < paragraphs.size(); p = next) {
+      size_t rows = 0;
+      for (next = p; next < paragraphs.size() && numbers(paragraphs[next]); ++next)
+        for (size_t k = 0; k < paragraphs[next].size(); ++k)
+          rows += !k || new_row(*paragraphs[next][k - 1], *paragraphs[next][k]);
+      const bool table = rows > 2;
+      const size_t first = kept;
+      for (next = std::max(next, p + 1); p < next; ++p)
+        if (table && kept > first)
+          paragraphs[first].insert(paragraphs[first].end(), paragraphs[p].begin(), paragraphs[p].end());
+        else {
+          if (kept != p)
+            paragraphs[kept] = std::move(paragraphs[p]);
+          ++kept, tables.push_back(table);
+        }
+    }
+    paragraphs.resize(kept);
     // Each picture goes behind the last paragraph that is above its middle.
     std::vector<std::vector<size_t>> behind(paragraphs.size() + 1);
     for (size_t k = 0; k < page.pictures.size(); ++k) {
@@ -547,16 +898,20 @@ inline std::string markdown(const std::vector<ReadPage> &pages, const std::strin
     }
     const auto show = [&](size_t at) {
       for (const size_t k : behind[at])
-        waiting += "\n![Picture on page " + std::to_string(i + 1) + "](" + picture_name(i, k) + ")\n";
+        waiting += drawn ? "\n![Picture on page " + std::to_string(i + 1) + "](" + picture_name(i, k) + ")\n" : "\n<!-- a table on page " + std::to_string(i + 1) + " is left out -->\n";
     };
-    const bool over = !paragraphs.empty() && goes_on(paragraphs[0]);
+    const bool over = !paragraphs.empty() && !tables[0] && goes_on(paragraphs[0]);
     if (!over)
       close(), out += "\n" + mark + "\n";
     show(0);
     for (size_t p = 0; p < paragraphs.size(); ++p) {
-      const bool on = goes_on(paragraphs[p]);
+      const bool on = !tables[p] && goes_on(paragraphs[p]);
       if (!on)
         close();
+      if (tables[p]) {
+        out += "\n" + set_out(paragraphs[p]) + "\n", show(p + 1), close();
+        continue;
+      }
       double size = 0;
       size_t words = 0, letters = 0, lower = 0, caseless = 0, signs = 0;
       for (const Line *line : paragraphs[p]) {

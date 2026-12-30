@@ -123,6 +123,87 @@ In very small print the gap of a 3 is only a little lighter than its strokes. Th
 
 DigitGuard (`tools/shn/digitguard.cpp`) is for another fault: a piece of a broken digit that is set one pixel off. It compares each small mark with the grey scan and puts the exact ink back. Both together cost 1.1% of the size.
 
+## Reading the text
+
+`shnread` reads a packed book without drawing its pages. It takes the shapes of a line from the file, sets them into a strip 32 pixels high, and a network says which signs are in it. The network has 139,000 weights of one byte, 147 kB, looks at a quarter of the pixels with small filters and then runs along the line in both directions. It was trained on made-up lines and on 40,672 snippets of 14 books that Tesseract had read. The books in the first table were not among them.
+
+The book then teaches the reader. A shape that the network read three times with the same result is a known letter, and a word made of known letters is looked up and not read again. If anything in a word is unknown the network gets the whole word.
+
+Signs wrong, missing or too many, against the texts of Project Gutenberg. Lines are compared after spaces, dashes and quotes are made alike:
+
+| | signs | `shnread` | Tesseract, Debian's model | Tesseract, the best model |
+| --- | ---: | ---: | ---: | ---: |
+| The Adventures of Sherlock Holmes, 20 pages | 34,243 | **0.84%** | 1.21% | 1.02% |
+| Dracula, 20 pages | 35,657 | **0.45%** | 0.91% | 0.95% |
+| Sons and Lovers, 20 pages | 38,200 | **0.15%** | 0.35% | 0.24% |
+| The Smoky God, 20 pages | 11,194 | **0.49%** | 0.63% | 0.67% |
+| Treasure Island, 40 pages | 49,132 | **1.44%** | 1.97% | 1.73% |
+| Kidnapped, 40 pages | 54,994 | 0.74% | 0.87% | **0.71%** |
+
+The rules of the reader were made while looking at the first three. The last two were chosen by a search for the title and measured when it was done, on lines that Tesseract had found. One mistake that Treasure Island showed was mended then: a line with many quotes was taken for several lines, and 2.44% were wrong. Both are other editions than the text of Gutenberg, so part of what counts as wrong for all three readers is a comma or a spelling of the edition. In short: about as good as the best model of Tesseract, and better on most of these books.
+
+Novels say little about digits: of the 70 in the first three `shnread` and Tesseract with the model of Debian both get 6 wrong. Page numbers say more, as they go up by one. In 20 pages each of the 24 books 453 are printed. `shnread` missed 5, and Tesseract 28 and 41 with the two models. In the 10 books that the network did not learn from it is 3, 21 and 23 of 182. Rules of the reader were mended with the help of these pages, so expect more on a new book.
+
+On twelve small books made up in six languages, with every sign known, it got 0.21% of 85,574 signs wrong, and 4 of 1,765 digits. The worst was Ukrainian in small type with 1.2%, mostly д read as л.
+
+| 20 pages, 4 jobs, a busy server | Seconds |
+| --- | ---: |
+| The text alone | 0.9 to 1.3 |
+| Text, pictures and pages as PNG | 2.2 to 2.7 |
+| The same with Tesseract, Debian's model | 5.8 to 11.6 |
+
+All 360 pages of Sherlock Holmes take 11.6 s on a server with many cores and 21.4 s with `--jobs 1`, and 55% of the print is looked up. Most of that is the unpacking of the file, which is one long chain of decisions and cannot be split.
+
+| What worked | What it gained |
+| --- | --- |
+| A row of pixels in place of the page: shapes straight from the dictionary | No page is drawn or searched for lines |
+| Known letters looked up | A quarter to a third less time, errors unchanged |
+| Pages read in rounds of 4, 4, 8 and then 16, each learning only from the rounds before | The same text for any number of threads |
+| Reading while the rest of the file is still being decoded | The text is there soon after the last page is decoded |
+| A large network as a teacher, that says how sure it is of every column | Errors from 0.60 to 0.49%, together with the next two |
+| More made-up lines with numbers, many in old style, where a 1 looks like an I and a 0 like an o | Of the 70 digits in the novels 6 wrong instead of 18, together with the rows above and below |
+| Small capitals labelled as capitals | Titles at the head of the page come out right |
+| Quotes not counted as letters when a line looks like several | Treasure Island 1.44% instead of 2.44% |
+| A line of talk is its own paragraph, if all lines around are indented too, a sentence ended above it, and that line was short or a quote begins | Of the breaks between paragraphs in five novels, compared with Gutenberg, 920 of 949 are found instead of 654, with 23 in a wrong place instead of 19 |
+| Rows of numbers set out by their places on the page | A table can be read as one, and no letter or digit is lost by it in the 24 books |
+| Straight strokes, that the file holds as rules, given back to the letters | In the twelve books 0.25% instead of 0.90%: an l or the stem of an i was missing in plain types |
+
+| What did not | What came out |
+| --- | --- |
+| Reading only the unknown part of a word | 10% faster, errors from 0.62 to 0.74% |
+| Known letters inside a strip that the network reads as well | Letters doubled at the seams |
+| A 1 between small letters read as an l | It fired 23 times in 26 books, mostly on dirt, and made nl of n1 in formulas |
+| Small capitals told apart by the network alone | It wrote them as small letters, so equal heights decide |
+| A network of 261 kB, with 1.5 times the channels | Errors 0.46 instead of 0.48%, both halfway through the training, for 40% more time |
+
+### Another reader
+
+`--reader` lets a model of somebody else read, [see usage](usage.md#a-reader-of-your-own). Wrong signs in the same pages as above. GLM-OCR has 2.5 GB and ran on a graphics card:
+
+| | `shnread` | GLM-OCR for lines in doubt | GLM-OCR alone |
+| --- | ---: | ---: | ---: |
+| The Adventures of Sherlock Holmes | 0.84% | 0.72% | **0.66%** |
+| Dracula | 0.45% | 0.37% | **0.33%** |
+| Sons and Lovers | 0.15% | **0.13%** | **0.13%** |
+| Treasure Island | 1.44% | 1.34% | **1.19%** |
+| Kidnapped | 0.74% | 0.71% | **0.61%** |
+
+How the two are weighed was settled on the first three, and the last two were measured afterwards. The rules that guard numbers and words came later, from a review and not from these books, and cost up to 0.05 points.
+
+In the page numbers of the 24 books `shnread` missed 7, GLM-OCR 6, and Tesseract with its two models 30 and 43, of 455. That is two more numbers than above, as what counts as printed is what any of the readers found. So numbers are no better in other hands, and the answers for lines in doubt do not change them.
+
+A general model, Qwen3-VL with 4 billion weights, got Sherlock Holmes from 0.84 to 0.74% and Treasure Island from 1.44 to 1.39%, with eight lines in one request. With one line in each it was 0.81% for Sherlock Holmes. Alone on ten pages of a Greek New Testament, where `shnread` writes nonsense, it gave Greek that can be read, with some words made up.
+
+| What was tried | What came out |
+| --- | --- |
+| Each picture of a word asked once, as the book repeats its shapes | Little to gain. Of the 141,000 pieces between gaps in Sherlock Holmes 73% are a picture of their own, as each letter has several shapes |
+| Asking for single words in doubt | Errors from 1.44 to 1.42% and 0.74 to 0.72% on the last two books. Without the rest of the line a model reads worse |
+| Taking every answer for such a word | Worse than no model: 1.51 and 0.95% |
+| Asking for every line and weighing it | Hardly better than for the third with a word below 90% |
+| Taking what stands between words that agree, whatever it is, but for other digits | Up to 0.05 points better, but it could drop a *not*, or make 2 5 of 2.5 |
+| Joining two of our words into one that is much like both together | It made *other* of *not her*, and *none* of *no one* |
+| What to do before the picture instead of after it | GLM-OCR alone 0.74 instead of 0.66% on Sherlock Holmes |
+
 ## What `.shnf` does
 
 One dictionary of shapes for the whole book, then the marks line by line. No OCR.
@@ -151,15 +232,18 @@ A PDF page of the Internet Archive is paper, ink colour and a 1-bit mask as larg
 
 - **The mask alone loses digits.** Some stand as solid black boxes in it, and only the ink colour shows the digit. So wherever ink is lighter than three quarters of the paper, or the paper itself is dark, the page is put together in grey and thresholded as usual.
 - On all 168 pages of Jones 50 places of 8 pixels or more differ from the usual way by more than one pixel. All were looked at: the cloth of the cover, blots, dust and rules, and no digit.
-- Damaged masks and masks of other kinds are left to jbig2dec or to the renderer.
+- `tools/page/pdf.h` reads the objects of the file and `tools/page/jbig2.h` the masks, both written for this. In 1,552 pages of four books they find the same layers as Poppler does, and in the 173 of them that were compared to the pixel, the same as Poppler, OpenJPEG and jbig2dec.
+- They know what these files hold: tables and streams of references, Flate, arithmetic coded pictures, and letters with their refinement. Huffman codes, halftones, encrypted and damaged files go to the renderer. Nothing is repaired, as two programs may repair a file differently.
 
 ## Where the time goes
 
-Most of it goes into drawing the pages of the PDF and into `jb2merge`, which compares marks in pairs, so its share grows faster than the book. [How to use it](usage.md) has the times of whole books.
+Most of it goes into `jb2merge`, which compares marks in pairs, so its share grows faster than the book. [How to use it](usage.md) has the times of whole books.
 
-- Without `--direct` Poppler puts the layers of each page together, which is a good part of the time. Its functions for that are under the GPL, so there is no faster copy of them here.
-- `tools/page/fastpage.cpp` replaces the JPEG 2000 decoder inside Poppler. It only loads with the version it was built for. Otherwise `pdftoppm` runs as it is, and the pages are the same, only later.
-- `tools/page/jp2.h` reads only what the archive writes, and `tools/page/jbig2.h` the archive's masks. They skip empty blocks and runs of paper. Everything else goes to OpenJPEG and jbig2dec.
+- `tools/shannoff/archive.cpp` puts the layers of an archive page together in a sixth of the time that `pdftoppm` takes, with the same pixels. It is not taken from Poppler, whose code is under the GPL: how it stretches and mixes layers was worked out from what goes in and what comes out. Of 1,552 pages of four books 1,541 are the same to the last bit, and 11 of another make are left to `pdftoppm`.
+- Three things had to be found for that. A picture that only touches a pixel gets the whole of it, so most layers are stretched by one pixel. The places between the pixels are added up step by step. And numbers are added up digit by digit, which makes 438.48 a hair less and decides about the last column.
+- Pages whose paper ends before the page does are left to `pdftoppm` too, as ink beside the paper comes out one lighter or darker there.
+- `tools/page/fastpage.cpp` replaces the JPEG 2000 decoder inside Poppler for the other pages. It only loads with the version it was built for. Otherwise `pdftoppm` runs as it is, and the pages are the same, only later.
+- `tools/page/jp2.h` reads only what the archive writes, and `tools/page/jbig2.h` the archive's masks. They skip empty blocks and runs of paper. Other pictures in JPEG 2000 go to OpenJPEG, and pages with other masks to the renderer.
 - An NVIDIA card finds the letters with the same bytes. It frees the processor, but with 8 cores a single book is not ready sooner. With 16 books at once, one thread each, on 18 cores and `--direct`, it was 14.5 pages a second.
 - A book of 720 pages needs 13 GB of memory.
 - The bytes depend on how the compiler rounds, so use the flags of the `Containerfile`.
@@ -208,7 +292,7 @@ These steps cost bytes, and are worth them.
 
 ### What made it faster
 
-Processor time, but for the row about the card alone. The bytes are the same before and after, but for the last two rows. Jones is a book of tables with 168 pages, and Pliny one of prose with 720. The server was busy, so take them as rough.
+Processor time, but for the row about the card alone. The bytes are the same before and after, but for the better predictor and `--direct`. Jones is a book of tables with 168 pages, and Pliny one of prose with 720. The server was busy, so take them as rough.
 
 | Step | Before | After |
 | --- | ---: | ---: |
@@ -221,10 +305,10 @@ Processor time, but for the row about the card alone. The bytes are the same bef
 | No second prediction where the surroundings of a pixel are those of the one before, `shn encode` on Jones | 23.0 s | 11.9 s |
 | A small table alone for pixels that are nearly certain, and fewer waits for memory, together with the better predictor. `shn encode` on the 24 books | 32.1 s | 24.7 s |
 | The ink from the mask of the archive (`--direct`), all of Jones | 355 s | 257 s |
+| Own drawing of archive pages, and a threshold that skips bare paper, 40 pages of Jones with the released programs | 110 s | 69 s |
+| The same for 40 pages of Sherlock Holmes | 59 s | 26 s |
 
 The better predictor makes short pieces of plain prose slower to pack: 20 pages of Dracula take 0.58 s instead of 0.33. An own reader for the masks of the archive takes 30 ms a page instead of 70, and DigitGuard in C++ 10 s for Jones instead of 33.
-
-Without `--direct` Poppler puts the layers of a page together. Its faster relatives are under the GPL too, so there are none here. That costs 108 s instead of 78 for 40 pages of Jones.
 
 ### What colour does
 

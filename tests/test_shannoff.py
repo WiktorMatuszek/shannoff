@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import signal
 import struct
 import subprocess
@@ -522,7 +523,7 @@ def test_the_command_takes_its_words_in_any_order(tmp_path):
     done("encode", "--jobs=2", first[0], "--ppi", 300, first[1])
     done("encode", "--ppi=300", "--jobs", 1, "--", tmp_path / "a.pdf", tmp_path / "b.shnf")
     assert first[1].read_bytes() == (tmp_path / "b.shnf").read_bytes() and unpacked(first[1])[1] == 300
-    assert "--colour" in done("--help")
+    assert "--colour" in done("--help") and re.fullmatch(r"shannoff \d+\.\d+\.\d+\n?", done("--version"))
     for words in ([], ["pack", *first], ["encode", first[0]], ["encode", *first, "x"], ["encode", *first, "--ppi", "99"], ["encode", *first, "--ppi", "4oo"], ["encode", *first, "--ppi"],
                   ["encode", *first, "--png"], ["decode", *first, "--colour"], ["encode", *first, "--force=1"]):
         assert shannoff(*words).returncode == 2
@@ -640,8 +641,9 @@ def test_bad_input_is_an_error_and_leaves_no_file(tmp_path):
 # ---- pages of the Internet Archive, --direct ----
 
 
-def layered(target, mask, ink, paper, black_is_ink=False, typical=False, content=None, page_keys="", mask_keys="", damage=None):
-    """A PDF page as the archive makes it: <mask> says where <ink>, gray, is painted over <paper>."""
+def layered(target, mask, ink, paper, black_is_ink=False, typical=False, content=None, box=None, page_keys="", mask_keys="", damage=None, letters=False, packed=False):
+    """A PDF page as the archive makes it: <mask> says where <ink>, gray, is painted over <paper>.
+    <letters>: the mask is made of letters that stand in an object of their own. <packed>: objects and the table of references are in streams."""
     height, width = mask.shape
 
     def jpx(gray):
@@ -653,10 +655,16 @@ def layered(target, mask, ink, paper, black_is_ink=False, typical=False, content
     # What is black in JBIG2 is 0 in a PDF, and shows only with /Decode [1 0].
     Image.fromarray(np.where(mask if black_is_ink else ~mask, 0, 255).astype(np.uint8)).convert("1").save(picture)
     coded = subprocess.run(["jbig2", "-p", *(["-d"] if typical else []), picture], capture_output=True, check=True).stdout
+    shared = None
+    if letters:
+        subprocess.run(["jbig2", "-s", "-p", "-b", target.with_suffix(""), picture], capture_output=True, check=True)
+        shared, coded = target.with_suffix(".sym").read_bytes(), target.with_suffix(".0000").read_bytes()
+        mask_keys += " /DecodeParms << /JBIG2Globals 9 0 R >>"
     if damage:
         coded = damage(coded)
     (paper, paper_size), (ink, ink_size) = jpx(paper), jpx(ink)
     w, h = width * 72 / PPI, height * 72 / PPI
+    box = box or f"0 0 {w} {h}"
     content = (content or "BT 3 Tr /F1 9 Tf (seen by nobody) Tj ET q {w} 0 0 {h} 0 0 cm /Im0 Do Q q {w} 0 0 {h} 0 0 cm /Im1 Do Q").format(w=w, h=h).encode()
 
     def image(size, colours, bits, coding, more=""):
@@ -665,13 +673,17 @@ def layered(target, mask, ink, paper, black_is_ink=False, typical=False, content
     objects = [
         ("/Type /Catalog /Pages 2 0 R", None),
         ("/Type /Pages /Kids [3 0 R] /Count 1", None),
-        (f"/Type /Page /Parent 2 0 R /MediaBox [0 0 {w} {h}] /Contents 4 0 R /Resources << /Font << /F1 8 0 R >> /XObject << /Im0 5 0 R /Im1 6 0 R >> >> {page_keys}", None),
+        (f"/Type /Page /Parent 2 0 R /MediaBox [{box}] /Contents 4 0 R /Resources << /Font << /F1 8 0 R >> /XObject << /Im0 5 0 R /Im1 6 0 R >> >> {page_keys}", None),
         ("", content),
         (image(paper_size, "DeviceRGB", 8, "JPXDecode"), paper),
         (image(ink_size, "DeviceRGB", 8, "JPXDecode", "/SMask 7 0 R"), ink),
         (image(mask.shape, "DeviceGray", 1, "JBIG2Decode", ("/Decode [1 0] " if black_is_ink else "") + mask_keys), coded),
         ("/Type /Font /Subtype /Type1 /BaseFont /Helvetica", None),
+        *([("", shared)] if shared else []),
     ]
+    if packed:
+        target.write_bytes(packed_file(objects))
+        return
     out, places = b"%PDF-1.5\n", []
     for i, (keys, data) in enumerate(objects, 1):
         places.append(len(out))
@@ -680,6 +692,26 @@ def layered(target, mask, ink, paper, black_is_ink=False, typical=False, content
     table = "".join(f"{p:010d} 00000 n \n" for p in places)
     out += f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n{table}trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{len(out)}\n%%EOF\n".encode()
     target.write_bytes(out)
+
+
+def packed_file(objects):
+    """A PDF of these objects as newer programs write it."""
+    out, rows, head, body, inside = b"%PDF-1.5\n", [b"\0" * 6], b"", b"", 0
+    stream = len(objects) + 1
+    for i, (keys, data) in enumerate(objects, 1):
+        if data is None:
+            rows.append(struct.pack(">BIB", 2, stream, inside))
+            head, body, inside = head + b"%d %d " % (i, len(body)), body + f"<< {keys} >>\n".encode(), inside + 1
+        else:
+            rows.append(struct.pack(">BIB", 1, len(out), 0))
+            out += f"{i} 0 obj\n<< {keys} /Length {len(data)} >>\nstream\r\n".encode() + data + b"\nendstream\nendobj\n"
+    rows += [struct.pack(">BIB", 1, len(out), 0)]
+    coded = zlib.compress(head + body)
+    out += b"%d 0 obj\n<< /Type /ObjStm /N %d /First %d /Filter /FlateDecode /Length %d >>\nstream\n" % (stream, inside, len(head), len(coded)) + coded + b"\nendstream\nendobj\n"
+    rows += [struct.pack(">BIB", 1, len(out), 0)]
+    up = zlib.compress(b"".join(b"\2" + bytes((a - b) & 255 for a, b in zip(row, before)) for row, before in zip(rows, [bytes(6), *rows])))
+    keys = b"/Type /XRef /Size %d /W [1 4 1] /Root 1 0 R /Filter /FlateDecode /DecodeParms << /Predictor 12 /Columns 6 >> /Length %d" % (len(rows), len(up))
+    return out + b"%d 0 obj\n<< %s >>\nstream\n" % (stream + 1, keys) + up + b"\nendstream\nendobj\nstartxref\n%d\n%%%%EOF\n" % len(out)
 
 
 def type_in_layers(boxed=None):
@@ -701,12 +733,20 @@ def direct(tmp_path):
     return cv2.imread(str(out / "ink0.png"), 0) > 0
 
 
+@pytest.mark.parametrize("packed", [False, True])
 @pytest.mark.parametrize("black_is_ink", [False, True])
 @pytest.mark.parametrize("typical", [False, True])
-def test_the_mask_of_a_page_is_its_ink(tmp_path, black_is_ink, typical):
+def test_the_mask_of_a_page_is_its_ink(tmp_path, black_is_ink, typical, packed):
     mask, ink, paper = type_in_layers()
-    layered(tmp_path / "a.pdf", mask, ink, paper, black_is_ink, typical)
+    layered(tmp_path / "a.pdf", mask, ink, paper, black_is_ink, typical, packed=packed)
     assert (direct(tmp_path) == mask).all()
+
+
+def test_a_mask_of_letters_is_what_another_decoder_says(tmp_path):
+    mask, ink, paper = type_in_layers()
+    layered(tmp_path / "a.pdf", mask, ink, paper, black_is_ink=True, letters=True)
+    codecs.run("jbig2dec", "-e", "-t", "pbm", "-o", tmp_path / "true.pbm", tmp_path / "a.sym", tmp_path / "a.0000")
+    assert (direct(tmp_path) == (np.asarray(Image.open(tmp_path / "true.pbm").convert("L")) == 0)).all()
 
 
 def test_a_digit_that_only_the_colour_shows_is_kept(tmp_path):
@@ -722,6 +762,38 @@ def test_a_digit_that_only_the_colour_shows_is_kept(tmp_path):
     assert not (found & away).any() and found[deep].all()
     blank = [cv2.connectedComponents(np.pad((~page[boxed]).astype(np.uint8), 1, constant_values=1), connectivity=4)[0] for page in (found, true)]
     assert blank == [5, 5]  # one is none, one the outside, and three holes
+
+
+@pytest.mark.parametrize("seed", range(24))
+def test_a_page_is_drawn_as_the_renderer_draws_it(tmp_path, seed):
+    """To the last bit, wherever the layers begin and end, and at any resolution."""
+    rng = np.random.default_rng(seed)
+    height, width = (int(v) for v in rng.integers(150, 420, 2))
+    mask = cv2.resize(rng.integers(0, 2, (height // 5, width // 5), np.uint8), (width, height), interpolation=cv2.INTER_NEAREST) > 0
+    mask[height // 3 : height // 2] = False
+    ink, paper = (cv2.resize(rng.integers(0, 256, (9, 7), np.uint8), size, interpolation=cv2.INTER_CUBIC) for size in ((width, height), (width // 3, height // 3)))
+    # Sizes in points like those of the archive: whole pixels, those cut to few digits, and pictures that are a little off.
+    digits = int(rng.integers(1, 6))
+    w, h = (round(v * 72 / PPI, digits) for v in (width, height))
+    x, y = (round(float(v), 2) for v in rng.choice([0, 0, 18, 7.3], 2))
+    off = [[f"{v + (0 if rng.integers(2) else rng.uniform(-0.17, 0.17)):.{rng.integers(2, 9)}f}" for v in (w, h, x, y)] for _ in range(2)]
+    layered(tmp_path / "a.pdf", mask, ink, paper, black_is_ink=bool(seed & 1), box=f"{x} {y} {round(x + w, 5)} {round(y + h, 5)}",
+            page_keys=f"/CropBox [{x} {y} {x + w - 0.04:.2f} {y + h - 0.02:.2f}]" if seed % 3 == 0 else "",
+            content="".join(f"q {a} 0 0 {b} {c} {d} cm /Im{i} Do Q " for i, (a, b, c, d) in enumerate(off)))
+    for ppi in (PPI, int(rng.integers(PPI, 590))):
+        fine = step("drawn", tmp_path / "a.pdf", ppi, tmp_path / "ours.ppm") == "1\n"
+        codecs.run("pdftoppm", "-cropbox", "-r", ppi, "-singlefile", tmp_path / "a.pdf", tmp_path / "true")
+        # Where the paper ends before the page does it is left to the renderer.
+        assert not fine or (tmp_path / "ours.ppm").read_bytes() == (tmp_path / "true.ppm").read_bytes()
+
+
+def test_an_ordinary_page_of_the_archive_needs_no_renderer(tmp_path, monkeypatch):
+    layered(tmp_path / "a.pdf", *type_in_layers())
+    first = done("encode", tmp_path / "a.pdf", tmp_path / "a.shnf")
+    (tmp_path / "pdftoppm").write_text("#!/bin/sh\necho 'pdftoppm version 0' >&2\nexit 1\n")
+    (tmp_path / "pdftoppm").chmod(0o755)
+    monkeypatch.setenv("PATH", f"{tmp_path}:{os.environ['PATH']}")
+    assert done("encode", tmp_path / "a.pdf", tmp_path / "b.shnf") == first and (tmp_path / "a.shnf").read_bytes() == (tmp_path / "b.shnf").read_bytes()
 
 
 TRAPS = {
@@ -859,7 +931,66 @@ def test_a_book_becomes_text_and_pictures(tmp_path, mode):
     assert word == "boat" and sure > 60 and (whole := cv2.imread(str(tmp_path / "book" / pages[0]["image"]), 0))[top:bottom, left:right].min() < 100
 
 
-def test_text_needs_tesseract_and_a_language(tmp_path, monkeypatch):
+def test_only_the_text_without_a_page_drawn(tmp_path):
+    lines = ["The boat went down the river and", "the captain looked at the old", "houses on the other side 1914."]
+    to_pdf([scan(lines, size=(1500, 700)), scan([]) * 0 + 255, scan(lines[::-1], size=(1500, 700))], tmp_path / "a.pdf")
+    for mode in MODES:
+        done("encode", tmp_path / "a.pdf", tmp_path / f"{mode}.shnf", *["--colour"][:mode == "colour"])
+        assert "3 pages, only the text" in done("decode", tmp_path / f"{mode}.shnf", tmp_path / f"{mode}.md")
+        text = (tmp_path / f"{mode}.md").read_text()
+        assert " ".join(lines) in text and "<!-- page 3 -->" in text
+    assert shannoff("decode", tmp_path / "1-bit.shnf", tmp_path / "1-bit.md").returncode == 1  # it is there
+    done("decode", tmp_path / "1-bit.shnf", tmp_path / "1-bit.md", "--force")
+
+
+def test_the_text_does_not_depend_on_threads_nor_on_what_was_learned(tmp_path):
+    page = lambda i: scan([" ".join(WORDS[(i + k) % 4].split()[:4]) for k in range(6)], size=(1300, 800))
+    to_pdf([page(i) for i in range(12)], tmp_path / "a.pdf")
+    done("encode", tmp_path / "a.pdf", tmp_path / "a.shnf")
+    (tmp_path / "a.shn").write_bytes((tmp_path / "a.shnf").read_bytes()[11:])
+    read = lambda **more: subprocess.run(["shnread", tmp_path / "a.shn"], env={**os.environ, **more}, capture_output=True, text=True, check=True)
+    one, many, always = read(JB2_THREADS="1", SHN_TIMES="1"), read(JB2_THREADS="5"), read(SHN_ALWAYS_READ="1")
+    assert one.stdout == many.stdout and " 0.0% of" not in one.stderr
+    words = lambda out: [line.split(" ", 6)[6] for line in out.splitlines() if line.startswith("word")]
+    assert words(one.stdout) == words(always.stdout) and len(words(one.stdout)) > 200
+
+
+def test_letters_that_are_straight_strokes_are_read(tmp_path):
+    """The file has the l of a plain type as a rule."""
+    from PIL import ImageDraw, ImageFont
+
+    lines = ["The little hill in Illinois is", "still full of wild lilies until", "all children will fill it in July"]
+    drawn = Image.new("RGB", (1900, 900), "white")
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 64)
+    for i, line in enumerate(lines):
+        ImageDraw.Draw(drawn).text((150, 200 + 110 * i), line, "black", font)
+    to_pdf([np.array(drawn)], tmp_path / "a.pdf")
+    done("encode", tmp_path / "a.pdf", tmp_path / "a.shnf")
+    done("decode", tmp_path / "a.shnf", tmp_path / "a.md")
+    assert " ".join(lines) in (tmp_path / "a.md").read_text()
+
+
+def test_a_line_with_many_quotes_stays_a_line(tmp_path):
+    """From Treasure Island, 1911. The quotes are nearly as high as small letters, and hang far above the commas."""
+    done("encode", Path(__file__).with_name("quotes.tif"), tmp_path / "a.shnf")
+    done("decode", tmp_path / "a.shnf", tmp_path / "a.md")
+    assert "\u201cFirst point,\u201d began Mr. Smollett." in (tmp_path / "a.md").read_text()
+
+
+def test_the_reader_refuses_damaged_files(tmp_path):
+    to_pdf([scan(WORDS)], tmp_path / "a.pdf")
+    done("encode", tmp_path / "a.pdf", tmp_path / "a.shnf")
+    good = (tmp_path / "a.shnf").read_bytes()[11:]
+    rng = np.random.default_rng(3)
+    for i in range(60):
+        bad = bytearray(good[:rng.integers(1, len(good))] if i % 3 == 0 else good)
+        for at in rng.integers(0, len(bad), 1 + i % 4):
+            bad[at] = rng.integers(256)
+        (tmp_path / "b.shn").write_bytes(bad)
+        assert subprocess.run(["shnread", tmp_path / "b.shn"], capture_output=True, timeout=60).returncode in (0, 1)
+
+
+def test_other_languages_need_tesseract(tmp_path, monkeypatch):
     to_pdf([scan(["A page"]), scan([]) * 0 + 255], tmp_path / "a.pdf")
     done("encode", tmp_path / "a.pdf", tmp_path / "a.shnf")
     done("decode", tmp_path / "a.shnf", tmp_path / "fine", "--markdown")
@@ -870,12 +1001,249 @@ def test_text_needs_tesseract_and_a_language(tmp_path, monkeypatch):
     for words in (("--markdown", "--png"), ("--lang", "eng+pol"), ("--markdown", "--lang")):
         assert shannoff("decode", tmp_path / "a.shnf", tmp_path / "c", *words).returncode == 2
     (tmp_path / "bin").mkdir()
-    for tool in ("shannoff", "shn"):
+    for tool in ("shannoff", "shn", "shnread"):
         (tmp_path / "bin" / tool).symlink_to(codecs.run("sh", "-c", f"command -v {tool}").decode().strip())
     monkeypatch.setenv("PATH", str(tmp_path / "bin"))
-    result = shannoff("decode", tmp_path / "a.shnf", tmp_path / "d", "--markdown")
+    result = shannoff("decode", tmp_path / "a.shnf", tmp_path / "d", "--markdown", "--lang", "eng")
     assert result.returncode == 1 and "tesseract" in result.stderr and not (tmp_path / "d").exists()
+    done("decode", tmp_path / "a.shnf", tmp_path / "e", "--markdown")
     done("decode", tmp_path / "a.shnf", tmp_path / "a2.pdf")  # nothing else needs it
+
+
+def another_reader(tmp_path, body):
+    """A program for --reader. <body> is Python that fills answers, a text for each picture in <pictures>."""
+    program = tmp_path / "another"
+    program.write_text(f"#!{sys.executable}\nimport sys\nfrom pathlib import Path\npictures = sorted(Path(sys.argv[1]).glob('*.png'))\nanswers = {{}}\n{body}\n"
+                       "for name, text in answers.items():\n    sys.stdout.buffer.write(name.encode() + b'\\t' + (text if isinstance(text, bytes) else text.encode()) + b'\\n')\n")
+    program.chmod(0o755)
+    return program
+
+
+def test_another_reader_alone(tmp_path):
+    lines = ["The boat went down the river and", "the captain looked at the old", "houses on the other side 1914."]
+    to_pdf([scan(lines, size=(1500, 700)), scan([]) * 0 + 255], tmp_path / "a.pdf")
+    done("encode", tmp_path / "a.pdf", tmp_path / "a.shnf")
+    program = another_reader(tmp_path, f"""
+import shutil
+shutil.copytree(sys.argv[1], {str(tmp_path / "seen")!r})
+answers = {{p.stem: ["Łódź płynęła rzeką,", "a  kapitan", "Ελλάδα 1915\\x1b[31m\\u202e"][i % 3] for i, p in enumerate(pictures)}}""")
+    said = done("decode", tmp_path / "a.shnf", tmp_path / "a.md", "--reader", program, "--alone")
+    text = (tmp_path / "a.md").read_text()
+    assert "Łódź płynęła rzeką, a kapitan\n" in text and "Ελλάδα 1915 [31m\n" in text
+    seen = sorted((tmp_path / "seen").iterdir())
+    assert len(seen) == 3 and "read 3 pictures" in said
+    first = np.asarray(Image.open(seen[0]).convert("L"))
+    assert first[0].min() == 255 and first.min() == 0 and first.shape[1] > 8 * first.shape[0]  # black on white, a whole line
+    (tmp_path / "seen").rename(tmp_path / "seen before")
+    done("decode", tmp_path / "a.shnf", tmp_path / "book", "--markdown", "--reader", program, "--alone")
+    page = json.loads((tmp_path / "book" / "pages.jsonl").read_text().splitlines()[0])
+    assert [w[0] for w in page["lines"][0]["words"]] == ["Łódź", "płynęła", "rzeką,"]
+    edges = [e for w in page["lines"][0]["words"] for e in (w[1][0], w[1][2])]
+    assert edges == sorted(edges) and page["lines"][0]["box"][0] <= edges[0] and edges[-1] <= page["lines"][0]["box"][2]
+
+
+def test_another_reader_is_not_trusted(tmp_path):
+    to_pdf([scan(["The boat went down the river"])], tmp_path / "a.pdf")
+    done("encode", tmp_path / "a.pdf", tmp_path / "a.shnf")
+    alone = lambda body: shannoff("decode", tmp_path / "a.shnf", tmp_path / "a.md", "--force", "--reader", another_reader(tmp_path, body), "--alone")
+    for body, why in (("", "no answer to 1 of 1"), ("answers['99999'] = 'x'", "no answer: 99999"), ("print('Sure! Here is the text:')", "no answer: Sure!"),
+                      ("answers['00001'] = 'a\\nword 0 0 9 9 99 b'", "no answer: word"), ("sys.exit('out of money')", "out of money"), ("answers['../00001'] = 'x'", "no answer")):
+        result = alone(body)
+        assert result.returncode == 1 and why in result.stderr and not (tmp_path / "a.md").exists(), body
+    for text, left in ((r"b'A \xff\xc0\x80boat\x00\xed\xa0\x80 went'", "A boat went"), ("'la ' * 9000", None), ("'---'", None), ("''", None)):
+        result = alone(f"answers['00001'] = {text}")
+        assert result.returncode == 0, result.stderr
+        assert left in (tmp_path / "a.md").read_text() if left else "la la" not in (tmp_path / "a.md").read_text() and "---\n" not in (tmp_path / "a.md").read_text()
+    assert shannoff("decode", tmp_path / "a.shnf", tmp_path / "b.md", "--reader", "/no/such/program", "--alone").returncode == 1
+    for words in (("a.md", "--alone"), ("a.pdf", "--reader", "x"), ("a.md", "--reader"), ("a", "--markdown", "--lang", "eng", "--reader", "x"), ("a", "--png", "--reader", "x")):
+        assert shannoff("decode", tmp_path / "a.shnf", tmp_path / words[0], *words[1:]).returncode == 2, words
+
+
+def test_only_lines_in_doubt_go_to_the_other_reader(tmp_path):
+    page = scan(WORDS, size=(1300, 800))
+    to_pdf([page], tmp_path / "a.pdf")
+    done("encode", tmp_path / "a.pdf", tmp_path / "a.shnf")
+    done("decode", tmp_path / "a.shnf", tmp_path / "a.md")
+    program = another_reader(tmp_path, "answers = {p.stem: 'something else altogether, that nobody printed here' for p in pictures}")
+    done("decode", tmp_path / "a.shnf", tmp_path / "b.md", "--reader", program)
+    assert (tmp_path / "a.md").read_text() == (tmp_path / "b.md").read_text()
+
+
+@pytest.mark.parametrize("ours, theirs, text", [
+    ("He said “No, not it’s", 'He said "No, not it\'s', "He said “No, not it’s"),  # the kind of quotes makes no other word
+    ("up the hillto the town ?", "up the hill to the town?", "up the hill to the town?"),
+    ("the qlick brown fox", "the quick brown fox", "the quick brown fox"),
+    ("up the small. winding path", "up the small, winding path", "up the small, winding path"),
+    ("went in 1914 to town", "went in 1974 to town", "went in 1914 to town"),  # never another number
+    ("went in l9l4 to town", "went in 1914 to town", "went in l9l4 to town"),
+    ("page 12", "page", "page 12"),
+    ("a red old house by the river", "a red house by the river", "a red old house by the river"),  # nor a word less
+    ("a red house by the river", "a red old house by the river", "a red old house by the river"),
+    ("the boat went down", "I cannot read this picture", "the boat went down"),
+    ("the boat went down", "", "the boat went down"),
+    ("He did not go home again", "He did . go home again", "He did not go home again"),
+    ("I do not know what he said to them", "I do now what he said to them", "I do not know what he said to them"),
+    ("very old man of the sea and the land", "a man of the sea and the land", "very old man of the sea and the land"),
+    ("about .5 of it all", "about 5 of it all", "about .5 of it all"),
+    ("it was -5 at night", "it was 5 at night", "it was -5 at night"),
+    ("it was - 5 at night", "it was 5 at night", "it was - 5 at night"),
+    ("it was 5 at night", "it was - 5 at night", "it was 5 at night"),
+    ("some 2.5 of them all", "some 2 5 of them all", "some 2.5 of them all"),
+    ("some 1,234 of them all", "some 1.234 of them all", "some 1,234 of them all"),
+    ("cost him £5 in all", "cost him $5 in all", "cost him £5 in all"),
+    ("King Louis XIV of France", "King Louis XVI of France", "King Louis XIV of France"),
+    ("on page xii of the book", "on page xiii of the book", "on page xii of the book"),
+    ("tothe man in the street", "to the man in the street", "to the man in the street"),
+    ("he said \"No,\" and went out", "he said \"Yes,\" and went out", "he said \"No,\" and went out"),
+    ("at X of the old clock", "at IX of the old clock", "at X of the old clock"),
+    ("when Charles V was king", "when Charles IV was king", "when Charles V was king"),
+    ("it was not her who came", "it was other who came", "it was not her who came"),
+    ("there was no one in the house", "there was none in the house", "there was no one in the house"),
+    ("he saw a man in the street", "he saw woman in the street", "he saw a man in the street"),
+    ("we did not ever see it", "we did never see it", "we did not ever see it"),
+    ("Messrs. Smith & Sons of London", "Messrs. Smith Sons of London", "Messrs. Smith & Sons of London"),
+    ("so a + b is the sum", "so a b is the sum", "so a + b is the sum"),
+    ("the under standing of it all", "the understanding of it all", "the understanding of it all"),
+    ("a b out the old house", "about the old house", "a b out the old house"),  # of three pieces: rather leave it
+    ("und die Hauser am FluB", "und die Häuser am Fluß", "und die Häuser am Fluß"),
+])
+def test_two_readings_are_weighed(ours, theirs, text):
+    out, sure = step("weigh", ours, theirs).splitlines()
+    assert out == text
+    if out == theirs and len(out.split()) == len(ours.split()):
+        assert all((s == "99") == (w in ours.split()) for w, s in zip(out.split(), sure.split()))  # sure where both agree
+
+
+@pytest.fixture
+def server(monkeypatch):
+    """A model behind an API: it knows how wide the pictures are, and notes what was asked."""
+    import base64
+    import io
+    import threading
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *_):
+            pass
+
+        def do_POST(self):
+            asked = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            parts = asked["messages"][0]["content"]
+            sizes = [Image.open(io.BytesIO(base64.b64decode(p["image_url"]["url"].split(",")[1]))).size for p in parts if p["type"] == "image_url"]
+            http.seen.append((self.path, self.headers["Authorization"], asked, sizes))
+            code, text = http.answer(sizes, len(http.seen))
+            whole = text if isinstance(text, dict) else {"choices": [{"message": {"role": "assistant", "content": text}, "finish_reason": "stop"}], "usage": {"n": [1, -2.5e3, None, True]}}
+            body = json.dumps(whole if code == 200 else {"error": text}, ensure_ascii=False).encode()
+            self.send_response(code), self.send_header("Content-Length", str(len(body))), self.end_headers(), self.wfile.write(body)
+
+    http = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    http.seen, http.answer = [], lambda sizes, n: (200, "\n".join(f"{i + 1}: w{w}" for i, (w, _) in enumerate(sizes)) if len(sizes) > 1 else f"w{sizes[0][0]}")
+    threading.Thread(target=http.serve_forever, daemon=True).start()
+    monkeypatch.setenv("SHANNOFF_API_URL", f"http://127.0.0.1:{http.server_port}/v1/"), monkeypatch.setenv("SHANNOFF_API_MODEL", 'a "model"'), monkeypatch.setenv("SHANNOFF_API_KEY", "secret-key")
+    yield http
+    http.shutdown()
+
+
+def cuttings(tmp_path, count):
+    (tmp_path / "cut").mkdir()
+    for i in range(count):
+        Image.new("1", (100 + i, 20), 1).save(tmp_path / "cut" / f"{i + 1:05d}.png")
+    return {f"{i + 1:05d}": f"w{100 + i}" for i in range(count)}
+
+
+def ask_api(tmp_path, **more):
+    result = subprocess.run(["shannoff-api", tmp_path / "cut"], env={**os.environ, **more}, capture_output=True, text=True, timeout=60)
+    return result, dict(row.split("\t") for row in result.stdout.splitlines())
+
+
+def test_a_model_behind_an_api(tmp_path, server):
+    right = cuttings(tmp_path, 23)
+    result, said = ask_api(tmp_path)
+    assert said == right and len(server.seen) == 23, result.stderr
+    path, key, asked, _ = server.seen[0]
+    assert path == "/v1/chat/completions" and key == "Bearer secret-key" and asked["model"] == 'a "model"' and asked["temperature"] == 0
+    server.seen.clear()
+    kept = {"SHANNOFF_API_CACHE": str(tmp_path / "kept" / "here"), "SHANNOFF_API_BATCH": "5", "SHANNOFF_API_FIELDS": '"top_p":0.5'}
+    assert ask_api(tmp_path, **kept)[1] == right and len(server.seen) == 5 and server.seen[0][2]["top_p"] == 0.5 and "temperature" not in server.seen[0][2]
+    assert ask_api(tmp_path, **kept)[1] == right and len(server.seen) == 5  # nothing is asked twice
+    assert ask_api(tmp_path, **kept, SHANNOFF_API_MODEL="other")[1] == right and len(server.seen) == 10
+
+
+def test_answers_that_may_be_mixed_up_are_asked_for_one_by_one(tmp_path, server):
+    right, single = cuttings(tmp_path, 4), server.answer
+    for wrong in ("1: a\n2: b\n3: c", "a\nb\nc\nd", "1: a\n1: b\n3: c\n4: d", "Here you are:\n1: a\n2: b\n3: c\n4: d", None):
+        server.answer = lambda sizes, n: (200, wrong) if len(sizes) > 1 else single(sizes, n)
+        assert ask_api(tmp_path, SHANNOFF_API_BATCH="4")[1] == right, wrong
+    server.answer = lambda sizes, n: (200, f"```\n{single(sizes, n)[1]}\n```")
+    assert ask_api(tmp_path)[1] == right
+
+
+def test_a_server_that_is_busy_or_refuses(tmp_path, server):
+    right, single = cuttings(tmp_path, 3), server.answer
+    server.answer = lambda sizes, n: (429, "slow down") if n < 3 else single(sizes, n)
+    assert ask_api(tmp_path, SHANNOFF_API_JOBS="1")[1] == right
+    server.answer = lambda sizes, n: (401, "no such key")
+    result, _ = ask_api(tmp_path)
+    assert result.returncode == 1 and "401" in result.stderr and "no such key" in result.stderr and "secret-key" not in result.stderr
+    start = time.time()
+    for more in ({"SHANNOFF_API_URL": "http://127.0.0.1:9/v1"}, {"SHANNOFF_API_URL": "file:///etc"}, {"SHANNOFF_API_URL": ""}, {"SHANNOFF_API_KEY": 'a"\nurl = "http://x'}, {"SHANNOFF_API_BATCH": "none"}):
+        result, _ = ask_api(tmp_path, **more)
+        assert result.returncode == 1 and result.stderr.startswith("shannoff-api: "), more
+    assert time.time() - start < 10  # does not wait for a server that never was there
+
+
+def test_what_is_no_answer_is_not_kept(tmp_path, server):
+    right, single = cuttings(tmp_path, 3), server.answer
+    kept = {"SHANNOFF_API_CACHE": str(tmp_path / "kept")}
+    reply = lambda content, why: {"choices": [{"message": {"content": content}, "finish_reason": why}]}
+    for bad in (reply(None, "stop"), reply("half a li", "length"), reply([{"type": "text", "text": "w"}], "stop")):
+        server.answer = lambda sizes, n: (200, bad) if sizes[0][0] == 101 else single(sizes, n)
+        result, said = ask_api(tmp_path, **kept)
+        assert said == {**right, "00002": ""} and "no usable answer for 1" in result.stderr
+        server.answer = lambda sizes, n: (200, bad)
+        assert ask_api(tmp_path)[0].returncode == 1  # not one
+    server.answer = lambda sizes, n: (200, {"error": {"message": "overloaded"}})
+    result, _ = ask_api(tmp_path, **kept)
+    assert result.returncode == 1 and "overloaded" in result.stderr
+    server.seen.clear()
+    server.answer = single
+    assert ask_api(tmp_path, **kept)[1] == right and len(server.seen) == 1  # the others were kept
+
+
+def test_messages_of_a_server_are_harmless(tmp_path, server):
+    cuttings(tmp_path, 1)
+    server.answer = lambda sizes, n: (401, "Incorrect API key: Bearer secret-key \x1b]0;title\x07\x9b2J \u202e")
+    result, _ = ask_api(tmp_path)
+    assert result.returncode == 1 and "Incorrect API key" in result.stderr and "secret-key" not in result.stderr
+    assert all(c == "\n" or (c.isprintable() and c != "\u202e") for c in result.stderr)
+    server.answer = lambda sizes, n: (200, "x" * 20_000_000)
+    result, _ = ask_api(tmp_path, SHANNOFF_API_KEY="")
+    assert result.returncode == 1 and len(result.stderr) < 1000
+
+
+def test_small_files_do_not_take_all_memory(tmp_path):
+    def pdf(objects, name):
+        out, at = b"%PDF-1.5\n", []
+        for i, o in enumerate(objects, 1):
+            at.append(len(out))
+            out += b"%d 0 obj\n" % i + o + b"\nendobj\n"
+        table = b"".join(b"%010d 00000 n \n" % a for a in at)
+        out += b"xref\n0 %d\n0000000000 65535 f \n" % (len(objects) + 1) + table + b"trailer\n<</Size %d/Root 1 0 R>>\nstartxref\n%d\n%%%%EOF" % (len(objects) + 1, len(out))
+        (tmp_path / name).write_bytes(out)
+
+    page = b"<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 300]/Resources<</XObject<<>>>>/Contents[" + b"4 0 R " * 200 + b"]>>"
+    script = zlib.compress(b" " * (1 << 25), 9)
+    pdf([b"<</Type/Catalog/Pages 2 0 R>>", b"<</Type/Pages/Count 1/Kids[3 0 R]>>", page, b"<</Length %d/Filter/FlateDecode>>stream\n" % len(script) + script + b"\nendstream"], "script.pdf")
+    pages = b"<</Type/Pages/Count 20000/MediaBox[0 0 300 300]/Resources<</A[%s]>>/Kids[%s]>>"
+    pdf([b"<</Type/Catalog/Pages 2 0 R>>", pages % (b"1 " * 50000, b"<</Type/Page>>" * 20000)], "shared.pdf")
+    pdf([b"<</Type/Catalog/Pages 2 0 R>>", pages % (b"1 " * 3000000, b"<</Type/Page>>")], "list.pdf")
+    pdf([b"<</Type/Catalog/Pages 2 0 R>>", b"<</Type/Pages/Count 20000/MediaBox[0 0 300 300]/Kids[%s]>>" % (b"<</Type/Page/Resources 3 0 R>>" * 20000), b"[" + b"1 " * 900000 + b"]"], "again.pdf")
+    for name in ("script", "shared", "list", "again"):
+        code = "import resource, subprocess, sys; resource.setrlimit(resource.RLIMIT_AS, (3 << 30,) * 2); sys.exit(subprocess.run(sys.argv[1:], capture_output=True, timeout=60).returncode)"
+        result = subprocess.run([sys.executable, "-c", code, "product_check", "drawn", tmp_path / f"{name}.pdf", "100", tmp_path / "out"], capture_output=True, text=True)
+        assert result.returncode in (0, 1), (name, result.stderr)
+    out = subprocess.run(["product_check", "drawn", tmp_path / "script.pdf", "100", tmp_path / "out"], capture_output=True, text=True)
+    assert out.stdout == "0\n" or out.returncode == 1
 
 
 def pretend(tmp_path, monkeypatch, page, again=None):
@@ -902,8 +1270,85 @@ def test_less_sure_is_enough_for_chinese(tmp_path, monkeypatch, text, pictures):
     done("encode", tmp_path / "a.pdf", tmp_path / "a.shnf")
     lines = "".join(f"<span class='ocr_line' title='bbox 60 {y} 400 {y + 100}; x_size 100'><span class='ocrx_word' title='bbox 60 {y} 400 {y + 100}; x_wconf 60'>{text}</span></span>" for y in range(60, 400, 100))  # at 300 ppi
     pretend(tmp_path, monkeypatch, f"<p class='ocr_par'>{lines}</p>")
-    done("decode", tmp_path / "a.shnf", tmp_path / "book", "--markdown")
+    done("decode", tmp_path / "a.shnf", tmp_path / "book", "--markdown", "--lang", "eng")
     assert (tmp_path / "book" / "book.md").read_text().count("![Picture") == pictures
+
+
+def text_of(tmp_path, monkeypatch, rows, more=""):
+    """The Markdown for lines of <left, words> that shnread gives as one paragraph. A sign is 20 pixels wide.
+    <left> can be a pair with the place from the top. <more> is anything else that shnread says."""
+    to_pdf([drawing(scan([]) * 0 + 255, 100, 100, 380)], tmp_path / "a.pdf")
+    done("encode", tmp_path / "a.pdf", tmp_path / "a.shnf")
+    out = "page 1500 2000\n"
+    for i, (left, *words) in enumerate(rows):
+        left, y = left if isinstance(left, tuple) else (left, 100 + 60 * i)
+        x, said = left, ""
+        for word in words:
+            x, word = word if isinstance(word, tuple) else (x, word)
+            said += f"word {x} {y} {x + 20 * len(word)} {y + 40} 95 {word}\n"
+            end, x = x + 20 * len(word), x + 20 * len(word) + 20
+        out += f"line {left} {y} {end} {y + 40} 40 1\n{said}"
+    (tmp_path / "bin").mkdir()
+    fake = tmp_path / "bin" / "shnread"
+    fake.write_text(f"#!/bin/sh\ncat <<'EOF'\n{out}{more}EOF\n")
+    fake.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{tmp_path / 'bin'}:{os.environ['PATH']}")
+    done("decode", tmp_path / "a.shnf", tmp_path / "a.md")
+    return (tmp_path / "a.md").read_text().split("<!-- page 1 -->\n\n")[1].rstrip("\n")
+
+
+def test_each_line_of_a_talk_is_a_paragraph(tmp_path, monkeypatch):
+    long = "went on and on until the line was full of it all to the very end".split()
+    text = text_of(tmp_path, monkeypatch, [(100, *long), (100, "and", "stopped."), (160, "“No", "news?”"), (160, "“None.”"), (160, "“But", *long[:-3], "end.”"), (160, "“Thank", *long[:-3]), (100, "for", "that.”")])
+    assert text.split("\n\n") == [" ".join(long) + " and stopped. “No news?”", "“None.”", "“But " + " ".join(long[:-3]) + " end.”", "“Thank " + " ".join(long[:-3]) + " for that.”"]
+
+
+def test_what_is_indented_as_a_whole_stays_together(tmp_path, monkeypatch):
+    long = "went on and on until the line was full of it all to the very end".split()
+    assert "\n" not in text_of(tmp_path, monkeypatch, [(100, *long), (160, *long[:-3]), (160, *long[:-3]), (160, *long[:-3])])
+
+
+def test_a_narrow_quote_with_a_year_stays_together(tmp_path, monkeypatch):
+    long = "went on and on until the line was full of it all to the very end".split()
+    text = text_of(tmp_path, monkeypatch, [(100, *long), (160, *long[:8], "in", "the", "year"), (160, "1845", *long[:9]), (100, *long)])
+    assert "in the year 1845 went" in text
+
+
+def test_rows_of_numbers_stay_rows(tmp_path, monkeypatch):
+    rows = [(100, "1", (300, "9.31"), (500, "7879")), (100, "2", (500, "8473")), (100, "10", (300, "9.88"), (500, "`066"))]
+    assert text_of(tmp_path, monkeypatch, rows) == "```\n1         9.31      7879\n2                   8473\n10        9.88      `066\n```"
+
+
+def test_a_second_column_does_not_go_on_in_the_last_row_of_the_first(tmp_path, monkeypatch):
+    rows = [((x, 100 + 60 * i), str(1850 + i + k), str(23456 + i + k)) for x, k in ((100, 0), (700, 3)) for i in range(3)]
+    text = text_of(tmp_path, monkeypatch, rows)
+    assert [line.split() for line in text.split("\n")[1:-1]] == [["1850", "23456"], ["1851", "23457"], ["1852", "23458"], [], ["1853", "23459"], ["1854", "23460"], ["1855", "23461"]]
+
+
+def test_a_dash_does_not_break_a_row(tmp_path, monkeypatch):
+    more = "".join(f"line 100 {y} 180 {y + 40} 40 1\nword 100 {y} 180 {y + 40} 95 12{i}4\nline 300 {y + 18} 340 {y + 24} 40 1\nword 300 {y + 18} 340 {y + 24} 95 —\n"
+                   f"line 500 {y} 560 {y + 40} 40 1\nword 500 {y} 560 {y + 40} 95 56{i}\n" for i, y in enumerate((100, 160, 220)))
+    text = text_of(tmp_path, monkeypatch, [], more)
+    assert [line.split() for line in text.split("\n")[1:-1]] == [[f"12{i}4", "—", f"56{i}"] for i in range(3)]
+
+
+def test_a_backtick_does_not_end_a_table(tmp_path, monkeypatch):
+    assert text_of(tmp_path, monkeypatch, [(100, "1", "2"), (100, "```"), (100, "3", "4"), (100, "5", "6")]).startswith("````\n1")
+
+
+def test_the_first_row_of_a_table_is_no_page_number(tmp_path, monkeypatch):
+    assert "1 11" in text_of(tmp_path, monkeypatch, [(100, "1", "11"), (100, "2", "22"), (100, "3", "33")])
+
+
+def test_talk_inside_a_frame_is_not_lost(tmp_path, monkeypatch):
+    long = "went on and on until the line was full of it all to the very end".split()
+    talk = [(160, "“Was", "it", "1?”"), (160, "“No,", "2.”"), (160, "“Or", "3?”"), (160, "“4.”")]
+    text = text_of(tmp_path, monkeypatch, [(100, *long), *talk, (100, *long)], "table 150 150 600 390\n")
+    assert all(" ".join(words) in text for _, *words in talk)
+
+
+def test_two_rows_of_numbers_are_no_table(tmp_path, monkeypatch):
+    assert "```" not in text_of(tmp_path, monkeypatch, [(100, "1", "+", "2", "3"), (100, "4", "5", "6", "7")])
 
 
 def test_chinese_has_no_spaces_and_columns_run_down(tmp_path, monkeypatch):
@@ -938,7 +1383,7 @@ def test_the_gap_on_the_page_tells_where_thai_has_a_space(tmp_path, monkeypatch)
     to_pdf([scan(["A page"])], tmp_path / "a.pdf")
     done("encode", tmp_path / "a.pdf", tmp_path / "a.shnf")
     pretend(tmp_path, monkeypatch, hocr([[("ก", 0, 90), ("า", 2, 90), ("ร", 2, 90), ("พ", 40, 90), ("ร", 2, 90), ("ะ", 5, 90)]]))
-    done("decode", tmp_path / "a.shnf", tmp_path / "book", "--markdown")
+    done("decode", tmp_path / "a.shnf", tmp_path / "book", "--markdown", "--lang", "eng")
     assert "\nการ พระ\n" in (tmp_path / "book" / "book.md").read_text()
 
 
@@ -949,7 +1394,7 @@ def test_a_line_that_begins_with_a_number_is_kept_in_every_script(tmp_path, monk
     said = lambda line: [(word, 10, 90) for word in line.split()]
     for i, (line, kept) in enumerate([("1914 года началась война", True), ("12 ВОЙНА И МИР", False), ("12 שנים עברו מאז", True), ("३८९", False), ("٤٢٧", False), ("३ पुत्र उसके थे", True)]):
         pretend(tmp_path, monkeypatch, hocr([said(line), said("The text of the page.")]))
-        done("decode", tmp_path / "a.shnf", tmp_path / f"book{i}", "--markdown")
+        done("decode", tmp_path / "a.shnf", tmp_path / f"book{i}", "--markdown", "--lang", "eng")
         assert (line in (tmp_path / f"book{i}" / "book.md").read_text()) == kept, line
 
 
@@ -960,7 +1405,7 @@ def test_a_frame_around_text_does_not_take_it_away(tmp_path, monkeypatch, word, 
     done("encode", tmp_path / "a.pdf", tmp_path / "a.shnf")
     page = hocr([[(word, 10, sure) for sure in (20, 20, 20, 55, 55)]] * 5, 60, 60)
     pretend(tmp_path, monkeypatch, page, "")
-    done("decode", tmp_path / "a.shnf", tmp_path / "book", "--markdown")
+    done("decode", tmp_path / "a.shnf", tmp_path / "book", "--markdown", "--lang", "eng")
     assert (word in (tmp_path / "book" / "pages.jsonl").read_text()) == kept
 
 
@@ -970,7 +1415,7 @@ def test_the_better_reading_of_each_line_is_kept(tmp_path, monkeypatch):
     done("encode", tmp_path / "a.pdf", tmp_path / "a.shnf")
     junk, garbled, caption = ([[(word, 5, sure)] * 6] for word, sure in (("亂", 55), ("x", 20), ("圖", 90)))
     pretend(tmp_path, monkeypatch, hocr(junk * 2, 60, 60) + hocr(garbled, 60, 420), hocr(caption, 60, 420))
-    done("decode", tmp_path / "a.shnf", tmp_path / "book", "--markdown")
+    done("decode", tmp_path / "a.shnf", tmp_path / "book", "--markdown", "--lang", "eng")
     text = (tmp_path / "book" / "pages.jsonl").read_text()
     assert "圖圖圖圖圖圖" in text and "x x" not in text
 
@@ -980,7 +1425,7 @@ def test_georgian_paragraphs_stay_apart(tmp_path, monkeypatch):
     to_pdf([scan(["A page"])], tmp_path / "a.pdf")
     done("encode", tmp_path / "a.pdf", tmp_path / "a.shnf")
     pretend(tmp_path, monkeypatch, hocr([[("სათაური", 0, 90)], [("ტექსტი.", 0, 90)]]))
-    done("decode", tmp_path / "a.shnf", tmp_path / "book", "--markdown")
+    done("decode", tmp_path / "a.shnf", tmp_path / "book", "--markdown", "--lang", "eng")
     assert "\nსათაური\n\nტექსტი.\n" in (tmp_path / "book" / "book.md").read_text()
 
 

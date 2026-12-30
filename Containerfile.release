@@ -1,0 +1,38 @@
+# The programs as files to hand out: podman build -f Containerfile.release -o release .
+#
+# They need nothing but the C library of any Linux since 2023 (glibc 2.36) and a processor with AVX2. The libraries inside are
+# built here without the parts under the GPL: OpenCV without GDAL (which brings Poppler), libtiff without jbigkit, and
+# libarchive without nettle. libstdc++ and libgcc have an exception for this. What the command calls, pdftoppm, ddjvu, cjxl, tesseract and curl, is not in it.
+FROM docker.io/library/debian:bookworm-slim AS build
+RUN sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/debian.sources \
+ && apt-get update -qq \
+ && apt-get install -y -qq --no-install-recommends build-essential dpkg-dev cmake ninja-build pkg-config gfortran python3-numpy \
+      libpng-dev libjpeg62-turbo-dev libwebp-dev zlib1g-dev liblzma-dev libbz2-dev libzstd-dev liblapack-dev libblas-dev >/dev/null
+WORKDIR /src
+RUN apt-get source -qq opencv tiff libarchive openjpeg2 >/dev/null 2>&1; ls -d */
+ENV flags="-G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/lib-static -DCMAKE_PREFIX_PATH=/lib-static -DBUILD_SHARED_LIBS=OFF -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DCMAKE_FIND_LIBRARY_SUFFIXES=.a"
+RUN cmake -S openjpeg2-* -B o $flags -DBUILD_CODEC=OFF >/dev/null && ninja -C o install >/dev/null \
+ && cmake -S tiff-* -B t $flags -Djbig=OFF -Dlerc=OFF -Dlibdeflate=OFF -Dwebp=OFF -Dtiff-tools=OFF -Dtiff-tests=OFF -Dtiff-docs=OFF -Dtiff-contrib=OFF -Dcxx=OFF >/dev/null && ninja -C t install >/dev/null \
+ && cmake -S libarchive-* -B a $flags -DENABLE_NETTLE=OFF -DENABLE_OPENSSL=OFF -DENABLE_LIBXML2=OFF -DENABLE_EXPAT=OFF -DENABLE_ACL=OFF -DENABLE_XATTR=OFF -DENABLE_LZ4=OFF -DENABLE_LZO=OFF \
+      -DENABLE_LIBB2=OFF -DENABLE_PCREPOSIX=OFF -DENABLE_TAR=OFF -DENABLE_CPIO=OFF -DENABLE_CAT=OFF -DENABLE_TEST=OFF -DENABLE_WERROR=OFF >/dev/null && ninja -C a install >/dev/null
+RUN cmake -S opencv-* -B c $flags -DBUILD_LIST=core,imgproc,imgcodecs -DWITH_GDAL=OFF -DWITH_GDCM=OFF -DWITH_OPENEXR=OFF -DWITH_TIFF=OFF -DWITH_JASPER=OFF -DWITH_1394=OFF -DWITH_FFMPEG=OFF -DWITH_GSTREAMER=OFF \
+      -DWITH_IPP=OFF -DWITH_ITT=OFF -DWITH_TBB=OFF -DWITH_LAPACK=OFF -DWITH_EIGEN=OFF -DWITH_OPENCL=OFF -DWITH_VA=OFF -DWITH_PROTOBUF=OFF -DWITH_QUIRC=OFF -DWITH_ADE=OFF -DWITH_IMGCODEC_HDR=OFF -DWITH_IMGCODEC_SUNRASTER=OFF \
+      -DBUILD_ZLIB=OFF -DBUILD_PNG=OFF -DBUILD_JPEG=OFF -DBUILD_WEBP=OFF -DBUILD_OPENJPEG=OFF -DOPENCV_GENERATE_PKGCONFIG=OFF -DBUILD_TESTS=OFF -DBUILD_PERF_TESTS=OFF -DBUILD_EXAMPLES=OFF -DBUILD_opencv_apps=OFF -DBUILD_JAVA=OFF \
+      > c.log 2>&1 || { tail -40 c.log; exit 1; }; grep -A30 "Media I/O" c.log; ninja -C c install >/dev/null
+COPY tools /src/tools
+RUN cd tools && mkdir /out && sh shannoff/build.sh shannoff/shannoff.cpp /out/shannoff /lib-static && sh read/build.sh /out/shnread static \
+ && g++ -std=c++20 -O2 shannoff/api.cpp -static-libstdc++ -static-libgcc -lpthread -o /out/shannoff-api \
+ && for tool in jb2merge/jb2merge shn/shn shn/digitguard; do \
+      g++ -std=c++20 -O3 -march=x86-64-v3 -Icommon -Ijb2merge -Ishn $tool.cpp $([ $tool != jb2merge/jb2merge ] || echo jb2merge/gpu_none.cpp) -static-libstdc++ -static-libgcc -lpthread -o /out/$(basename $tool) || exit 1; done \
+ && strip /out/* && ls -l /out && ldd /out/shannoff
+
+# What is inside, and under which terms.
+COPY LICENSE README.md /src/repo/
+RUN mkdir -p /release/shannoff && cp /out/* /src/repo/LICENSE /src/repo/README.md /release/shannoff/ \
+ && { echo 'These libraries are linked into the programs. Their code is unchanged. Of those with a choice of licences it is not the GPL. libstdc++ and libgcc, the runtime of the compiler, are under the GPL with the GCC Runtime Library Exception, which allows this for programs under any licence.'; echo; \
+      for part in opencv-* tiff-* libarchive-* openjpeg2-*; do echo "==== $part"; cat $part/LICENSE* $part/COPYING* 2>/dev/null; done; \
+      for part in libpng-dev libjpeg62-turbo-dev libwebp-dev zlib1g-dev liblzma-dev libbz2-dev libzstd-dev liblapack-dev python3-numpy libstdc++6; do echo "==== $part"; cat /usr/share/doc/$part/copyright; done; } > /release/shannoff/LIBRARIES.txt \
+ && tar -C /release --owner=0 --group=0 --sort=name -czf /release/shannoff-linux-x64.tar.gz shannoff && rm -r /release/shannoff
+
+FROM scratch
+COPY --from=build /release /

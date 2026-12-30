@@ -61,7 +61,7 @@ struct Done {
   std::string out, err;
 };
 
-inline Done start(const std::vector<std::string> &command, const std::vector<std::string> &more = {}) {
+inline Done start(const std::vector<std::string> &command, const std::vector<std::string> &more = {}, size_t most = SIZE_MAX) { // <most> bytes that it may say
   std::vector<char *> arguments, environment;
   for (const std::string &word : command)
     arguments.push_back(const_cast<char *>(word.c_str()));
@@ -98,7 +98,7 @@ inline Done start(const std::vector<std::string> &command, const std::vector<std
   Done done{0, {}, {}};
   pollfd wait[2] = {{ends[0][0], POLLIN, 0}, {ends[1][0], POLLIN, 0}};
   for (int open = failed ? 0 : 2; open;) {
-    if (stopped)
+    if (stopped || done.out.size() > most || done.err.size() > most)
       kill(child, SIGTERM);
     if (poll(wait, 2, 200) <= 0)
       continue;
@@ -106,8 +106,11 @@ inline Done start(const std::vector<std::string> &command, const std::vector<std
       if (wait[i].fd >= 0 && wait[i].revents) {
         char buffer[1 << 16];
         const ssize_t got = read(wait[i].fd, buffer, sizeof buffer);
-        if (got > 0)
-          (i ? done.err : done.out).append(buffer, size_t(got));
+        if (got > 0) {
+          std::string &said = i ? done.err : done.out;
+          if (said.size() <= most)
+            said.append(buffer, size_t(got));
+        }
         else if (!got || errno != EINTR)
           wait[i].fd = -1, --open;
       }
@@ -119,6 +122,8 @@ inline Done start(const std::vector<std::string> &command, const std::vector<std
   while (waitpid(child, &status, 0) < 0 && errno == EINTR)
     ;
   check_stopped();
+  if (done.out.size() > most || done.err.size() > most)
+    throw Failure(command[0] + " got too long an answer");
   done.code = WIFEXITED(status) ? WEXITSTATUS(status) : 128 + WTERMSIG(status);
   return done;
 }
@@ -223,4 +228,27 @@ template <class Fn> void each(int threads, int n, const Fn &fn) {
     t.join();
   if (error)
     std::rethrow_exception(error);
+}
+
+// UTF-8 in one line, without signs that steer a terminal, and with single spaces.
+inline std::string tidy(const std::string &text) {
+  std::string out;
+  bool gap = false;
+  for (size_t i = 0; i < text.size();) {
+    const uint8_t c = uint8_t(text[i]);
+    const size_t n = c < 0x80 ? 1 : c >= 0xc2 && c < 0xe0 ? 2 : c >= 0xe0 && c < 0xf0 ? 3 : c >= 0xf0 && c < 0xf5 ? 4 : 0;
+    uint32_t sign = n == 1 ? c : n ? c & (0x7fu >> n) : 0;
+    bool good = n && i + n <= text.size();
+    for (size_t k = 1; good && k < n; ++k)
+      good = (uint8_t(text[i + k]) & 0xc0) == 0x80, sign = sign << 6 | (uint8_t(text[i + k]) & 0x3f);
+    good = good && !(n == 3 && (sign < 0x800 || (sign >= 0xd800 && sign < 0xe000))) && !(n == 4 && (sign < 0x10000 || sign > 0x10ffff));
+    // Also the marks that turn the direction of writing, and those without a width at the start of a file.
+    const bool blank = !good || sign <= 0x20 || (sign >= 0x7f && sign <= 0xa0) || sign == 0x61c || sign == 0x200e || sign == 0x200f || (sign >= 0x2028 && sign <= 0x202e) || (sign >= 0x2066 && sign <= 0x2069) || sign == 0xfeff;
+    if (blank)
+      gap = !out.empty();
+    else
+      out += (gap ? " " : "") + text.substr(i, n), gap = false;
+    i += good ? n : 1;
+  }
+  return out;
 }

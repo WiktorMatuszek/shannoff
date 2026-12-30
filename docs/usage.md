@@ -16,16 +16,23 @@ shannoff encode book_jp2.zip book.shnf         # the scans of the Internet Archi
 shannoff encode pages/ book.shnf --ppi 400     # a directory of pictures
 shannoff decode book.shnf book.pdf
 shannoff decode book.shnf pages --png          # a new directory with one picture per page
+shannoff decode book.shnf book.md             # only the text
 shannoff decode book.shnf book --markdown     # a new directory with text, pictures and pages
 ```
 
 An existing target is only replaced with `--force`. `--jobs` says how many pages are prepared at once, with 1 to 1.5 GB of memory each.
 
-The command is one C++ program that calls `pdftoppm`, `jb2merge`, `shn`, `digitguard` and `cjxl`, and `tesseract` for `--markdown`. Python is only in `bench/` and `tests/`, for research. An image without it and without compilers:
+The command is one C++ program that calls `pdftoppm`, `jb2merge`, `shn`, `digitguard`, `shnread` and `cjxl`, and `tesseract` for `--markdown --lang`. Python is only in `bench/` and `tests/`, for research. An image without it and without compilers:
 
 ```sh
 podman build -f Containerfile.command -t shannoff .   # after the first image
 podman run --rm -v "$PWD":/work -w /work shannoff encode book.pdf book.shnf
+```
+
+Programs that run on other machines, any Linux since 2023 with a processor that has AVX2. They need `pdftoppm` for PDFs, `ddjvu` for DjVu and `cjxl` and `djxl` for colour from the system:
+
+```sh
+podman build -f Containerfile.release -o release .    # release/shannoff-linux-x64.tar.gz
 ```
 
 ### What it takes
@@ -53,9 +60,9 @@ Three scans from the Internet Archive, from cover to cover, with 8 cores. The se
 
 | Book | Mode | PDF from the archive | .shnf | Encode | Decode to PDF |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Jones, log tables, 168 pages | 1-bit | 17.9 MB | **1.11 MB** | 1.5 min | 13 s |
-| Sherlock Holmes, 360 pages | 1-bit | 26.1 MB | **1.89 MB** | 2.1 min | 24 s |
-| Human anatomy for art students, 304 pages | colour | 17.8 MB | **3.08 MB** | 2.5 min | 29 s |
+| Jones, log tables, 168 pages | 1-bit | 17.9 MB | **1.11 MB** | 1.2 min | 13 s |
+| Sherlock Holmes, 360 pages | 1-bit | 26.1 MB | **1.89 MB** | 1.3 min | 24 s |
+| Human anatomy for art students, 304 pages | colour | 17.8 MB | **3.08 MB** | 2.0 min | 29 s |
 
 The PDF files of the archive are in colour and have a text layer. The 1-bit files keep the ink only, so the first two rows do not compare like with like. A CUDA card frees the processor in long books: merging the marks of 720 pages of Pliny takes a seventh of the processor time with it, about as long on the clock as with 8 cores, and the data are the same. It needs its own build of `jb2merge` (`tools/jb2merge/build_gpu.sh`) and `JB2_GPU=1`.
 
@@ -74,7 +81,7 @@ The PDF files of the archive are in colour and have a text layer. The 1-bit file
 
 ### Text and pictures
 
-`shannoff decode book.shnf book --markdown` writes a new directory:
+`shannoff decode book.shnf book.md` writes the text alone. `shannoff decode book.shnf book --markdown` writes a new directory:
 
 | File | What |
 | --- | --- |
@@ -83,16 +90,65 @@ The PDF files of the archive are in colour and have a text layer. The 1-bit file
 | `pictures/` | Drawings, cut out of the page |
 | `pages/` | Each page as PNG, so that text and image go together |
 
-- **It is a guess.** Tesseract reads the packed page, so its mistakes come on top of those of the packing. In text a wrong digit cannot be seen. Check numbers against the original scan.
-- What cannot be read well stays a picture: most tables and formulas. Some formulas still end up as nonsense in the text.
+- **It is a guess.** The reader works on the packed page, so its mistakes come on top of those of the packing. In text a wrong digit cannot be seen. Check numbers against the original scan.
+- `shnread` reads the shapes in the file with a network of 147 kB that is part of the program. It finds out by itself whether a book is in the Latin or the Cyrillic alphabet. [How good and how fast it is](findings.md#reading-the-text).
+- [Another reader](#a-reader-of-your-own) can help it or take its place.
+- With `--lang` Tesseract reads instead, for everything else and to compare. It takes about 2.5 to 4 times as long.
+- Rows of numbers are set out by their places on the page, in a block of plain text. Tables side by side can come out one below the other. A lone number in the first or last row of a page can be taken for the number of the page: it is then only in `pages.jsonl`. Tables with frames are there as pictures too, with `--markdown`.
+- Formulas are not understood. Some stay pictures, and many end up as nonsense in the text.
+- Specks of dirt can become a lone sign between the words, a hyphen can be lost, as in `halfraised`, and a number at the foot of a page can land in the text.
 - Page numbers and the title at the top of each page are left out of `book.md`. `pages.jsonl` has them, marked `running`.
 - Captions in capitals can turn into headings, and text that runs around a picture can be cut in two.
-- Other languages: build with `--build-arg LANGS="tesseract-ocr-pol"` and say `--lang pol`, or `--lang pol+eng` for two.
+- Other alphabets: build with `--build-arg LANGS="tesseract-ocr-ell"` and say `--lang ell`, or `--lang ell+eng` for two.
 - Chinese and Japanese: `tesseract-ocr-chi-tra`, `-chi-sim` or `-jpn` for lines, and the same with `-vert` for columns that run down the page: `--lang chi_tra_vert`. Expect little. In a Japanese book of modern type whole passages come out readable with wrong characters in them, and many columns stay pictures. Books printed from woodblocks give next to nothing, and columns side by side, as in a dictionary, are torn apart. The pictures of the pages are fine in all of them.
 - Korean: `tesseract-ocr-kor`, and `tesseract-ocr-kor-vert` with `--lang kor_vert` for old books in columns. With the first one those stay pictures.
 - German in Fraktur: `tesseract-ocr-frk` and `--lang frk`. It reads it much better than `deu`.
 - Hebrew with vowels, Arabic and old Armenian type come out with many mistakes. Greek, Hindi, Bengali, Thai and Georgian are readable, with some. What Tesseract is too unsure of stays a picture.
 - Only the command does it, not the page in the browser.
+
+### A reader of your own
+
+`--reader PROGRAM` lets another program read. It does not get pages but pictures of single lines, set from the shapes in the file.
+
+| | What it is asked | What happens with the answers |
+| --- | --- | --- |
+| `--reader PROGRAM` | Lines that have a word our own reader is less than 90% sure of, 29 to 44% of the lines in five novels | They mend letters, commas, dashes and spaces, and can add a word that we missed. A number stays as it is, with the signs beside it, also one like XIV. Each of our words must have one much like it in the answer, or ours stay. Two may only be joined, or one split, if the letters stay the same, but for one in a long word. So a wrong word that looks alike, *now* for *not*, can still come in |
+| `--reader PROGRAM --alone` | Every line | They are the text, numbers too |
+
+**A model behind an API.** `shannoff-api` asks any server that talks like that of OpenAI: vLLM, SGLang, llama.cpp or Ollama on your own computer, or a host that you pay. It needs `curl`.
+
+```sh
+export SHANNOFF_API_URL=http://localhost:8000/v1    # or https://...
+export SHANNOFF_API_MODEL=zai-org/GLM-OCR
+export SHANNOFF_API_PROMPT="Text Recognition:"      # what this model was trained on. Leave it out for a general one
+shannoff decode book.shnf book.md --reader shannoff-api
+```
+
+| Variable | What |
+| --- | --- |
+| `SHANNOFF_API_KEY` | The key, if the server wants one. It is not in the list of processes, and is taken out of what the server says before you see it |
+| `SHANNOFF_API_BATCH` | Lines in one request, 1 if not given. 8 is cheaper with a general model. Models made for OCR mostly take one |
+| `SHANNOFF_API_JOBS` | Requests at once, 8 if not given |
+| `SHANNOFF_API_CACHE` | A directory for the answers. Set it if you pay: when something fails, the next run only asks for what is missing. Answers that were cut off or empty by mistake are not kept |
+| `SHANNOFF_API_FIELDS` | More fields of the request as JSON, instead of `"temperature":0`, which some models refuse |
+
+In a container, pass the variables on with `podman run -e SHANNOFF_API_URL -e SHANNOFF_API_MODEL ...`, and `--network host` if the server is on the same computer.
+
+**The lines of the book go to that server.** Without `--reader` nothing leaves your computer.
+
+**Any other program.** It is started once, as `PROGRAM <directory>`, with `00001.png`, `00002.png` and so on in there, 1 bit, black on white. It prints a line for each: the name without `.png`, a tab, and the text, or nothing after the tab if there is none. Tesseract for example, in a file that you make executable:
+
+```sh
+#!/bin/sh
+for f in "$1"/*.png; do
+  printf '%s\t%s\n' "$(basename "$f" .png)" "$(tesseract "$f" - --psm 7 -l ell 2>/dev/null | tr '\n' ' ')"
+done
+```
+
+- It pays off with a good model. [Measured](findings.md#another-reader) on five novels, GLM-OCR for lines in doubt took away 4 to 19% of the wrong signs, and alone 17 to 26%, by the exact counts.
+- With `--alone` a line for which the model has no text is left out. The command says how many there were.
+- For an alphabet that our reader does not know, use `--alone`. The lines are still found by our program, so columns that run down the page do not work.
+- In `pages.jsonl` words that both read alike have confidence 99, and words where they differ keep the low one. With `--alone` every word has 90, which says nothing.
 
 ### Chinese and Japanese
 
@@ -180,7 +236,7 @@ That is 30.0 kB on average against 49.5 for lossy DjVu. The layout made no troub
 
 ### `--direct`
 
-A page of the Internet Archive already has a mask of its ink at the full resolution. With `--direct` that mask is taken as it is, instead of drawing the page and finding the ink again. 40 pages of Jones take 58 instead of 96 seconds of processor time, and the file of the whole book is 12% smaller. Where the mask cannot be trusted, because the colour of the ink is almost as light as the paper there, the usual threshold decides: the archive has some digits as solid black boxes. Pages of any other make are drawn as always, and the command says how many. It is an option and not the default, as the ink is not the same to the pixel.
+A page of the Internet Archive already has a mask of its ink at the full resolution. With `--direct` that mask is taken as it is, instead of drawing the page and finding the ink again. 40 pages of Jones take 62 instead of 69 seconds of processor time, and the file of the whole book is 12% smaller. Where the mask cannot be trusted, because the colour of the ink is almost as light as the paper there, the usual threshold decides: the archive has some digits as solid black boxes. Pages of any other make are drawn as without it, and the command says how many. It is an option and not the default, as the ink is not the same to the pixel.
 
 ## In the browser
 
@@ -198,7 +254,7 @@ The result is plain files, for any static host that sends the headers in `_heade
 - **It opens `.shnf` files too**, under any name and of any length: read the pages, see the alphabet, save a PDF. Of a colour file it shows and saves the ink and says so. 168 pages took 20 s and 304 pages 41 s to open on a busy machine.
 - WebGPU places the letters where the processor has fewer than four threads to spare, with the same bytes. With more threads it is no faster: on a large NVIDIA card and ten pages of Jones 3.9 against 4.2 s with two threads, 2.9 against 2.7 s with four. `?gpu` and `?nogpu` choose.
 - `node web/check.mjs http://127.0.0.1:8099/` uses the page like a visitor, also once it is online. `web/card.mjs` compares the files made with the card, without it and with one that stops answering, `web/keep.sh` and `web/parity.mjs` the ink of the command and of the browser. The first two need `playwright-core` and a Chromium, the only browser tried so far.
-- The tools share no code with DjVuLibre or minidjvu. minidjvu runs next to them as a program of its own, for the comparison, under the GPL, so the build puts its source on the site too. **The native command is another matter**: it is linked with Poppler (GPL) and jbig2dec (AGPL), so its binary must not be handed out under this licence.
+- The tools share no code with DjVuLibre or minidjvu. minidjvu runs next to them as a program of its own, for the comparison, under the GPL, so the build puts its source on the site too. The programs made by `Containerfile.release` are linked with no GPL code either, but for `libstdc++` and `libgcc`, whose exception allows it. `LIBRARIES.txt` beside them has the licences of what is inside. The images link against the libraries of Debian, and its OpenCV brings GDAL and Poppler along, so hand out the release and not the images. The command calls `pdftoppm`, `ddjvu` and `tesseract` as programs of their own. The exception is `libshannoff_page`, which only makes `pdftoppm` faster: it is built against the headers of Poppler (GPL) and loaded into it, so build it where you use it and leave it out of what you hand out.
 
 ## Reproduce
 
@@ -246,6 +302,7 @@ colour python3 -m bench.colour /data --jobs 8 --corpus corpus/books.json --pages
 - `tools/djvu/`: marks from DjVu and back, for `bench/` and the tests. Linked with DjVuLibre
 - `tools/page/`: threshold, repair of closed loops and colour fits, and faster drawing of PDF pages
 - `tools/shn/`: encoder and decoder of the `.shnf` format
+- `tools/read/`: reads the text out of the shapes. `bench/reader/` trains its network
 - `results/`: measured data and generated tables
 - `docs/findings.md`: how it works, what was tried, what it gained and what failed
 - `docs/pictures/`: pictures of the README, drawn by `bench/pictures.py`

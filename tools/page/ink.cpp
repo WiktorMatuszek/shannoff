@@ -2,8 +2,13 @@
 //
 // A shared library for bench/ink.py. Pages are rows of bytes without padding, masks have
 // one byte for each pixel, 1 for ink. The meaning of every step is explained there.
+#ifdef __AVX2__
+#include <immintrin.h>
+#endif
+
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
 #include <cstdint>
 #include <cstring>
 #include <utility>
@@ -177,32 +182,55 @@ template <class Read>
 void threshold(int height, int width, int window, Levels levels, uint8_t *out, Read read) {
   const int half = window / 2;
   const double scale = 1.0 / (double(window) * window);
-  std::vector<double> values(width), squares(width), in(width), gone(width), wide(width + window), sums(width), square_sums(width);
+  std::vector<double> values(width), squares(width), in(width), gone(width), wide(width + window), square_wide(width + window), sums(width), square_sums(width);
   for (int y = -half; y <= half; ++y) {
     read(mirrored(y, height), in.data());
     for (int x = 0; x < width; ++x)
       values[x] += in[x], squares[x] += in[x] * in[x];
   }
-  auto along = [&](const std::vector<double> &columns, std::vector<double> &out) {
+  auto widened = [&](const std::vector<double> &columns, std::vector<double> &wide) {
     for (int x = 0; x < half; ++x) {
       wide[x] = columns[mirrored(x - half, width)];
       wide[width + half + x] = columns[mirrored(width + x, width)];
     }
     std::copy(columns.begin(), columns.end(), wide.begin() + half);
-    double sum = 0;
+  };
+  // Both sums in one loop: each step waits for the one before, and so two take the time of one.
+  auto along = [&] {
+    widened(values, wide), widened(squares, square_wide);
+    double sum = 0, square_sum = 0;
     for (int x = 0; x < window; ++x)
-      sum += wide[x];
-    out[0] = sum;
-    for (int x = 1; x < width; ++x)
-      out[x] = sum += wide[x + window - 1] - wide[x - 1];
+      sum += wide[x], square_sum += square_wide[x];
+    sums[0] = sum, square_sums[0] = square_sum;
+    for (int x = 1; x < width; ++x) {
+      sums[x] = sum += wide[x + window - 1] - wide[x - 1];
+      square_sums[x] = square_sum += square_wide[x + window - 1] - square_wide[x - 1];
+    }
   };
   for (int y = 0; y < height; ++y) {
-    along(values, sums);
-    along(squares, square_sums);
+    along();
     read(y, in.data());
     uint8_t *row = out + size_t(y) * width;
     const double *k = levels.row(y);
-    for (int x = 0; x < width; ++x) {
+    int x = 0;
+#ifdef __AVX2__ // compilers before GCC 14 do one pixel at a time
+    const __m256d scales = _mm256_set1_pd(scale), half_range = _mm256_set1_pd(127.5), one = _mm256_set1_pd(1), calm = _mm256_set1_pd(32 * 32), margin = _mm256_set1_pd(0.74);
+    for (; x + 4 <= width; x += 4) {
+      const __m256d middle = _mm256_mul_pd(_mm256_loadu_pd(&sums[x]), scales), here = _mm256_loadu_pd(&in[x]), much = _mm256_loadu_pd(k + x);
+      const __m256d variance = _mm256_sub_pd(_mm256_mul_pd(_mm256_loadu_pd(&square_sums[x]), scales), _mm256_mul_pd(middle, middle));
+      // Bare paper, which is most of a page: with a spread of up to 32 the limit is below 1 - 0.749 k of the middle, so there is no need to know it.
+      const __m256d above = _mm256_cmp_pd(here, _mm256_mul_pd(middle, _mm256_sub_pd(one, _mm256_mul_pd(much, margin))), _CMP_GE_OQ);
+      uint32_t bytes = 0;
+      if (_mm256_movemask_pd(_mm256_and_pd(above, _mm256_cmp_pd(variance, calm, _CMP_LE_OQ))) != 15) {
+        const __m256d spread = _mm256_sqrt_pd(_mm256_max_pd(variance, _mm256_setzero_pd()));
+        const __m256d factor = _mm256_add_pd(one, _mm256_mul_pd(much, _mm256_sub_pd(_mm256_div_pd(spread, half_range), one)));
+        const unsigned ink = unsigned(_mm256_movemask_pd(_mm256_cmp_pd(here, _mm256_mul_pd(middle, factor), _CMP_LT_OQ)));
+        bytes = (ink & 1) | (ink & 2) << 7 | (ink & 4) << 14 | (ink & 8) << 21;
+      }
+      std::memcpy(row + x, &bytes, 4);
+    }
+#endif
+    for (; x < width; ++x) {
       const double middle = sums[x] * scale, spread = std::sqrt(std::max(square_sums[x] * scale - middle * middle, 0.0));
       row[x] = in[x] < middle * (1 + k[x] * (spread / 127.5 - 1));
     }

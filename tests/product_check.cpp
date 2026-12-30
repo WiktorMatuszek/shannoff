@@ -5,6 +5,7 @@
 #include "../tools/shannoff/ink.h"
 #include "../tools/shannoff/layered.h"
 #include "../tools/shannoff/pdf.h"
+#include "../tools/shannoff/text.h"
 #include "../tools/jb2merge/compose.h"
 #include "../tools/jb2merge/gpu_none.cpp"
 
@@ -24,6 +25,12 @@ int main(int argc, char **argv) {
       std::string complaint;
       cv::imwrite(a.at(4), Document(a.at(1), ppi(2)).page(ppi(3), a.at(4) + "-look", complaint));
       std::cout << complaint;
+    } else if (a[0] == "drawn") { // <file> <ppi> <out>: the first page without pdftoppm, and whether that is possible
+      DrawnPage page;
+      const bool fine = Archive(a.at(1)).draw(0, ppi(2), page);
+      std::cout << fine << "\n";
+      if (fine)
+        std::ofstream(a.at(3), std::ios::binary) << "P6\n" << page.width << " " << page.height << "\n255\n" << std::string(page.at.begin(), page.at.end());
     } else if (a[0] == "mask") { // <page> <ppi> <out>
       int opened = 0;
       show(3, mask_of(gray_of(cv::imread(a.at(1))), ppi(2), opened));
@@ -63,6 +70,17 @@ int main(int argc, char **argv) {
       const bool before = crowded(mask, ppi(3), double(mask.total())), changed = calm(cv::imread(a.at(1)), mask, ppi(3));
       std::cout << before << " " << changed << " " << crowded(mask, ppi(3), double(mask.total())) << "\n";
       show(4, mask);
+    } else if (a[0] == "weigh") { // <our line> <the line of another reader>
+      Line line;
+      line.box = Box(0, 0, 1000, 20);
+      std::istringstream in(a.at(1));
+      for (std::string word; in >> word;)
+        line.words.push_back({Box(int(line.words.size()) * 20, 0, 18, 20), word, 80});
+      hear(line, a.at(2), false);
+      std::cout << join(line.words) << "\n";
+      for (const Word &word : line.words)
+        std::cout << word.sure << " ";
+      std::cout << "\n";
     } else if (a[0] == "texture") { // <mask> <ppi>
       const cv::Mat mask = ink(1);
       std::cout << crowded(mask, ppi(2), double(mask.total())) << " " << texture(mask, {}, ppi(2)) << "\n";

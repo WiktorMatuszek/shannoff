@@ -555,6 +555,18 @@ inline fs::path page_file(const fs::path &work, int index) {
   return work / name;
 }
 
+// The part with the ink alone.
+inline std::string shapes_of(const std::string &file) {
+  Reader in(file);
+  if (in.take(4) != "PRS1")
+    throw Failure("not a press file");
+  const int count = in.number<uint16_t>();
+  in.take(2 + size_t(count) * 4);
+  const uint32_t length = in.number<uint32_t>();
+  in.take(4 * 4);
+  return in.take(length);
+}
+
 // What the file holds, page by page. <use> gets each page and its number.
 template <class Use> int press_layers(const std::string &file, const fs::path &work, const Use &use) {
   Reader in(file);
